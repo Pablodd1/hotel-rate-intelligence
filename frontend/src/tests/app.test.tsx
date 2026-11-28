@@ -18,13 +18,15 @@ describe('HotelRateIntel Ember V20 Application', () => {
         <AppRoutes />
       </MemoryRouter>
     )
-    expect(screen.getByText(/See What Nearby Miami Hotels & Booking Sites Charge/i)).toBeInTheDocument()
-    expect(screen.getByText(/Interactive 3D Core Functions/i)).toBeInTheDocument()
+    expect(screen.getByText(/Competitor & Other Hotel Pricing — Automatically Know What Price to Charge/i)).toBeInTheDocument()
+    expect(screen.getByText(/Interactive 3D Hotel Automation Map/i)).toBeInTheDocument()
+    expect(screen.getAllByText(/Auto Calls to Night Auditors/i).length).toBeGreaterThanOrEqual(1)
+    expect(screen.getAllByText(/Instant Text \(SMS\) & Email Alerts/i).length).toBeGreaterThanOrEqual(1)
     expect(screen.getByText(/6 Everyday Hotel Problems We Solve Before 6:00 AM/i)).toBeInTheDocument()
     expect(screen.getByText(/Live Voice Concierge/i)).toBeInTheDocument()
 
-    // Test interactive 3D function card selection updates active spotlight CTA
-    fireEvent.click(screen.getByRole('button', { name: /OOO\/OOS Auto-Price/i }))
+    // Test interactive 3D cutaway hotspot selection updates active spotlight CTA
+    fireEvent.click(screen.getByRole('button', { name: /Auto-Price When Rooms Break/i }))
     expect(screen.getByRole('button', { name: /Test OOO Auto-Pricer/i })).toBeInTheDocument()
 
     // Test ROI calculator dynamic update
