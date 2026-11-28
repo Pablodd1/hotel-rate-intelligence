@@ -42,6 +42,7 @@ import type { PublicAuditResponse, TierPlan } from '../../types/hospitality'
 import { usePortalStore } from '../../store/usePortalStore'
 import { VoiceConcierge } from '../../components/concierge/VoiceConcierge'
 import { ModalDialog } from '../../components/ui/ModalDialog'
+import { Hero3DGlassStage } from '../../components/website/Hero3DGlassStage'
 
 const registerSchema = z.object({
   hotel_name: z.string().min(2, 'Enter your hotel name'),
@@ -381,128 +382,18 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
           </div>
         </header>
 
-        {/* SECTION 1: OPTION A PLAIN-ENGLISH HERO & ROI VISUAL */}
-        <section className="rounded-[26px] ember-canvas-panel p-5 sm:p-7">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            <div className="lg:col-span-7 ember-card p-6 flex flex-col justify-between gap-5">
-              <div className="space-y-3">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[11px] font-extrabold text-blue-800">
-                  <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
-                  BUILT FOR MIAMI BOUTIQUE HOTELS (15–75 ROOMS) · BY HOTELIERS
-                </div>
-                <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-[#0B1B3B] leading-[1.12]">
-                  See What Nearby Miami Hotels &amp; Booking Sites Charge — Every Morning at 6:00 AM.
-                </h1>
-                <p className="text-xs sm:text-sm text-[#475B80] leading-relaxed">
-                  Stop wasting 45 minutes every morning checking Booking.com, Expedia, Agoda, Vio.com, and nearby hotels by hand.
-                  Compare <b className="text-[#0B1B3B]">exact matching rooms</b>, catch hidden OTA undercuts before guests book elsewhere, and update rates automatically when rooms break.
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11.5px]">
-                  <div className="flex items-start gap-1.5 p-2.5 rounded-xl bg-[#F5F9FF] border border-[#DCE7F8]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
-                    <span><b>Real Apples-to-Apples Rooms:</b> Matches Suite-vs-Suite and Double-vs-Double including Miami resort fees &amp; 14% tax.</span>
-                  </div>
-                  <div className="flex items-start gap-1.5 p-2.5 rounded-xl bg-[#F5F9FF] border border-[#DCE7F8]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
-                    <span><b>Smart Price Adjustments When Rooms Break:</b> Recalculates true sellable occupancy when rooms go OOO or OOS.</span>
-                  </div>
-                  <div className="flex items-start gap-1.5 p-2.5 rounded-xl bg-[#F5F9FF] border border-[#DCE7F8]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
-                    <span><b>Overnight Night Audit Helper (11:30 PM &amp; 3:30 AM):</b> Gives overnight staff clear call scripts &amp; shift logs.</span>
-                  </div>
-                  <div className="flex items-start gap-1.5 p-2.5 rounded-xl bg-[#F5F9FF] border border-[#DCE7F8]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
-                    <span><b>Free $0 Starter · Month-to-Month:</b> Zero annual contracts, transparent pricing, and direct email support.</span>
-                  </div>
-                </div>
+        {/* SEGMENT 1: 6:00 AM MIAMI ART DECO HERO + INTERACTIVE 3D FLOATING GLASS FUNCTIONS DECK */}
+        <Hero3DGlassStage
+          demoDirectory={demoDirectory}
+          selectedSampleId={selectedSampleId}
+          onSelectSampleId={setSelectedSampleId}
+          onNavigate={navigate}
+        />
 
-                <div className="ember-subtle-card p-3.5 space-y-2">
-                  <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#475B80]">
-                    Explore a Live Miami Hotel Workspace or Jump to Your Pricing Tier
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <select
-                      aria-label="Select sample hotel benchmark"
-                      value={selectedSampleId}
-                      onChange={(e) => setSelectedSampleId(e.target.value)}
-                      className="flex-1 min-w-[220px] px-3 py-2 text-xs font-bold rounded-xl border border-[#DCE7F8] bg-white text-[#0B1B3B]"
-                    >
-                      {demoDirectory.map((h) => (
-                        <option key={h.id} value={h.id}>
-                          {h.name} {h.price ? `($${Math.round(h.price)}/nt)` : ''}
-                        </option>
-                      ))}
-                    </select>
-                    <button
-                      type="button"
-                      onClick={() => navigate(`/portal?demo_hotel=${selectedSampleId}`)}
-                      className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition inline-flex items-center gap-1.5"
-                    >
-                      See Your Hotel&apos;s Live Rates
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                    <a
-                      href="#blogs-video"
-                      className="px-3.5 py-2 rounded-xl bg-white border border-[#DCE7F8] text-xs font-bold text-[#0B1B3B] hover:bg-blue-50 inline-flex items-center gap-1.5"
-                    >
-                      <Play className="w-3.5 h-3.5 text-blue-600" />
-                      10-Sec Video
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                <div className="ember-subtle-card p-3">
-                  <div className="text-[10px] font-extrabold text-[#6D81A8] uppercase">Staff Time Saved</div>
-                  <div className="text-lg font-black text-emerald-700 tabular-nums">45 hrs/mo</div>
-                  <div className="text-[10.5px] text-[#475B80]">$1,125/mo in payroll freed</div>
-                </div>
-                <div className="ember-subtle-card p-3">
-                  <div className="text-[10px] font-extrabold text-[#6D81A8] uppercase">OTA Leak Radar</div>
-                  <div className="text-lg font-black text-rose-600 tabular-nums">18%–44%</div>
-                  <div className="text-[10.5px] text-[#475B80]">Vio &amp; Agoda undercuts spotted</div>
-                </div>
-                <div className="ember-subtle-card p-3">
-                  <div className="text-[10px] font-extrabold text-[#6D81A8] uppercase">Benchmark Lift</div>
-                  <div className="text-lg font-black text-blue-700 tabular-nums">+$54,300/yr</div>
-                  <div className="text-[10.5px] text-[#475B80]">+$4,525/mo direct profit + time</div>
-                </div>
-                <div className="rounded-2xl p-3 bg-gradient-to-br from-[#0D255B] to-[#2563EB] text-white">
-                  <div className="text-[10px] font-bold text-blue-200 uppercase">Month-to-Month</div>
-                  <div className="text-lg font-black tabular-nums">$0 → $99</div>
-                  <div className="text-[10.5px] text-blue-100">vs $350–$500+/mo legacy suites</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Real Photography + Live Portal Preview + ROI Calculator */}
-            <div className="lg:col-span-5 ember-card p-5 bg-gradient-to-br from-white to-blue-50/40 flex flex-col justify-between gap-4">
-              <div className="relative rounded-2xl overflow-hidden border border-[#DCE7F8] bg-[#0B1B3B] group">
-                <img
-                  src="/assets/hotel-bg-blur.jpg"
-                  alt="Miami boutique hotel beachfront facade"
-                  className="absolute inset-0 w-full h-full object-cover opacity-25"
-                />
-                <div className="relative p-2.5 space-y-2">
-                  <div className="flex items-center justify-between text-[10px] font-extrabold text-blue-100 px-1">
-                    <span>LIVE CLIENT PORTAL PREVIEW · 6:00 AM BRIEF</span>
-                    <button
-                      type="button"
-                      onClick={() => navigate(`/portal?demo_hotel=${selectedSampleId}`)}
-                      className="text-amber-300 hover:underline"
-                    >
-                      Open Interactive Demo →
-                    </button>
-                  </div>
-                  <img
-                    src="/assets/hri_10s_poster.png"
-                    alt="HotelRateIntel client dashboard showing OTA rate ladder and comp-set monitor"
-                    className="w-full h-[132px] object-cover object-top rounded-xl border border-white/20 shadow-md"
-                  />
-                </div>
-              </div>
-
+        {/* SEGMENT 1B: INTERACTIVE HOTELIER ROI CALCULATOR, COST BENCHMARK & LIVE PORTAL PREVIEW */}
+        <section className="rounded-[26px] ember-canvas-panel p-5 sm:p-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <div className="lg:col-span-5 ember-card p-5 bg-gradient-to-br from-white to-blue-50/40 flex flex-col justify-between gap-3">
               <div>
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-extrabold uppercase">
                   <DollarSign className="w-3 h-3" />
@@ -540,29 +431,31 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
                     />
                   </div>
                 </div>
-
-                <div className="mt-3 rounded-2xl bg-[#F7FAFF] border border-[#DCE7F8] p-3.5 space-y-1.5 text-xs">
-                  <div className="flex justify-between">
-                    <span className="text-[#475B80]">Staff Payroll Saved (45 hrs × $25/hr)</span>
-                    <b className="text-blue-700 tabular-nums">${roiStats.laborSaved.toLocaleString()}/mo</b>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#475B80]">New Profit (Direct Bookings + ADR Lift)</span>
-                    <b className="text-emerald-700 tabular-nums">+${roiStats.revMo.toLocaleString()}/mo</b>
-                  </div>
-                  <div className="flex justify-between border-t border-[#DCE7F8] pt-2 text-sm font-black text-[#0B1B3B]">
-                    <span>NET MONTHLY GAIN ON $99/MO</span>
-                    <span className="text-blue-700 tabular-nums">+${roiStats.netMo.toLocaleString()}/mo ({roiStats.mult}x)</span>
-                  </div>
-                </div>
               </div>
 
-              <div className="h-[155px] w-full bg-white rounded-2xl border border-[#DCE7F8] p-2.5">
-                <div className="text-[10px] font-extrabold uppercase text-[#475B80] px-1 mb-1">
-                  Monthly Software &amp; Labor Cost Comparison ($)
+              <div className="rounded-2xl bg-[#F7FAFF] border border-[#DCE7F8] p-3.5 space-y-1.5 text-xs">
+                <div className="flex justify-between">
+                  <span className="text-[#475B80]">Staff Payroll Saved (45 hrs × $25/hr)</span>
+                  <b className="text-blue-700 tabular-nums">${roiStats.laborSaved.toLocaleString()}/mo</b>
                 </div>
-                <ResponsiveContainer width="100%" height={120}>
-                  <BarChart data={costComparisonChart} layout="vertical" margin={{ top: 0, right: 16, left: 4, bottom: 0 }}>
+                <div className="flex justify-between">
+                  <span className="text-[#475B80]">New Profit (Direct Bookings + ADR Lift)</span>
+                  <b className="text-emerald-700 tabular-nums">+${roiStats.revMo.toLocaleString()}/mo</b>
+                </div>
+                <div className="flex justify-between border-t border-[#DCE7F8] pt-2 text-sm font-black text-[#0B1B3B]">
+                  <span>NET MONTHLY GAIN ON $99/MO</span>
+                  <span className="text-blue-700 tabular-nums">+${roiStats.netMo.toLocaleString()}/mo ({roiStats.mult}x)</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-4 ember-card p-5 flex flex-col justify-between">
+              <div className="text-[10.5px] font-extrabold uppercase text-[#475B80] mb-1">
+                Monthly Software &amp; Labor Cost Comparison ($)
+              </div>
+              <div className="h-[168px] w-full">
+                <ResponsiveContainer width="100%" height={160}>
+                  <BarChart data={costComparisonChart} layout="vertical" margin={{ top: 4, right: 16, left: 4, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#EAF1FC" horizontal={false} />
                     <XAxis type="number" tick={{ fontSize: 10, fill: '#475B80' }} />
                     <YAxis type="category" dataKey="name" width={108} tick={{ fontSize: 10, fill: '#0B1B3B', fontWeight: 700 }} />
@@ -575,6 +468,34 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
                   </BarChart>
                 </ResponsiveContainer>
               </div>
+            </div>
+
+            <div className="lg:col-span-3 relative rounded-2xl overflow-hidden border border-[#DCE7F8] bg-[#0B1B3B] p-3.5 flex flex-col justify-between text-white">
+              <img
+                src="/assets/hotel-bg-blur.jpg"
+                alt="Miami boutique hotel beachfront facade"
+                className="absolute inset-0 w-full h-full object-cover opacity-25"
+              />
+              <div className="relative space-y-1.5">
+                <div className="text-[10px] font-extrabold text-amber-300 uppercase tracking-wider">
+                  Live Client Console
+                </div>
+                <div className="text-xs font-extrabold leading-snug">
+                  Inspect All 10 Connected Hotel Screens
+                </div>
+                <img
+                  src="/assets/hri_10s_poster.png"
+                  alt="HotelRateIntel client dashboard showing OTA rate ladder and comp-set monitor"
+                  className="w-full h-[108px] object-cover object-top rounded-xl border border-white/20 shadow-md mt-1"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate(`/portal?demo_hotel=${selectedSampleId}`)}
+                className="relative mt-2 w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition"
+              >
+                Open Interactive Demo →
+              </button>
             </div>
           </div>
         </section>
