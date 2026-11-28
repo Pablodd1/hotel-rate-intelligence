@@ -256,38 +256,10 @@ export const Hero3DGlassStage: React.FC<Hero3DGlassStageProps> = ({
                 loading="eager"
                 decoding="async"
               />
-
-              {/* Subtle Interactive Glowing Hotspot Targets over the 3D Hotel Zones */}
-              {CUTAWAY_HOTSPOTS.map((spot) => {
-                const isActive = spot.id === activeId
-                return (
-                  <button
-                    key={spot.id}
-                    type="button"
-                    aria-label={spot.title}
-                    aria-pressed={isActive}
-                    onMouseEnter={() => setActiveId(spot.id)}
-                    onFocus={() => setActiveId(spot.id)}
-                    onClick={() => setActiveId(spot.id)}
-                    className={`hidden sm:inline-flex items-center gap-1.5 absolute ${spot.pinPos} px-2.5 py-1 rounded-full text-[10px] font-extrabold backdrop-blur-md border transition-all duration-200 ${
-                      isActive
-                        ? 'bg-amber-400 text-[#0B1B3B] border-white shadow-[0_0_20px_rgba(251,191,36,0.85)] scale-105'
-                        : 'bg-[#08173A]/80 text-white border-blue-300/50 hover:bg-blue-600/90'
-                    }`}
-                  >
-                    <span
-                      className={`w-2 h-2 rounded-full ${
-                        isActive ? 'bg-[#0B1B3B]' : 'bg-amber-300 animate-pulse'
-                      }`}
-                    />
-                    {spot.shortLabel}
-                  </button>
-                )
-              })}
             </div>
           </div>
 
-          {/* Mobile & Desktop Quick Zone Selector Pills */}
+          {/* Interactive Zone Selector Pills (Unobstructed 3D Cutaway Above) */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {CUTAWAY_HOTSPOTS.map((spot) => {
               const isActive = spot.id === activeId
@@ -295,6 +267,9 @@ export const Hero3DGlassStage: React.FC<Hero3DGlassStageProps> = ({
                 <button
                   key={spot.id}
                   type="button"
+                  aria-label={spot.title}
+                  aria-pressed={isActive}
+                  onMouseEnter={() => setActiveId(spot.id)}
                   onClick={() => setActiveId(spot.id)}
                   className={`px-2.5 py-2 rounded-xl text-[10.5px] font-extrabold border transition text-center ${
                     isActive
