@@ -101,8 +101,10 @@ def app(environ, start_response):
     # work directly on https://hotelrateintel.com without requiring ?k=.
     is_public_or_token_path = (
         not path.startswith("/api/")
+        or path == "/api/health"
         or path.startswith("/api/public/")
         or path.startswith("/api/webhooks/")
+        or path.startswith("/api/billing/")
         or path.startswith("/api/accounts/register")
         or path.startswith("/api/client/")
         or path.startswith("/api/audit/")
@@ -222,7 +224,15 @@ def app(environ, start_response):
 </body></html>"""
         return _reply(start_response, "404 Not Found", not_found_html, ctype="text/html; charset=utf-8")
 
-    body = _read_body(environ) if environ.get("REQUEST_METHOD") == "POST" else {}
+    raw_post_bytes = b""
+    body = {}
+    if environ.get("REQUEST_METHOD") == "POST":
+        try:
+            length = int(environ.get("CONTENT_LENGTH") or 0)
+            raw_post_bytes = environ["wsgi.input"].read(length) if length > 0 else b""
+            body = json.loads(raw_post_bytes.decode("utf-8")) if raw_post_bytes else {}
+        except Exception:
+            body = {}
 
     if path.startswith("/api/public/landing"):
         mr = json.loads(_load("snapshot_market_research.json"))
@@ -347,6 +357,15 @@ def app(environ, start_response):
         notes = (body.get("notes") or "").strip()
         if not ph and not em:
             return _reply(start_response, "400 Bad Request", json.dumps({"ok": False, "error": "Enter a valid phone number or work email."}))
+        try:
+            from hri import cloud_store
+            cloud_store.save_inquiry(
+                name=nm, hotel_name=hn, phone=ph, email=em, role=role,
+                preferred_channel=pref, notes=notes,
+                hotel_id=int(body["hotel_id"]) if str(body.get("hotel_id") or "").isdigit() else None,
+            )
+        except Exception:
+            pass
         _notify_owner_resend(
             f"HOT WEBSITE INQUIRY [{pref.upper()}]: {hn} ({ph or em})",
             f"New Miami hotel inquiry on hotelrateintel.com:\n\nPreferred Reply Channel: {pref.upper()}\nHotel: {hn}\nName: {nm}\nRole: {role or 'Not specified'}\nPhone: {ph or 'Not provided'}\nEmail: {em or 'Not provided'}\nNotes: {notes or 'None'}\nHotel ID: {body.get('hotel_id') or ''}",
@@ -361,28 +380,60 @@ def app(environ, start_response):
             "message": f"Locked in! We'll {chan_label} shortly regarding {hn} ({ph or em}).",
         }))
     if path.startswith("/api/accounts/register") and environ.get("REQUEST_METHOD") == "POST":
+        from hri import cloud_store, billing
         em = (body.get("email") or "").strip()
         hn = (body.get("hotel_name") or "").strip()
+        area_in = (body.get("area") or "Miami Beach").strip()
+        pw = (body.get("password") or "").strip()
         hid = str(body.get("hotel_id") or "").strip()
         if not hid.isdigit():
             all_hotels = json.loads(_load("snapshot_hotels.json")).get("hotels") or []
             m = next((h for h in all_hotels if hn and hn.lower() in h.get("name", "").lower()), None)
-            hid = str(m["id"]) if m else "1"
+            hid = str(m["id"]) if m else "23"
         tier = (body.get("tier") or "free").strip().lower()
         uname = (body.get("username") or "").strip() or f"hotel{hid}"
         price_map = {"free": 0, "core_99": 99, "pro_199": 199, "portfolio_399": 399}
+        monthly_price = price_map.get(tier, 0)
+
+        persisted_acc = None
+        session_tok = f"demo-hotel-{hid}"
+        if cloud_store.is_db_configured():
+            if len(pw) < 6:
+                return _reply(start_response, "400 Bad Request", json.dumps({"ok": False, "error": "Password must be at least 6 characters."}))
+            acc, tok, err = cloud_store.register_account(
+                username=uname, email=em, password=pw, hotel_name=hn or f"Hotel #{hid}",
+                area=area_in, primary_hotel_id=int(hid), tier=tier, monthly_price=monthly_price,
+            )
+            if err:
+                return _reply(start_response, "409 Conflict", json.dumps({"ok": False, "error": err}))
+            persisted_acc = acc
+            session_tok = tok or session_tok
+
+        checkout_url = None
+        if monthly_price > 0 and billing.is_stripe_configured():
+            cs, _ = billing.create_checkout_session(
+                tier_id=tier, customer_email=em,
+                account_id=(persisted_acc or {}).get("id"),
+                hotel_name=hn or f"Hotel #{hid}",
+            )
+            if cs:
+                checkout_url = cs.get("checkout_url")
+
         _notify_owner_resend(
             f"NEW PORTAL SIGNUP ({tier.upper()}): {hn or ('Hotel #' + hid)}",
-            f"A hotel just registered on hotelrateintel.com!\n\nHotel: {hn or ('Hotel #' + hid)}\nEmail: {em}\nUsername: {uname}\nPlan Tier: {tier}\nDemo Link: https://hotelrateintel.com/portal?demo_hotel={hid}",
+            f"A hotel just registered on hotelrateintel.com!\n\nHotel: {hn or ('Hotel #' + hid)}\nEmail: {em}\nUsername: {uname}\nPlan Tier: {tier}\nPersisted to DB: {bool(persisted_acc)}\nDemo Link: https://hotelrateintel.com/portal?demo_hotel={hid}",
             skip=("smoke@" in em.lower()),
         )
         return _reply(start_response, "200 OK", json.dumps({
             "ok": True,
-            "token": f"demo-hotel-{hid}",
-            "portal_url": f"/portal?demo_hotel={hid}",
-            "account": {"id": int(hid), "username": uname, "tier": tier, "monthly_price": price_map.get(tier, 0), "primary_hotel_id": int(hid)},
+            "persisted": bool(persisted_acc),
+            "token": session_tok,
+            "checkout_url": checkout_url,
+            "portal_url": f"/portal?token={session_tok}" if persisted_acc else f"/portal?demo_hotel={hid}",
+            "account": persisted_acc or {"id": int(hid), "username": uname, "tier": tier, "monthly_price": monthly_price, "primary_hotel_id": int(hid)},
         }))
     if path.startswith("/api/client/login") and environ.get("REQUEST_METHOD") == "POST":
+        from hri import cloud_store
         dh = str(body.get("demo_hotel_id") or "").strip()
         if dh.isdigit() and body.get("demo", True):
             return _reply(start_response, "200 OK", json.dumps({
@@ -398,6 +449,10 @@ def app(environ, start_response):
             }))
         u = (body.get("username") or "").strip().lower()
         p = (body.get("password") or "").strip()
+        if cloud_store.is_db_configured() and u and p:
+            acc, tok = cloud_store.authenticate_account(u, p)
+            if acc and tok:
+                return _reply(start_response, "200 OK", json.dumps({"ok": True, "token": tok, "account": acc}))
         if u == "avalon" and p == "demo1234":
             return _reply(start_response, "200 OK", json.dumps({
                 "ok": True,
@@ -406,15 +461,20 @@ def app(environ, start_response):
             }))
         return _reply(start_response, "401 Unauthorized", json.dumps({"ok": False, "error": "Invalid hotel portal username or password. Use demo sandbox or register your hotel."}))
     if path.startswith("/api/client/portal"):
+        from hri import cloud_store
         dh = (params.get("demo_hotel") or [""])[0].strip()
         demo_flag = (params.get("demo") or [""])[0].strip() in ("1", "true", "yes")
         tok = (environ.get("HTTP_X_CLIENT_TOKEN") or (params.get("token") or [""])[0]).strip()
+        db_acc = cloud_store.get_account_by_token(tok) if tok.startswith("hri_") else None
+        if db_acc:
+            dh = str(db_acc.get("primary_hotel_id") or 23)
         if not dh and tok.startswith("demo-hotel-"):
             dh = tok.replace("demo-hotel-", "")
         if not dh and not demo_flag and not tok:
             return _reply(start_response, "401 Unauthorized", json.dumps({"ok": False, "error": "Client login required."}))
         hid = int(dh) if dh.isdigit() else 23
-        all_hotels = json.loads(_load("snapshot_hotels.json")).get("hotels") or []
+        latest_snap = cloud_store.get_latest_daily_snapshot() if cloud_store.is_db_configured() else None
+        all_hotels = (latest_snap[1] if latest_snap and latest_snap[1] else None) or (json.loads(_load("snapshot_hotels.json")).get("hotels") or [])
         pitches = json.loads(_load("snapshot_pitches.json"))
         primary = dict(next((h for h in all_hotels if int(h["id"]) == hid), all_hotels[0] if all_hotels else {}))
         area = primary.get("area") or "South Beach"
@@ -736,6 +796,66 @@ def app(environ, start_response):
         return _reply(start_response, "200 OK", json.dumps({
             "ok": True,
             "note": "stateless deploy: writes persist on the self-hosted instance"}))
+
+    if path == "/api/health":
+        from hri import cloud_store, billing
+        snap_date = None
+        if cloud_store.is_db_configured():
+            try:
+                snap = cloud_store.get_latest_daily_snapshot()
+                snap_date = snap[0] if snap else None
+            except Exception:
+                snap_date = None
+        return _reply(start_response, "200 OK", json.dumps({
+            "ok": True,
+            "database_configured": cloud_store.is_db_configured(),
+            "stripe_configured": billing.is_stripe_configured(),
+            "resend_configured": bool((os.environ.get("RESEND_API_KEY") or "").strip()),
+            "twilio_configured": bool((os.environ.get("TWILIO_ACCOUNT_SID") or "").strip()),
+            "latest_snapshot_date": snap_date or "static_snapshot",
+        }))
+    if path.startswith("/api/billing/checkout") and environ.get("REQUEST_METHOD") == "POST":
+        from hri import billing
+        tid = (body.get("tier_id") or "core_99").strip().lower()
+        cs, err = billing.create_checkout_session(
+            tier_id=tid,
+            customer_email=(body.get("email") or "").strip(),
+            account_id=int(body["account_id"]) if str(body.get("account_id") or "").isdigit() else None,
+            hotel_name=(body.get("hotel_name") or "Miami Boutique Hotel").strip(),
+            trial_days=int(body.get("trial_days") or 0),
+        )
+        if err or not cs:
+            return _reply(start_response, "200 OK", json.dumps({"ok": False, "setup_required": not billing.is_stripe_configured(), "error": err}))
+        return _reply(start_response, "200 OK", json.dumps({"ok": True, **cs}))
+    if path.startswith("/api/webhooks/stripe") and environ.get("REQUEST_METHOD") == "POST":
+        from hri import billing, cloud_store
+        sig = environ.get("HTTP_STRIPE_SIGNATURE") or ""
+        ok_sig, reason = billing.verify_stripe_webhook(raw_post_bytes, sig)
+        if not ok_sig:
+            return _reply(start_response, "400 Bad Request", json.dumps({"ok": False, "error": reason}))
+        etype = body.get("type") or ""
+        obj = (body.get("data") or {}).get("object") or {}
+        meta = obj.get("metadata") or {}
+        if etype == "checkout.session.completed":
+            tid = meta.get("tier_id") or "core_99"
+            plan = billing.TIER_PLANS.get(tid, billing.TIER_PLANS["core_99"])
+            cloud_store.update_account_billing(
+                account_id=int(meta["account_id"]) if str(meta.get("account_id") or "").isdigit() else None,
+                email=obj.get("customer_details", {}).get("email") or obj.get("customer_email"),
+                tier=tid,
+                monthly_price=plan["monthly_price"],
+                billing_status="active",
+                stripe_customer_id=obj.get("customer"),
+                stripe_subscription_id=obj.get("subscription"),
+            )
+        elif etype == "customer.subscription.deleted":
+            cloud_store.update_account_billing(
+                tier="free",
+                monthly_price=0,
+                billing_status="canceled",
+                stripe_subscription_id=obj.get("id"),
+            )
+        return _reply(start_response, "200 OK", json.dumps({"ok": True, "received": etype}))
 
     return _reply(start_response, "404 Not Found",
                   json.dumps({"error": "unknown endpoint", "path": path}, indent=1))

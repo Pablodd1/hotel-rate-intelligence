@@ -1,0 +1,43 @@
+name: Daily 530 AM Rate Refresh & 600 AM Brief
+
+on:
+  schedule:
+    # 10:30 UTC = 5:30 AM EST (6:30 AM EDT) every morning
+    - cron: '30 10 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (do not send live emails/SMS)'
+        required: false
+        default: 'false'
+
+jobs:
+  daily-brief:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install beautifulsoup4 curl_cffi lxml "psycopg[binary]"
+
+      - name: Run 5:30 AM Scrape & 6:00 AM Daily Briefs
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+          TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
+          TWILIO_FROM_NUMBER: ${{ secrets.TWILIO_FROM_NUMBER }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python scripts/daily_brief_runner.py --dry-run
+          else
+            python scripts/daily_brief_runner.py
+          fi

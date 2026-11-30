@@ -282,6 +282,10 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
       const d = await res.json()
       if (d?.ok && d.token) {
         setAuthParams(d.token, null)
+        if (d.checkout_url) {
+          window.location.href = d.checkout_url
+          return
+        }
         await hydratePortal(null, null)
         pushToast({
           tone: 'success',

@@ -1,15 +1,49 @@
-import React from 'react'
-import { CheckCircle2, Lock } from 'lucide-react'
+import React, { useState } from 'react'
+import { CheckCircle2, CreditCard, Lock } from 'lucide-react'
 import { usePortalStore } from '../../store/usePortalStore'
 import type { TierId } from '../../types/hospitality'
 
 export const PlansPage: React.FC = () => {
   const { portal, previewTier, hydratePortal, demoHotelId, pushToast } = usePortalStore()
   const activeTierId = previewTier || portal.active_tier.tier_id
+  const [checkoutLoading, setCheckoutLoading] = useState<string | null>(null)
 
   const handlePreviewTier = async (tid: TierId) => {
     await hydratePortal(demoHotelId, tid)
     pushToast({ tone: 'info', title: `Previewing ${tid.toUpperCase()}`, detail: 'Comp-set cap & features adjusted dynamically.' })
+  }
+
+  const handleStripeCheckout = async (tid: TierId) => {
+    setCheckoutLoading(tid)
+    try {
+      const res = await fetch('/api/billing/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tier_id: tid,
+          hotel_name: portal.primary_hotel?.name || 'Miami Boutique Hotel',
+          account_id: portal.account?.id || undefined,
+        }),
+      })
+      const d = await res.json()
+      if (d?.ok && d.checkout_url) {
+        window.location.href = d.checkout_url
+        return
+      }
+      pushToast({
+        tone: 'info',
+        title: 'Direct Billing Setup',
+        detail: d?.error || 'Call or text (786) 970-8366 to activate your 30-day pilot or monthly plan.',
+      })
+    } catch {
+      pushToast({
+        tone: 'info',
+        title: 'Direct Billing Desk',
+        detail: 'Reach jasmel@hotelrateintel.com or (786) 970-8366 to activate your subscription.',
+      })
+    } finally {
+      setCheckoutLoading(null)
+    }
   }
 
   return (
@@ -68,15 +102,32 @@ export const PlansPage: React.FC = () => {
                 </ul>
               </div>
 
-              <button
-                type="button"
-                onClick={() => handlePreviewTier(t.tier_id)}
-                className={`w-full py-2 rounded-xl text-xs font-bold transition ${
-                  isCurrent ? 'bg-white text-[#0B1B3B]' : 'bg-blue-600 text-white hover:bg-blue-700'
-                }`}
-              >
-                {isCurrent ? 'Currently Selected' : `Preview ${t.name}`}
-              </button>
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={() => handlePreviewTier(t.tier_id)}
+                  className={`w-full py-2 rounded-xl text-xs font-bold transition ${
+                    isCurrent ? 'bg-white text-[#0B1B3B]' : 'bg-blue-600 text-white hover:bg-blue-700'
+                  }`}
+                >
+                  {isCurrent ? 'Currently Selected' : `Preview ${t.name}`}
+                </button>
+                {t.monthly_price > 0 && (
+                  <button
+                    type="button"
+                    disabled={checkoutLoading === t.tier_id}
+                    onClick={() => handleStripeCheckout(t.tier_id)}
+                    className={`w-full py-2 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 border transition ${
+                      isCurrent
+                        ? 'bg-emerald-500 text-white border-emerald-400 hover:bg-emerald-600'
+                        : 'bg-[#F5F9FF] text-blue-700 border-[#DCE7F8] hover:bg-blue-50'
+                    }`}
+                  >
+                    <CreditCard className="w-3.5 h-3.5" />
+                    {checkoutLoading === t.tier_id ? 'Opening Stripe...' : `Subscribe $${t.monthly_price}/mo →`}
+                  </button>
+                )}
+              </div>
             </div>
           )
         })}

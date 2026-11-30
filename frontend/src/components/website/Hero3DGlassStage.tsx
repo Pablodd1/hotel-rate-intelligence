@@ -72,11 +72,11 @@ const CUTAWAY_HOTSPOTS: CutawayHotspot[] = [
   },
   {
     id: 'audit',
-    shortLabel: 'Auto Night Audit Calls',
-    title: 'Auto Calls to Night Auditors + Text & Email Alerts',
+    shortLabel: 'Night Audit Call Desk',
+    title: 'Night Audit Call-Around Desk + Text & Email Alerts',
     badge: 'SMS · EMAIL · 11:30 PM',
     plainSummary:
-      'Runs automated 11:30 PM & 3:30 AM Night Auditor call-arounds for live occupancy data and alerts you instantly by Text (SMS) and Email — you only review.',
+      'Equips your 11:30 PM & 3:30 AM Night Audit shifts with ready call-around scripts & shift logs, plus instant Text (SMS) and Email rate-leak alerts.',
     portalRoute: '/portal/call-desk',
     ctaLabel: 'Open Night Audit Desk',
     pinPos: 'bottom-[14%] right-[16%]',
@@ -91,13 +91,13 @@ const CORE_HIGHLIGHTS = [
   },
   {
     icon: TrendingUp,
-    title: 'All Auto — You Just Review',
-    detail: 'No human rate-shopping needed. Review your 6:00 AM price recommendation in 2 minutes.',
+    title: '6:00 AM Brief — You Just Review',
+    detail: 'No morning rate-shopping tabs. Review your 6:00 AM price recommendation in 2 minutes.',
   },
   {
     icon: PhoneCall,
-    title: 'Auto Calls to Night Auditors',
-    detail: 'Automated 11:30 PM & 3:30 AM Night Audit call-arounds collect live local occupancy & walk-in rates.',
+    title: 'Night Audit Call-Around Desk',
+    detail: '11:30 PM & 3:30 AM courtesy call scripts and shift logs capture live local occupancy & walk-in rates.',
   },
   {
     icon: BellRing,
@@ -164,7 +164,7 @@ export const Hero3DGlassStage: React.FC<Hero3DGlassStageProps> = ({
           </h1>
 
           <p className="text-xs sm:text-sm text-blue-100/95 leading-relaxed">
-            Built for independent Miami hotels: <b className="text-white">save money with less work</b>. Our system checks other local hotel websites and major booking sites, makes <b className="text-white">automatic calls to Night Auditors</b> for live occupancy data, and sends <b className="text-white">instant Text (SMS) &amp; Email alerts</b> — all automatic, no human needed except to review.
+            Built for independent Miami hotels: <b className="text-white">save money with less work</b>. Our platform checks nearby hotel websites and major booking sites automatically, includes an <b className="text-white">11:30 PM &amp; 3:30 AM Night Audit Call-Around Desk</b>, and sends <b className="text-white">instant Text (SMS) &amp; Email alerts</b> so you only spend 2 minutes reviewing.
           </p>
 
           {/* 6 Clear, Scannable Automation Highlights */}
