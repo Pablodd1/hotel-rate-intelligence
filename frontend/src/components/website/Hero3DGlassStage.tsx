@@ -228,14 +228,6 @@ export const Hero3DGlassStage: React.FC<Hero3DGlassStageProps> = ({
 
         {/* RIGHT SIDE: OPTION 2 — INTERACTIVE 3D ISOMETRIC BOUTIQUE HOTEL CUTAWAY */}
         <div className="lg:col-span-6 flex flex-col gap-3.5">
-          <div className="flex items-center justify-between px-1">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-blue-200">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              Interactive 3D Hotel Automation Map · Tap Any Zone
-            </span>
-            <span className="text-[10.5px] text-amber-200/90 hidden sm:inline">SMS + Email Alerts Included</span>
-          </div>
-
           <div
             onMouseMove={handlePointerMove}
             onMouseLeave={resetTilt}

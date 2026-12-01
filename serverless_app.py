@@ -277,6 +277,36 @@ def app(environ, start_response):
             res = generate_hospitality_concierge_reply(msg, lang=lang)
         res["owner_direct_phone"] = "+1 (786) 970-8366"
         return _reply(start_response, "200 OK", json.dumps(res))
+    if path.startswith("/api/public/tts") and environ.get("REQUEST_METHOD") == "POST":
+        import asyncio
+        txt = (body.get("text") or "").strip()[:600]
+        lang = (body.get("lang") or "en").strip().lower()
+        if not txt:
+            return _reply(start_response, "400 Bad Request", json.dumps({"ok": False, "error": "text required"}))
+        voice = "es-MX-DaliaNeural" if lang.startswith("es") else "en-US-AvaMultilingualNeural"
+        try:
+            import edge_tts
+
+            async def _synth() -> bytes:
+                buf = bytearray()
+                comm = edge_tts.Communicate(txt, voice)
+                async for chunk in comm.stream():
+                    if chunk["type"] == "audio":
+                        buf.extend(chunk["data"])
+                return bytes(buf)
+
+            audio_bytes = asyncio.run(_synth())
+            if not audio_bytes:
+                raise RuntimeError("Empty TTS stream")
+            return _reply(
+                start_response,
+                "200 OK",
+                audio_bytes,
+                ctype="audio/mpeg",
+                cache_control="no-store",
+            )
+        except Exception as exc:
+            return _reply(start_response, "502 Bad Gateway", json.dumps({"ok": False, "error": str(exc)}))
     if path.startswith("/api/public/unsubscribe"):
         import hashlib, hmac, time as _t, tempfile
         em = ((params.get("email") or [""])[0] or (body.get("email") or "")).strip().lower()

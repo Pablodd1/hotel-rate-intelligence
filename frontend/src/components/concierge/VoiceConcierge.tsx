@@ -95,7 +95,35 @@ export const VoiceConcierge: React.FC<VoiceConciergeProps> = ({ selectedHotelId 
   const scrollRef = useRef<HTMLDivElement | null>(null)
   const voicesRef = useRef<SpeechSynthesisVoice[]>([])
   const recRef = useRef<BrowserSpeechRecognition | null>(null)
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+  const audioUrlRef = useRef<string | null>(null)
+  const speakSeqRef = useRef(0)
   const finalHeardRef = useRef('')
+
+  const stopAudio = () => {
+    speakSeqRef.current += 1
+    if (audioRef.current) {
+      try {
+        audioRef.current.pause()
+        audioRef.current.currentTime = 0
+      } catch {
+        // ignore
+      }
+      audioRef.current = null
+    }
+    if (audioUrlRef.current) {
+      try {
+        URL.revokeObjectURL(audioUrlRef.current)
+      } catch {
+        // ignore
+      }
+      audioUrlRef.current = null
+    }
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel()
+    }
+    setSpeaking(false)
+  }
 
   useEffect(() => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
@@ -107,6 +135,7 @@ export const VoiceConcierge: React.FC<VoiceConciergeProps> = ({ selectedHotelId 
     window.speechSynthesis.onvoiceschanged = loadVoices
     return () => {
       window.speechSynthesis.onvoiceschanged = null
+      stopAudio()
       try {
         recRef.current?.abort()
       } catch {
@@ -125,39 +154,76 @@ export const VoiceConcierge: React.FC<VoiceConciergeProps> = ({ selectedHotelId 
     setLiveTranscript('')
   }
 
-  const speakText = (rawText: string, targetLang: 'en' | 'es' = lang, autoResumeMic = false) => {
-    if (!voiceOn || typeof window === 'undefined' || !('speechSynthesis' in window) || !rawText) return
-    try {
-      stopMic()
-      window.speechSynthesis.cancel()
-      const clean = rawText
-        .replace(/[*_`#→]/g, '')
-        .replace(/\$(\d+)/g, '$1 dollars')
-        .replace(/\s+/g, ' ')
-        .trim()
-      const u = new SpeechSynthesisUtterance(clean)
-      u.lang = targetLang === 'es' ? 'es-US' : 'en-US'
-      // Warm, energetic, human boutique-hotel front-desk cadence
-      u.rate = targetLang === 'es' ? 1.04 : 1.05
-      u.pitch = 1.08
-      u.volume = 1.0
-      const voices = voicesRef.current.length ? voicesRef.current : window.speechSynthesis.getVoices() || []
-      const match = pickWarmHospitalityVoice(voices, targetLang)
-      if (match) u.voice = match
-      u.onstart = () => setSpeaking(true)
-      u.onend = () => {
-        setSpeaking(false)
-        if (autoResumeMic && handsFree) {
-          setTimeout(() => {
-            startMicInternal(targetLang)
-          }, 280)
-        }
-      }
-      u.onerror = () => setSpeaking(false)
-      window.speechSynthesis.speak(u)
-    } catch {
+  const speakBrowserFallback = (clean: string, targetLang: 'en' | 'es', autoResumeMic: boolean) => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
+    const u = new SpeechSynthesisUtterance(clean)
+    u.lang = targetLang === 'es' ? 'es-US' : 'en-US'
+    u.rate = 1.02
+    u.pitch = 1.02
+    u.volume = 1.0
+    const voices = voicesRef.current.length ? voicesRef.current : window.speechSynthesis.getVoices() || []
+    const match = pickWarmHospitalityVoice(voices, targetLang)
+    if (match) u.voice = match
+    u.onstart = () => setSpeaking(true)
+    u.onend = () => {
       setSpeaking(false)
+      if (autoResumeMic && handsFree) {
+        setTimeout(() => startMicInternal(targetLang), 280)
+      }
     }
+    u.onerror = () => setSpeaking(false)
+    window.speechSynthesis.speak(u)
+  }
+
+  const speakText = (rawText: string, targetLang: 'en' | 'es' = lang, autoResumeMic = false) => {
+    if (!voiceOn || typeof window === 'undefined' || !rawText) return
+    stopMic()
+    stopAudio()
+    const seq = speakSeqRef.current
+    const clean = rawText
+      .replace(/[*_`#→]/g, '')
+      .replace(/\$(\d+)/g, '$1 dollars')
+      .replace(/\s+/g, ' ')
+      .trim()
+    if (!clean) return
+
+    // Primary: real human neural voice via /api/public/tts (AvaMultilingualNeural / DaliaNeural)
+    fetch('/api/public/tts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: clean, lang: targetLang }),
+    })
+      .then((res) => (res.ok ? res.blob() : Promise.reject(new Error('tts_unavailable'))))
+      .then((blob) => {
+        if (seq !== speakSeqRef.current || !blob || blob.size < 200) return
+        const url = URL.createObjectURL(blob)
+        audioUrlRef.current = url
+        const audio = new Audio(url)
+        audioRef.current = audio
+        audio.onplay = () => setSpeaking(true)
+        audio.onended = () => {
+          setSpeaking(false)
+          if (audioUrlRef.current === url) {
+            URL.revokeObjectURL(url)
+            audioUrlRef.current = null
+          }
+          if (autoResumeMic && handsFree) {
+            setTimeout(() => startMicInternal(targetLang), 280)
+          }
+        }
+        audio.onerror = () => {
+          setSpeaking(false)
+          speakBrowserFallback(clean, targetLang, autoResumeMic)
+        }
+        audio.play().catch(() => {
+          speakBrowserFallback(clean, targetLang, autoResumeMic)
+        })
+      })
+      .catch(() => {
+        if (seq === speakSeqRef.current) {
+          speakBrowserFallback(clean, targetLang, autoResumeMic)
+        }
+      })
   }
 
   const handleToggleOpen = (forceOpen?: boolean, withCallback?: boolean) => {
@@ -173,10 +239,7 @@ export const VoiceConcierge: React.FC<VoiceConciergeProps> = ({ selectedHotelId 
       speakText(welcome, lang, false)
     } else if (!next) {
       stopMic()
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel()
-        setSpeaking(false)
-      }
+      stopAudio()
     }
   }
 
@@ -419,7 +482,7 @@ export const VoiceConcierge: React.FC<VoiceConciergeProps> = ({ selectedHotelId 
                 onClick={() => {
                   const n = !voiceOn
                   setVoiceOn(n)
-                  if (!n && 'speechSynthesis' in window) window.speechSynthesis.cancel()
+                  if (!n) stopAudio()
                 }}
                 aria-label="Toggle speech output"
                 className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20"
