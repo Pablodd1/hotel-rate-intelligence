@@ -18,6 +18,8 @@ describe('HotelRateIntel Ember V20 Application', () => {
         <AppRoutes />
       </MemoryRouter>
     )
+    expect(screen.getByText(/6:00 AM Miami Rate Intel · Direct BAR Protection/i)).toBeInTheDocument()
+    expect(screen.getAllByText(/Fixed by 6 AM\./i).length).toBeGreaterThanOrEqual(1)
     expect(screen.getByText(/Competitor & Other Hotel Pricing — Automatically Know What Price to Charge/i)).toBeInTheDocument()
     expect(screen.getByText(/Interactive 3D Hotel Automation Map/i)).toBeInTheDocument()
     expect(screen.getAllByText(/Night Audit Call-Around Desk/i).length).toBeGreaterThanOrEqual(1)

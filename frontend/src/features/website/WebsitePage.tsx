@@ -43,6 +43,7 @@ import { usePortalStore } from '../../store/usePortalStore'
 import { VoiceConcierge } from '../../components/concierge/VoiceConcierge'
 import { ModalDialog } from '../../components/ui/ModalDialog'
 import { Hero3DGlassStage } from '../../components/website/Hero3DGlassStage'
+import { PendulumHero } from '../../components/website/PendulumHero'
 
 const registerSchema = z.object({
   hotel_name: z.string().min(2, 'Enter your hotel name'),
@@ -385,6 +386,47 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
             </button>
           </div>
         </header>
+
+        {/* UPPER HERO: 3D PENDULUM WIPER HERO */}
+        <PendulumHero
+          className="rounded-[28px] border border-blue-300/25 shadow-[0_28px_70px_rgba(3,10,28,0.55)]"
+          questions={[
+            { text: 'OTAs undercutting you?', link: '/portal/comp-set?demo_hotel=23' },
+            { text: 'Guessing room rates?', link: '/portal/auto-pricing?demo_hotel=23' },
+            { text: 'Suites mismatched?', link: '/portal/room-match?demo_hotel=23' },
+            { text: 'Missing night calls?', link: '/portal/call-desk?demo_hotel=23' },
+            { text: 'Overpaying for RMS?', link: '/pricing' },
+          ]}
+          answer="Fixed by 6 AM."
+          answerLink="/portal?demo_hotel=23"
+          colors={{
+            bg: '#0B1B3B',
+            bg2: '#2563EB',
+            paper: '#F7FAFF',
+            ink: '#93C5FD',
+            tile: '#07122B',
+          }}
+          cordColor="#60A5FA"
+          wipe={true}
+          speed={1}
+          tileScale={1}
+          letters="HRI"
+          logo=""
+          uppercase={true}
+        >
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#07122B]/80 backdrop-blur-md border border-blue-300/35 text-[11px] font-extrabold text-blue-100 tracking-wide">
+              6:00 AM Miami Rate Intel · Direct BAR Protection
+            </span>
+            <button
+              type="button"
+              onClick={() => navigate(`/portal?demo_hotel=${selectedSampleId}`)}
+              className="px-4 py-1.5 rounded-full bg-white text-[#0B1B3B] hover:bg-blue-50 text-xs font-extrabold shadow-lg transition"
+            >
+              See Rates Free →
+            </button>
+          </div>
+        </PendulumHero>
 
         {/* SEGMENT 1: 6:00 AM MIAMI ART DECO HERO + INTERACTIVE 3D FLOATING GLASS FUNCTIONS DECK */}
         <Hero3DGlassStage
