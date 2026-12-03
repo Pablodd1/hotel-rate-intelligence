@@ -294,13 +294,68 @@ def generate_hospitality_concierge_reply(msg: str, lang: str = "en", matched_hot
             ],
         }
 
+    # Custom Hotel Apps, Departmental AI & AI Dynamic Pro (aidynamic.pro)
+    if any(k in low for k in ("custom", "app", "department", "aidynamic", "build", "workflow", "integration", "pms", "whatsapp", "voice desk", "personaliz", "departamento", "aplicacion", "solucion")):
+        if is_es:
+            reply = (
+                "Además de HotelRateIntel para paridad de tarifas y monitoreo diario a las 6:00 AM, en AI Dynamic Pro Miami (aidynamic.pro) "
+                "construimos aplicaciones y soluciones de IA a la medida para cada departamento de tu hotel: Reservas, Recepción, Auditoría Nocturna, Housekeeping, Mantenimiento y Ventas — "
+                "incluyendo recepción bilingüe 24/7 por voz y WhatsApp, flujos PMS/SynXis/Cloudbeds/Mews y nuestra Auditoría de IA de $99 en 48 horas. "
+                "Llámanos al (786) 970-8366, escribe a jasmel@hotelrateintel.com o deja tu número abajo para contactarte hoy."
+            )
+        else:
+            reply = (
+                "Alongside HotelRateIntel's daily 6:00 AM rate parity & comp-set platform, our engineering team at AI Dynamic Pro Miami (aidynamic.pro) "
+                "builds custom apps and AI workflows tailored for any hotel or department — Reservations, Front Office, Night Audit, Housekeeping, Maintenance, and Sales. "
+                "That includes 24/7 bilingual AI voice & WhatsApp front-desk routing, custom PMS integrations (SynXis, Cloudbeds, Mews), and a $99 48-hour Hospitality AI Audit. "
+                "Call us directly at +1 (786) 970-8366, email jasmel@hotelrateintel.com, or tap Request Call below so we reach out right away."
+            )
+        return {
+            "ok": True,
+            "persona": "AI Front Desk · HotelRateIntel & AI Dynamic Pro",
+            "lang": "es" if is_es else "en",
+            "reply": reply,
+            "actions": [
+                {"label": "Request Call / Send My Info", "type": "callback_form"},
+                {"label": "Call (786) 970-8366", "type": "link", "url": "tel:+17869708366"},
+                {"label": "Explore aidynamic.pro ↗", "type": "link", "url": "https://www.aidynamic.pro/"},
+            ],
+        }
+
+    # Direct Contact / Phone Call / WhatsApp / Email Lead Capture
+    if any(k in low for k in ("contact", "call me", "phone", "number", "whatsapp", "email", "talk to", "human", "jasmel", "llamar", "telefono", "correo", "contacto")):
+        if is_es:
+            reply = (
+                "Puedes hablar directamente con nuestro equipo en Miami llamando o escribiendo por WhatsApp al +1 (786) 970-8366, "
+                "o por correo a jasmel@hotelrateintel.com. También puedes tocar 'Request Call' abajo para dejar tu número y hotel y te devolvemos la llamada de inmediato."
+            )
+        else:
+            reply = (
+                "You can reach our Miami hospitality team directly at +1 (786) 970-8366 (Phone, SMS, or WhatsApp) or email jasmel@hotelrateintel.com. "
+                "Or tap Request Call below to enter your phone number and hotel name — Jasmel receives an instant alert and calls you right back."
+            )
+        return {
+            "ok": True,
+            "persona": "AI Front Desk · HotelRateIntel & AI Dynamic Pro",
+            "lang": "es" if is_es else "en",
+            "reply": reply,
+            "actions": [
+                {"label": "Request Call / Leave Info", "type": "callback_form"},
+                {"label": "Call (786) 970-8366", "type": "link", "url": "tel:+17869708366"},
+                {"label": "WhatsApp Miami Desk ↗", "type": "link", "url": "https://wa.me/17869708366"},
+            ],
+        }
+
     # Default executive hospitality welcome / AI response
     facts = (
-        "Brand: HotelRateIntel — Made by Hoteliers (20 years luxury hotels & residential hospitality), Powered by AI. "
-        "Features: Suite-vs-Suite & Double-vs-Double room comparison (rollaways, resort fees, HK cadence), "
-        "OOO/OOS/Housekeeping live inventory -> AI Auto-Pricing + Telegram tags, Overnight Courtesy Call-Around Desk "
-        "(Pre-Audit 11:30 PM-1:15 AM & Post-Audit 3:30 AM-4:45 AM), Competitor Email Rate Inquiry, $0 Free / $99 Core / $199 Pro, "
-        "and $99 48-Hour Hospitality AI Audit."
+        "Brand: HotelRateIntel (hotelrateintel.com) & AI Dynamic Pro Miami (aidynamic.pro) — Built by Jasmel Acosta (20 yrs luxury hotel & residential hospitality) and Juan Diaz (10+ yrs AI/ML engineering). "
+        "HotelRateIntel Features: Daily 6:00 AM competitor & OTA parity checks (Booking.com, Expedia, Agoda, Vio.com, Trip.com, local hotel sites), "
+        "Suite-vs-Suite & Double-vs-Double room comparison (rollaways, Miami resort fees, 14% tax, HK cadence), "
+        "OOO/OOS/Housekeeping live inventory -> AI BAR recommendations, Night Audit Call-Around Desk (11:30 PM & 3:30 AM), "
+        "Plans: $0 Free Starter, $99/mo Boutique Core, $199/mo Pro Call Desk, $399/mo Multi-Property (month-to-month, no contract). "
+        "Custom Solutions (aidynamic.pro): Custom apps & AI automation for every hotel department (Reservations, Front Office, Night Audit, Housekeeping, Maintenance, Sales), "
+        "24/7 bilingual voice/WhatsApp desk, and $99 48-Hour Hospitality AI Audit. "
+        "Contact: +1 (786) 970-8366 (Call/SMS/WhatsApp), jasmel@hotelrateintel.com."
     )
     ai_txt = _try_gemini_closer(msg, facts)
     if is_es:

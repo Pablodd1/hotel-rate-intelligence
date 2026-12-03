@@ -24,7 +24,8 @@ describe('HotelRateIntel Ember V20 Application', () => {
     expect(screen.getAllByText(/Night Audit Call-Around Desk/i).length).toBeGreaterThanOrEqual(1)
     expect(screen.getAllByText(/Instant Text \(SMS\) & Email Alerts/i).length).toBeGreaterThanOrEqual(1)
     expect(screen.getByText(/6 Everyday Hotel Problems We Solve Before 6:00 AM/i)).toBeInTheDocument()
-    expect(screen.getByText(/Live Voice Concierge/i)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Open Hospitality AI Voice Concierge/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Call AI Front Desk/i })).toBeInTheDocument()
 
     // Test interactive 3D cutaway hotspot selection updates active spotlight CTA
     fireEvent.click(screen.getByRole('button', { name: /Auto-Price When Rooms Break/i }))

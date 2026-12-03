@@ -80,15 +80,15 @@ export const VoiceConcierge: React.FC<VoiceConciergeProps> = ({ selectedHotelId 
   const [cbName, setCbName] = useState('')
   const [cbStatus, setCbStatus] = useState('')
   const [actions, setActions] = useState<QuickAction[]>([
+    { label: 'Custom Hotel Apps (aidynamic.pro)', type: 'ask_custom' },
     { label: 'Suite vs. Suite & Fees', type: 'ask_suite' },
-    { label: 'Pre vs. Post Night Audit', type: 'ask_audit' },
-    { label: 'OOO / OOS Auto-Price', type: 'ask_ooo' },
-    { label: 'Book $99 AI Audit', type: 'link', url: 'https://www.aidynamic.pro/booking' },
+    { label: 'Night Audit Call Desk', type: 'ask_audit' },
+    { label: 'Call (786) 970-8366', type: 'link', url: 'tel:+17869708366' },
   ])
   const [messages, setMessages] = useState<ChatItem[]>([
     {
       role: 'bot',
-      text: 'Welcome to HotelRateIntel Miami! Built by local hoteliers with 20 years in luxury hospitality — tap the microphone and talk to me live, or choose any topic below!',
+      text: 'Welcome to HotelRateIntel & AI Dynamic Pro Miami! Ask about automated 6 AM hotel pricing, custom apps for any hotel department, or tap Call AI Front Desk / Request Call to speak with us directly.',
     },
   ])
 
@@ -366,9 +366,11 @@ export const VoiceConcierge: React.FC<VoiceConciergeProps> = ({ selectedHotelId 
       } else if (err === 'no-speech') {
         setMicHint('I did not catch that — tap the mic and speak closer to your microphone.')
       } else if (err === 'audio-capture') {
-        setMicHint('No microphone detected on this device. Check your audio input or type your question below.')
+        setMicHint('No microphone detected on this device. Type below or call +1 (786) 970-8366.')
+      } else if (err === 'network') {
+        setMicHint('Live browser mic is blocked in this preview window — type your question below, tap any topic, or call (786) 970-8366.')
       } else if (err && err !== 'aborted') {
-        setMicHint(`Voice input paused (${err}). Tap the mic to try again or type below.`)
+        setMicHint(`Voice input paused (${err}). Type below or tap Request Call to speak with our Miami desk.`)
       }
     }
 
@@ -422,16 +424,27 @@ export const VoiceConcierge: React.FC<VoiceConciergeProps> = ({ selectedHotelId 
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => handleToggleOpen()}
-        aria-label="Open Hospitality AI Voice Concierge"
-        className="fixed bottom-4 left-4 sm:left-auto sm:right-5 z-[70] inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full text-xs font-extrabold text-white shadow-xl border border-blue-300/40 bg-gradient-to-r from-[#0D255B] via-[#1744A6] to-[#2563EB] hover:brightness-110 transition"
-      >
-        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-        <Sparkles className="w-3.5 h-3.5 text-blue-200" />
-        <span>Live Voice Concierge · Tap to Talk Live</span>
-      </button>
+      <div className="fixed bottom-3 right-3 sm:bottom-4 sm:right-5 z-[70] flex items-center gap-2">
+        <a
+          href="tel:+17869708366"
+          aria-label="Call AI Front Desk"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-xs font-extrabold text-white shadow-xl border border-emerald-300/50 bg-emerald-600 hover:bg-emerald-500 transition"
+        >
+          <Phone className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">Call AI Front Desk</span>
+          <span className="sm:hidden">Call</span>
+        </a>
+        <button
+          type="button"
+          onClick={() => handleToggleOpen()}
+          aria-label="Open Hospitality AI Voice Concierge"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-extrabold text-white shadow-xl border border-blue-300/40 bg-gradient-to-r from-[#0D255B] via-[#1744A6] to-[#2563EB] hover:brightness-110 transition"
+        >
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+          <Sparkles className="w-3.5 h-3.5 text-blue-200" />
+          <span>Chat &amp; Voice AI</span>
+        </button>
+      </div>
 
       {open && (
         <div className="fixed bottom-16 right-4 z-[75] w-[min(400px,calc(100vw-24px))] rounded-3xl bg-white border border-[#DCE7F8] shadow-emberShell overflow-hidden flex flex-col max-h-[80vh]">
@@ -553,6 +566,15 @@ export const VoiceConcierge: React.FC<VoiceConciergeProps> = ({ selectedHotelId 
                     {a.label}
                   </a>
                 )
+              ) : a.type === 'callback_form' ? (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setShowCallback(true)}
+                  className="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10.5px] font-bold hover:bg-emerald-100"
+                >
+                  {a.label}
+                </button>
               ) : (
                 <button
                   key={idx}
