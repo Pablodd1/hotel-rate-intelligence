@@ -282,9 +282,9 @@ def get_channel_readiness(cfg: dict) -> dict:
         "channels": {
             "email": {
                 "ready": email_live,
-                "provider": "brevo" if brevo_key else ("resend" if resend_key else "smtp"),
-                "cost_estimate": "$0/mo (Brevo 300/day or Resend 3k/mo free tier)",
-                "missing": [] if email_live else ["brevo_api_key OR resend_api_key OR smtp_user+smtp_pass"],
+                "provider": "resend" if resend_key else ("smtp" if smtp_ok else "brevo"),
+                "cost_estimate": "$0/mo (Resend 3k/mo free tier)",
+                "missing": [] if email_live else ["resend_api_key OR smtp_user+smtp_pass"],
             },
             "sms": {
                 "ready": sms_live,
@@ -360,11 +360,32 @@ def _send_live_email(cfg: dict, to_email: str, subject: str, body_text: str, htm
     reply_to = (out_cfg.get("reply_to_email") or em_cfg.get("to_email") or "jasmelacosta@gmail.com").strip()
     full_body = f"{body_text.rstrip()}\n\n--\n{sender_name} | {phys_addr}\nReply STOP to opt out of future local rate briefs."
 
-    pref = (out_cfg.get("email_provider") or "smtp").lower()
+    pref = (out_cfg.get("email_provider") or "resend").lower()
     brevo_key = (out_cfg.get("brevo_api_key") or os.environ.get("BREVO_API_KEY") or "").strip()
     resend_key = (out_cfg.get("resend_api_key") or os.environ.get("RESEND_API_KEY") or "").strip()
 
-    if (pref == "brevo" and brevo_key) or (brevo_key and pref != "resend"):
+    if resend_key and pref != "smtp":
+        payload_r = {
+            "from": f"{sender_name} <{from_email}>",
+            "to": [to_email],
+            "reply_to": [reply_to],
+            "subject": subject,
+            "text": full_body,
+            "headers": {
+                "List-Unsubscribe": f"<mailto:{reply_to}?subject=Unsubscribe>",
+                "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+            },
+        }
+        if html_body:
+            payload_r["html"] = html_body
+        ok, code, resp = _http_json(
+            "https://api.resend.com/emails",
+            payload_r,
+            headers={"Authorization": f"Bearer {resend_key}"},
+        )
+        return {"ok": ok, "provider": "resend", "msg_id": resp.get("id", ""), "error": resp.get("error") or resp.get("message", "")}
+
+    if pref == "brevo" and brevo_key:
         payload_b = {
             "sender": {"name": sender_name, "email": from_email},
             "to": [{"email": to_email}],
@@ -380,17 +401,6 @@ def _send_live_email(cfg: dict, to_email: str, subject: str, body_text: str, htm
             headers={"api-key": brevo_key},
         )
         return {"ok": ok, "provider": "brevo", "msg_id": resp.get("messageId", ""), "error": resp.get("error") or resp.get("message", "")}
-
-    if resend_key:
-        payload_r = {"from": f"{sender_name} <{from_email}>", "to": [to_email], "reply_to": [reply_to], "subject": subject, "text": full_body}
-        if html_body:
-            payload_r["html"] = html_body
-        ok, code, resp = _http_json(
-            "https://api.resend.com/emails",
-            payload_r,
-            headers={"Authorization": f"Bearer {resend_key}"},
-        )
-        return {"ok": ok, "provider": "resend", "msg_id": resp.get("id", ""), "error": resp.get("error") or resp.get("message", "")}
 
     host = (em_cfg.get("smtp_host") or "").strip()
     port = int(em_cfg.get("smtp_port") or 587)
