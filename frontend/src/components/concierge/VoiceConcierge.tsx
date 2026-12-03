@@ -88,7 +88,7 @@ export const VoiceConcierge: React.FC<VoiceConciergeProps> = ({ selectedHotelId 
   const [messages, setMessages] = useState<ChatItem[]>([
     {
       role: 'bot',
-      text: 'Welcome to HotelRateIntel & AI Dynamic Pro Miami! Ask about automated 6 AM hotel pricing, custom apps for any hotel department, or tap Call AI Front Desk / Request Call to speak with us directly.',
+      text: 'Welcome to HotelRateIntel & AI Dynamic Pro Miami! You can speak or chat with us directly right here — I can answer all your questions about 6 AM hotel rate parity, custom department apps, or connect you straight to the owners (Jasmel Acosta & Juan Diaz) for further details.',
     },
   ])
 
@@ -234,8 +234,8 @@ export const VoiceConcierge: React.FC<VoiceConciergeProps> = ({ selectedHotelId 
       setSpokeWelcome(true)
       const welcome =
         lang === 'es'
-          ? '¡Hola y bienvenido a HotelRateIntel Miami! Qué gusto saludarte. Fuimos creados por hoteleros locales con veinte años en hospitalidad de lujo. Presiona el micrófono y dime el nombre de tu hotel para revisar tus tarifas hoy mismo.'
-          : 'Hello and welcome to HotelRateIntel Miami! So glad you stopped by. We were built right here by hoteliers with twenty years in luxury hospitality. Tap the microphone and tell me your Miami hotel name, or ask about Suite to Suite matching and overnight audit tools!'
+          ? '¡Hola y bienvenido a HotelRateIntel y AI Dynamic Pro Miami! Puedes hablar o chatear con nosotros directamente aquí. Puedo responder todas tus preguntas sobre tarifas de hotel, aplicaciones a la medida para tus departamentos, o conectarte directo con los dueños para más detalles.'
+          : 'Hello and welcome to HotelRateIntel and AI Dynamic Pro Miami! You can speak or chat with us directly right here. I can answer all of your questions about hotel rate parity, custom apps for your departments, or connect you straight to the owners for further details.'
       speakText(welcome, lang, false)
     } else if (!next) {
       stopMic()
