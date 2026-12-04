@@ -29,3 +29,7 @@
 - Field Guides & Walkthrough Video: https://hotelrateintel.com/blog
 - Privacy Policy & Terms: https://hotelrateintel.com/privacy | https://hotelrateintel.com/terms
 - XML Sitemap: https://hotelrateintel.com/sitemap.xml
+
+## Parent Engineering & Sister Ventures
+- **AI Dynamic Pro (`https://www.aidynamic.pro`)**: Custom enterprise AI development, 24/7 bilingual voice receptionists (`JAss`), and corporate AI training.
+- **Medical Billing Miami Beach (`https://medicalbillingmb.com`)**: Sister HIPAA-aligned healthcare revenue cycle management & legal medical bill chronology platform.

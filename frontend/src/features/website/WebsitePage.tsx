@@ -1355,6 +1355,38 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
           )}
         </ModalDialog>
 
+        <section className="ember-card p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10.5px] font-extrabold uppercase">
+              Neighbor GM Referral Credit
+            </div>
+            <h3 className="text-base font-extrabold text-[#0B1B3B]">
+              Refer 1 Neighbor Boutique GM → Both Properties Get 1 Month Free ($99 Credit)
+            </h3>
+            <p className="text-xs text-[#475B80]">
+              Know a GM or owner on Collins Ave, Ocean Dr, or MiMo losing direct bookings to Agoda/Vio undercuts? Share your direct audit link.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent('Check out HotelRateIntel (hotelrateintel.com) — catches Agoda/Vio OTA undercuts by 6 AM for $99/mo flat (no contract). Mention my hotel for a free 7-day brief + 1 month free!')}`}
+              target="_blank"
+              rel="noreferrer"
+              className="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition inline-flex items-center gap-1.5"
+            >
+              <MessageSquare className="w-3.5 h-3.5" />
+              <span>Share via WhatsApp</span>
+            </a>
+            <a
+              href={`mailto:?subject=${encodeURIComponent('6 AM Miami Hotel OTA Rate & Parity Brief ($99/mo flat)')}&body=${encodeURIComponent('Hey — thought of your property. HotelRateIntel (https://hotelrateintel.com) tracks Booking/Agoda/Vio undercuts vs. Direct BAR by 6 AM for $99/mo flat (7-day free trial, zero contract).')}`}
+              className="px-3.5 py-2 rounded-xl bg-[#F2F6FD] border border-[#DCE7F8] text-[#0B1B3B] text-xs font-bold hover:bg-blue-50 transition inline-flex items-center gap-1.5"
+            >
+              <Mail className="w-3.5 h-3.5" />
+              <span>Refer by Email</span>
+            </a>
+          </div>
+        </section>
+
         <footer className="text-center text-xs text-blue-100/90 py-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
           <b>HotelRateIntel · North Miami, FL 33161</b>
           <span>·</span>
@@ -1379,6 +1411,24 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
             className="underline hover:text-white inline-flex items-center gap-1"
           >
             LinkedIn <ExternalLink className="w-3 h-3" />
+          </a>
+          <span>·</span>
+          <a
+            href="https://www.aidynamic.pro/?utm_source=hotelrateintel&utm_medium=footer"
+            target="_blank"
+            rel="noreferrer"
+            className="underline hover:text-white inline-flex items-center gap-1"
+          >
+            Engineered by AI Dynamic Pro <ExternalLink className="w-3 h-3" />
+          </a>
+          <span>·</span>
+          <a
+            href="https://medicalbillingmb.com/?utm_source=hotelrateintel&utm_medium=footer"
+            target="_blank"
+            rel="noreferrer"
+            className="underline hover:text-white inline-flex items-center gap-1"
+          >
+            Sister Healthcare AI: MBMB <ExternalLink className="w-3 h-3" />
           </a>
         </footer>
       </div>
