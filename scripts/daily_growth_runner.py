@@ -155,7 +155,7 @@ def main():
                     f"Hi {short_h} Reservations Team,\n\n"
                     f"Quick follow-up in case yesterday's OTA parity graphic got buried — your private 1-click rate panel is still live here: {demo_link}.\n\n"
                     f"Want me to turn on the free 6:00 AM daily rate brief for this week? Just reply yes and I'll activate it.\n\n"
-                    f"Best,\nJasmel Acosta · North Miami, FL 33161 (Reply STOP to opt out)"
+                    f"Best,\nJasmel Acosta · 401 69th St, Miami Beach, FL 33141 (Reply STOP to opt out)"
                 )
                 sres = outreach_engine._send_live_email(cfg, em, subj, body)
                 st = "sent_live" if sres.get("ok") else "failed"

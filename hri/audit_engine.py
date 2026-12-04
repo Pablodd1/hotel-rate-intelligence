@@ -456,7 +456,7 @@ def _build_audit_email_html(audit_data: dict, base_url: str, sender_name: str = 
       <a href="{base_url}/website?hotel_id={hid}#register" style="display:inline-block;background:#1c1917;color:#ffffff;font-weight:800;font-size:13px;padding:11px 18px;border-radius:999px;text-decoration:none;">Claim Free ($0/mo) Account</a>
     </div>
     <p style="font-size:11px;color:#78716c;border-top:1px solid #e7e0d4;padding-top:10px;margin:10px 0 0;">
-      {html_lib.escape(sender_name)} · Hotel Rate Intelligence · North Miami, FL 33161 (Reply STOP to opt out)
+      {html_lib.escape(sender_name)} · Hotel Rate Intelligence · 401 69th St, Miami Beach, FL 33141 (Reply STOP to opt out)
     </p>
   </div>
 </body></html>"""
@@ -500,7 +500,7 @@ def send_audit_email_to_leaders(conn, cfg: dict, payload: dict) -> dict:
         f"Our live audit on {short_h} caught: {da['verdict']} "
         f"(Recommended BAR: ${da['recommended_bar']}/nt · Est. +${da['total_annual_roi']:,}/yr recovery & {da['staff_hours_saved_mo']} staff hrs/mo saved).\n\n"
         f"Want me to send tomorrow's 6 AM rate brief, or check your private visual demo panel at {demo_link} (free login: {reg_link})?\n\n"
-        f"Best,\nJasmel Acosta · North Miami, FL 33161 (Reply STOP to opt out)"
+        f"Best,\nJasmel Acosta · 401 69th St, Miami Beach, FL 33141 (Reply STOP to opt out)"
     )
     html_body = _build_audit_email_html(audit_data, base, (cfg.get("outreach") or {}).get("sender_name") or "Jasmel Acosta")
 

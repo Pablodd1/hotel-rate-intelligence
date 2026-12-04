@@ -20,8 +20,10 @@ CLI usage:
 import argparse
 import hashlib
 import hmac
+import html as html_lib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -32,6 +34,11 @@ import urllib.request
 from . import config as cfgmod
 from . import db as dbmod
 from .hotel_sites import verify_email_mx
+
+PHYSICAL_ADDRESS = "401 69th St, Miami Beach, FL 33141"
+_LEAD_PROOF_CACHE: dict[int, dict] | None = None
+_BANNED_PHRASES = ("act now", "click here now", "100% free guaranteed", "limited time only")
+_UNRENDERED_TAG_RE = re.compile(r"\{(?:hotel_name|short_name|area|area_lower)\}")
 
 VIDEO_POSTER_URL = "https://hotelrateintel.com/assets/hri_10s_poster.png"
 BLOGS_VIDEO_LINK = "https://hotelrateintel.com/#blogs"
@@ -443,6 +450,72 @@ def check_dns_deliverability(domain: str = "hotelrateintel.com") -> dict:
     return {"domain": domain, "dkim_resend": dkim, "dmarc": dmarc, "spf_root": spf_root}
 
 
+def _load_live_lead_proof(hotel_id: int) -> dict:
+    """Load real verified OTA rate-leak signal from api/snapshot_leads.json for personalization."""
+    global _LEAD_PROOF_CACHE
+    if _LEAD_PROOF_CACHE is None:
+        cache: dict[int, dict] = {}
+        snap_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "api", "snapshot_leads.json")
+        if os.path.exists(snap_path):
+            try:
+                with open(snap_path, encoding="utf-8") as f:
+                    data = json.load(f)
+                for item in (data.get("leads") if isinstance(data, dict) else []) or []:
+                    if isinstance(item, dict) and item.get("hotel_id") is not None:
+                        cache[int(item["hotel_id"])] = item
+            except Exception:
+                pass
+        _LEAD_PROOF_CACHE = cache
+    return _LEAD_PROOF_CACHE.get(int(hotel_id or 0), {})
+
+
+def pre_send_gate(rendered: dict, to_email: str, step_num: int = 1) -> tuple[bool, str]:
+    """Deterministic Sellbird-style pre-send quality, compliance, and deliverability gate."""
+    em = (to_email or "").strip().lower()
+    if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$", em):
+        return False, "invalid recipient email format"
+    subj = (rendered.get("subject") or "").strip()
+    text = rendered.get("text") or ""
+    body_html = rendered.get("html") or ""
+    if not subj or len(subj) > 120:
+        return False, "subject empty or exceeds 120 chars"
+    if step_num == 1 and re.match(r"^(re|fw|fwd)\s*:", subj.lower()):
+        return False, "fake Re:/Fw: thread impersonation blocked on Step 1"
+    for field_name, val in (("subject", subj), ("text", text), ("html", body_html)):
+        if _UNRENDERED_TAG_RE.search(val):
+            return False, f"unrendered placeholder in {field_name}"
+    if PHYSICAL_ADDRESS not in body_html or PHYSICAL_ADDRESS not in text:
+        return False, "CAN-SPAM physical address missing"
+    headers = rendered.get("headers") or {}
+    if "List-Unsubscribe" not in headers or "/api/public/unsubscribe" not in text:
+        return False, "RFC-8058 unsubscribe link/header missing"
+    lowered_text = text.lower()
+    for phrase in _BANNED_PHRASES:
+        if phrase in lowered_text or phrase in subj.lower():
+            return False, f"banned spam phrase detected: {phrase}"
+    return True, "ok"
+
+
+def check_bounce_kill_switch(conn, threshold: float = 0.03, min_sends: int = 20) -> tuple[bool, dict]:
+    """Halt sending automatically if hard-bounce rate exceeds 3% or spam complaints >= 2."""
+    sent_row = conn.execute("SELECT COUNT(*) c FROM campaign_sends WHERE status='sent_live'").fetchone()
+    sent_total = int(sent_row["c"] if sent_row else 0)
+    bounces_row = conn.execute("SELECT COUNT(*) c FROM email_suppressions WHERE reason='hard_bounce'").fetchone()
+    bounces = int(bounces_row["c"] if bounces_row else 0)
+    comp_row = conn.execute("SELECT COUNT(*) c FROM email_suppressions WHERE reason='spam_complaint_block'").fetchone()
+    complaints = int(comp_row["c"] if comp_row else 0)
+    bounce_rate = round(bounces / sent_total, 4) if sent_total > 0 else 0.0
+    tripped = complaints >= 2 or (sent_total >= min_sends and bounce_rate > threshold)
+    return tripped, {
+        "sent_live": sent_total,
+        "hard_bounces": bounces,
+        "complaints": complaints,
+        "bounce_rate": bounce_rate,
+        "threshold": threshold,
+        "tripped": tripped,
+    }
+
+
 def render_step_email(step_num: int, hotel: dict, recipient_email: str) -> dict:
     tpl = next((s for s in CAMPAIGN_20_STEPS if s["step"] == step_num), CAMPAIGN_20_STEPS[0])
     hotel_name = hotel["name"]
@@ -462,6 +535,23 @@ def render_step_email(step_num: int, hotel: dict, recipient_email: str) -> dict:
     subject = tpl["subject"].format(**fmt)
     hook = tpl["hook"].format(**fmt)
     basic = tpl["basic"].format(**fmt)
+    lead_proof = _load_live_lead_proof(hotel.get("id") or 0)
+    proof_line = (lead_proof.get("proof_line") or "").strip()
+    upside = int(lead_proof.get("est_annual_upside") or 0)
+    person_raw = (lead_proof.get("person_name") or "").strip()
+    greeting_name = person_raw.split("/")[0].split("&")[0].strip().split()[0] if person_raw and "Reservations" not in person_raw else ""
+    proof_text = ""
+    proof_html = ""
+    if proof_line:
+        upside_part = f" (Est. +${upside:,}/yr direct recovery)" if upside > 0 else ""
+        hi_prefix = f"Hi {greeting_name} — " if greeting_name else ""
+        proof_text = f"{hi_prefix}{hotel_name} update: {proof_line}{upside_part}.\n\n"
+        proof_html = (
+            f"<div style=\"background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #d97706;"
+            f"border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.5;color:#78350f;margin:0 0 14px;font-weight:700;\">"
+            f"{html_lib.escape(hi_prefix)}{html_lib.escape(hotel_name)}: {html_lib.escape(proof_line)}{html_lib.escape(upside_part)}"
+            f"</div>"
+        )
     demo_url = f"https://hotelrateintel.com/portal?demo_hotel={hotel['id']}"
     unsub_url = make_unsub_url(recipient_email)
 
@@ -484,6 +574,7 @@ def render_step_email(step_num: int, hotel: dict, recipient_email: str) -> dict:
       </div>
     </div>
     <div style="padding:24px;">
+      {proof_html}
       <p style="font-size:15px;line-height:1.65;color:#0b1b3b;font-weight:700;margin:0 0 14px;">{hook}</p>
       <div style="background:#f5f9ff;border:1px solid #dce7f8;border-left:4px solid #2563eb;border-radius:10px;padding:13px 15px;font-size:13.5px;line-height:1.6;color:#1e293b;margin:0 0 18px;">
         {basic}
@@ -524,7 +615,7 @@ def render_step_email(step_num: int, hotel: dict, recipient_email: str) -> dict:
       </p>
 
       <div style="font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:13px;line-height:1.55;">
-        <strong style="color:#0b1b3b;">Jasmel Acosta</strong> · Founder, HotelRateIntel · North Miami, FL 33161<br/>
+        <strong style="color:#0b1b3b;">Jasmel Acosta</strong> · Founder, HotelRateIntel · {PHYSICAL_ADDRESS}<br/>
         Call / Text / WhatsApp: <a href="tel:+17869708366" style="color:#1d4ed8;text-decoration:none;font-weight:700;">+1 (786) 970-8366</a> · <a href="{BLOGS_VIDEO_LINK}" style="color:#1d4ed8;text-decoration:none;">hotelrateintel.com/#blogs</a><br/>
         <span style="font-size:11px;">Prefer not to hear from us? <a href="{unsub_url}" style="color:#64748b;text-decoration:underline;">1-Click Unsubscribe</a> or reply STOP.</span>
       </div>
@@ -534,11 +625,11 @@ def render_step_email(step_num: int, hotel: dict, recipient_email: str) -> dict:
 </html>"""
 
     text = (
-        f"{hook}\n\n{basic}\n\n"
+        f"{proof_text}{hook}\n\n{basic}\n\n"
         f"Watch our 10-second minimalist walkthrough & Miami hotelier guides: {BLOGS_VIDEO_LINK}\n"
         f"Inspect {hotel_name}'s live zero-login demo: {demo_url}\n\n"
         f"Starts at $0/mo Free Starter or $99/mo Core month-to-month. Worth a quick look?\n\n"
-        f"— Jasmel Acosta | HotelRateIntel (North Miami, FL 33161) | +1 (786) 970-8366\n"
+        f"— Jasmel Acosta | HotelRateIntel ({PHYSICAL_ADDRESS}) | +1 (786) 970-8366\n"
         f"Unsubscribe instantly: {unsub_url}"
     )
 
@@ -664,6 +755,7 @@ def main():
             sup_rows = conn.execute("SELECT reason, COUNT(*) c FROM email_suppressions GROUP BY reason").fetchall()
             sent_cnt = conn.execute("SELECT COUNT(*) c FROM campaign_sends").fetchone()["c"]
             ready_step1 = select_batch_recipients(conn, step_num=1, limit=100)
+            _, ks = check_bounce_kill_switch(conn)
             print(json.dumps({
                 "dns": dns,
                 "resend_key_configured": bool(_get_resend_key(cfg)),
@@ -671,6 +763,7 @@ def main():
                 "ready_miami_hotels_step1": len(ready_step1),
                 "campaign_sends_total": sent_cnt,
                 "suppressions_by_reason": {r["reason"]: r["c"] for r in sup_rows},
+                "kill_switch": ks,
             }, indent=2))
             return
 
@@ -679,6 +772,10 @@ def main():
             if args.test_to:
                 h = dict(conn.execute("SELECT * FROM hotels WHERE id=23").fetchone() or conn.execute("SELECT * FROM hotels LIMIT 1").fetchone())
                 rendered = render_step_email(args.step, h, args.test_to)
+                gate_ok, gate_reason = pre_send_gate(rendered, args.test_to, step_num=args.step)
+                if not gate_ok:
+                    print(json.dumps({"ok": False, "error": f"pre_send_gate blocked: {gate_reason}"}, indent=2))
+                    return
                 ok, rid, err = send_via_resend(rkey, args.test_to, rendered)
                 print(json.dumps({"ok": ok, "to": args.test_to, "step": args.step, "subject": rendered["subject"], "resend_id": rid, "error": err}, indent=2))
                 return
@@ -689,8 +786,15 @@ def main():
                 print(f"DRY-RUN Step #{args.step} ({len(batch)} clean Miami hotels ready):")
                 for idx, b in enumerate(batch, start=1):
                     rendered = render_step_email(args.step, b["hotel"], b["email"])
-                    print(f"  {idx:2d}. {b['hotel']['name'][:34]:34s} -> {b['email']:42s} | subj: {rendered['subject']}")
+                    gate_ok, gate_reason = pre_send_gate(rendered, b["email"], step_num=args.step)
+                    gate_tag = "GATE_OK" if gate_ok else f"GATE_BLOCK:{gate_reason}"
+                    print(f"  {idx:2d}. {b['hotel']['name'][:34]:34s} -> {b['email']:42s} | {gate_tag} | subj: {rendered['subject']}")
                 return
+
+            tripped, ks = check_bounce_kill_switch(conn)
+            if tripped:
+                print(f"KILL-SWITCH TRIPPED — halting live send to protect domain reputation: {json.dumps(ks)}")
+                sys.exit(2)
 
             if not rkey:
                 print("ERROR: RESEND_API_KEY missing")
@@ -703,6 +807,10 @@ def main():
                     print(f"  [SKIP-MX] {em} suppressed")
                     continue
                 rendered = render_step_email(args.step, b["hotel"], em)
+                gate_ok, gate_reason = pre_send_gate(rendered, em, step_num=args.step)
+                if not gate_ok:
+                    print(f"  [SKIP-GATE] {em} blocked ({gate_reason})")
+                    continue
                 ok, rid, err = send_via_resend(rkey, em, rendered)
                 status = "sent_live" if ok else "failed"
                 conn.execute(

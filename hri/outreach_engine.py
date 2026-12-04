@@ -137,7 +137,7 @@ def build_comparative_outreach_email(pitch: dict, price_monthly: int = 99, varia
         f"Start on our $0/mo Free Starter forever, Core at ${price_monthly}/mo (month-to-month), or book our $99 48-Hour Hospitality AI Audit. "
         f"Mind if I send over your 1-page {area} parity & Suite-vs-Suite sheet?\n\n"
         f"Best — supporting local Miami hotels,\n"
-        f"Jasmel Acosta | HotelRateIntel (North Miami, FL 33161)\n"
+        f"Jasmel Acosta | HotelRateIntel (401 69th St, Miami Beach, FL 33141)\n"
         f"Call / WhatsApp: +1 (786) 970-8366"
     )
 
@@ -185,7 +185,7 @@ def build_comparative_outreach_email(pitch: dict, price_monthly: int = 99, varia
   </p>
   <hr style="border:none;border-top:1px solid #e2e8f0;margin:18px 0;" />
   <div style="font-size:12px;color:#64748b;line-height:1.55;">
-    <strong>Jasmel Acosta</strong> · Founder, HotelRateIntel (North Miami, FL 33161)<br/>
+    <strong>Jasmel Acosta</strong> · Founder, HotelRateIntel (401 69th St, Miami Beach, FL 33141)<br/>
     Made by Hoteliers · Powered by AI · Call / WhatsApp: +1 (786) 970-8366<br/>
     <span style="font-size:11px;">Reply STOP to opt out of future local rate briefs.</span>
   </div>

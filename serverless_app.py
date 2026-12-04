@@ -332,7 +332,7 @@ def app(environ, start_response):
         <div style="max-width:480px;margin:0 auto;background:#fff;border:1px solid #dce7f8;border-radius:20px;padding:32px;">
           <h2 style="margin:0 0 10px;">You&apos;re Unsubscribed</h2>
           <p style="font-size:14px;color:#475b80;line-height:1.6;"><b>{em}</b> has been removed from HotelRateIntel Miami rate briefs. You will not receive future campaign emails.</p>
-          <p style="font-size:12px;color:#6d81a8;margin-top:20px;">HotelRateIntel · North Miami, FL 33161</p>
+          <p style="font-size:12px;color:#6d81a8;margin-top:20px;">HotelRateIntel · 401 69th St, Miami Beach, FL 33141</p>
         </div></body></html>"""
         return _reply(start_response, "200 OK", html_ok, ctype="text/html; charset=utf-8")
     if path.startswith("/api/webhooks/resend") and environ.get("REQUEST_METHOD") == "POST":

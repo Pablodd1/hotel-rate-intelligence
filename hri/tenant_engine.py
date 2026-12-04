@@ -436,7 +436,7 @@ def ensure_seed_accounts_and_campaigns(conn, cfg):
                     f"(Free $0 starter tier, or $99/mo flat with no contract).\n\n"
                     f"Today's live scan on {short_h}: {proof} (we already built a private rate panel demo for {short_h} showing neighbor moves so your desk saves ~45 hrs/mo).\n\n"
                     f"Want me to send tomorrow's 6 AM rate sheet for {short_h}, or check your live demo panel at {demo_url} (free claim: {reg_url})?\n\n"
-                    f"Best,\nJasmel Acosta\nHotel Rate Intelligence · North Miami, FL 33161 (Reply STOP to opt out)"
+                    f"Best,\nJasmel Acosta\nHotel Rate Intelligence · 401 69th St, Miami Beach, FL 33141 (Reply STOP to opt out)"
                 )
                 conn.execute(
                     """INSERT INTO marketing_campaigns(
@@ -1084,7 +1084,7 @@ def approve_or_dispatch_campaign(conn, cfg: dict, payload: dict) -> dict:
                 f"(Free $0 starter tier, or $99/mo flat with no contract).\n\n"
                 f"Today's live scan on {short_h}: {ld.get('proof_line') or ''} (saves ~45 hrs/mo of staff rate checks across your corridor).\n\n"
                 f"Want me to send tomorrow's 6 AM rate sheet for {short_h}, or peek at your hotel's live demo panel at {demo_url} (free claim: {reg_url})?\n\n"
-                f"Best,\nJasmel Acosta · North Miami, FL 33161 (Reply STOP to opt out)"
+                f"Best,\nJasmel Acosta · 401 69th St, Miami Beach, FL 33141 (Reply STOP to opt out)"
             )
             conn.execute(
                 """INSERT INTO marketing_campaigns(
