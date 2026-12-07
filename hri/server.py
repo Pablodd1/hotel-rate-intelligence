@@ -319,7 +319,7 @@ def make_handler(cfg):
                 return
 
             if path in (
-                "/", "/website", "/website.html", "/landing",
+                "/", "/index.html", "/website", "/website.html", "/landing",
                 "/pricing", "/contact", "/blog", "/blogs", "/demo",
                 "/privacy", "/terms", "/themes", "/themes.html", "/design-versions",
             ):

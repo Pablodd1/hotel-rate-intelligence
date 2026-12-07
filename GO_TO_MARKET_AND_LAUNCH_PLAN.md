@@ -1,5 +1,7 @@
 # Hotel Rate Intelligence (HRI) — Miami Go-To-Market, Outbound & Launch Playbook
 
+> **Independent Execution Spec & Backlog:** See [`MARKETING_EXECUTION_SPEC.md`](MARKETING_EXECUTION_SPEC.md) for the full standalone repo handoff, verified Vercel/local env audit, and ready-to-execute feature & outbound roadmap.
+
 **Owner / Operator:** Jasmel Acosta (North Miami / Miami Beach, FL)  
 **Core Offer:** `$99/mo` Flat Morning Rate Brief + OTA Parity Tracker (7-Day Free Trial, Zero Contract, No Per-Room Fees)  
 **Benchmark Wedge:** Enterprise rate-shopping suites (`Lighthouse`, `RateGain`, `OTA Insight` addons) typically price small hotels out at `$400–$700+/mo` with annual commitments. At **`$99/mo` (`$3.30/day`)**, HRI costs **less than one-third of a single Miami room night** (`$307/nt` live market average).
