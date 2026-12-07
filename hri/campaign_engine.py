@@ -40,7 +40,7 @@ _LEAD_PROOF_CACHE: dict[int, dict] | None = None
 _BANNED_PHRASES = ("act now", "click here now", "100% free guaranteed", "limited time only")
 _UNRENDERED_TAG_RE = re.compile(r"\{(?:hotel_name|short_name|area|area_lower)\}")
 
-VIDEO_POSTER_URL = "https://hotelrateintel.com/assets/hri_10s_poster.png"
+VIDEO_POSTER_URL = "https://hotelrateintel.com/assets/hri_email_video_poster.jpg"
 BLOGS_VIDEO_LINK = "https://hotelrateintel.com/#blogs"
 FROM_EMAIL = "Jasmel Acosta · HotelRateIntel <jasmel@hotelrateintel.com>"
 REPLY_TO = "jasmelacosta@gmail.com"

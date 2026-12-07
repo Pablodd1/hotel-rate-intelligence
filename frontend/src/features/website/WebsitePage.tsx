@@ -97,7 +97,7 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
   const [trialContact, setTrialContact] = useState('')
   const [trialSending, setTrialSending] = useState(false)
   const [trialConfirmed, setTrialConfirmed] = useState('')
-  const [videoTab, setVideoTab] = useState<'es_reel' | 'walkthrough'>('es_reel')
+  const [videoTab, setVideoTab] = useState<'en_reel' | 'es_reel' | 'walkthrough'>('en_reel')
 
   useEffect(() => {
     if (!initialSection) return
@@ -1316,10 +1316,21 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
             </button>
           </div>
 
-          {/* Bilingual Video Walkthrough & Real Human Presenter Reel */}
+          {/* Bilingual Video Walkthrough & Real Human Presenter Reels */}
           <div id="blogs-video" className="ember-card p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
             <div className="lg:col-span-6 space-y-3">
               <div className="inline-flex flex-wrap gap-1.5 p-1 rounded-xl bg-[#F2F6FD] border border-[#DCE7F8]">
+                <button
+                  type="button"
+                  onClick={() => setVideoTab('en_reel')}
+                  className={`px-3 py-1 rounded-lg text-[11px] font-extrabold transition ${
+                    videoTab === 'en_reel'
+                      ? 'bg-[#0D255B] text-white shadow-sm'
+                      : 'text-[#475B80] hover:text-[#0B1B3B]'
+                  }`}
+                >
+                  English Presenter (0:30)
+                </button>
                 <button
                   type="button"
                   onClick={() => setVideoTab('es_reel')}
@@ -1329,7 +1340,7 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
                       : 'text-[#475B80] hover:text-[#0B1B3B]'
                   }`}
                 >
-                  Presentación Miami (Español · 0:20)
+                  Español (0:20)
                 </button>
                 <button
                   type="button"
@@ -1340,25 +1351,10 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
                       : 'text-[#475B80] hover:text-[#0B1B3B]'
                   }`}
                 >
-                  Portal Walkthrough (English · 0:10)
+                  Portal Tour (0:10)
                 </button>
               </div>
-              {videoTab === 'es_reel' ? (
-                <div className="max-w-[270px] mx-auto rounded-2xl overflow-hidden border-2 border-[#0D255B]/20 bg-[#07122B] shadow-lg">
-                  <video
-                    key="es_reel"
-                    controls
-                    playsInline
-                    preload="metadata"
-                    poster="/assets/hri_es_poster.jpg"
-                    aria-label="HotelRateIntel Miami Presenter Video in Spanish"
-                    className="w-full aspect-[9/16] object-cover block"
-                  >
-                    <source src="/assets/hri_es_reel.mp4" type="video/mp4" />
-                    Your browser does not support HTML5 video.
-                  </video>
-                </div>
-              ) : (
+              {videoTab === 'walkthrough' ? (
                 <div className="rounded-2xl overflow-hidden border border-[#DCE7F8] bg-[#F2F6FD] shadow-sm">
                   <video
                     key="walkthrough"
@@ -1373,21 +1369,51 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
                     Your browser does not support HTML5 video.
                   </video>
                 </div>
+              ) : (
+                <div className="max-w-[270px] mx-auto rounded-2xl overflow-hidden border-2 border-[#0D255B]/20 bg-[#07122B] shadow-lg">
+                  <video
+                    key={videoTab}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster={videoTab === 'en_reel' ? '/assets/hri_en_poster.jpg' : '/assets/hri_es_poster.jpg'}
+                    aria-label={
+                      videoTab === 'en_reel'
+                        ? 'HotelRateIntel 30-Second Miami Presenter Video in English'
+                        : 'HotelRateIntel Miami Presenter Video in Spanish'
+                    }
+                    className="w-full aspect-[9/16] object-cover block"
+                  >
+                    <source
+                      src={videoTab === 'en_reel' ? '/assets/hri_en_reel.mp4' : '/assets/hri_es_reel.mp4'}
+                      type="video/mp4"
+                    />
+                    Your browser does not support HTML5 video.
+                  </video>
+                </div>
               )}
             </div>
             <div className="lg:col-span-6 space-y-3">
               <span className="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[10px] font-extrabold uppercase text-blue-700">
-                {videoTab === 'es_reel'
-                  ? '0:20 Bilingual Presenter · Miami Boutique Hotels'
-                  : '0:10 Minimalist Walkthrough · Miami Hotels'}
+                {videoTab === 'en_reel'
+                  ? '0:30 English Presenter · Stop OTA Undercuts'
+                  : videoTab === 'es_reel'
+                    ? '0:20 Bilingual Presenter · Miami Boutique Hotels'
+                    : '0:10 Minimalist Walkthrough · Miami Hotels'}
               </span>
               <h3 className="text-lg sm:text-xl font-black text-[#0B1B3B] leading-snug">
-                {videoTab === 'es_reel'
-                  ? 'Deja de Revisar 15 Pestañas de OTAs a las 7 AM'
-                  : 'See How HotelRateIntel Compares Your Rates in 10 Seconds'}
+                {videoTab === 'en_reel'
+                  ? 'Stop Opening 15 OTA Tabs at 7 AM — Catch Underpriced Weekends'
+                  : videoTab === 'es_reel'
+                    ? 'Deja de Revisar 15 Pestañas de OTAs a las 7 AM'
+                    : 'See How HotelRateIntel Compares Your Rates in 10 Seconds'}
               </h3>
               <p className="text-xs text-[#475B80] leading-relaxed">
-                {videoTab === 'es_reel' ? (
+                {videoTab === 'en_reel' ? (
+                  <>
+                    Selling out early means your weekend rates were underpriced, and every hidden OTA undercut drops your direct conversion. Get your <b>6:00 AM Miami comp-set &amp; parity brief</b> free for 7 days — no $5,000 enterprise lock-in.
+                  </>
+                ) : videoTab === 'es_reel' ? (
                   <>
                     Monitoreamos tu competencia en vivo por <b>corredor de Miami</b>, detectando descuentos ocultos y picos de demanda al instante para proteger tu tarifa directa en recepción — sin contratos corporativos de $5,000.
                   </>
