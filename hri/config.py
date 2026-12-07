@@ -102,7 +102,26 @@ def _merge(base, over):
     return out
 
 
+def _load_env_file(filename=".env.local"):
+    """Load key=value pairs from a repo-root env file into os.environ without overwriting existing vars."""
+    p = os.path.join(ROOT, filename)
+    if not os.path.exists(p):
+        return
+    with open(p, encoding="utf-8") as f:
+        for raw in f:
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            k = k.strip()
+            v = v.strip().strip('"').strip("'")
+            if k and v:
+                os.environ.setdefault(k, v)
+
+
 def load(path=None):
+    _load_env_file(".env.local")
+    _load_env_file(".env")
     cfg = dict(DEFAULTS)
     p = path or os.path.join(ROOT, "config.json")
     if os.path.exists(p):

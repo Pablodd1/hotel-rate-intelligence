@@ -274,7 +274,7 @@ def get_channel_readiness(cfg: dict) -> dict:
     bland_key = (out_cfg.get("bland_api_key") or os.environ.get("BLAND_API_KEY") or "").strip()
     voice_live = bool((vapi_key and vapi_num) or bland_key or sms_live or (tn_key and tn_conn and tn_from))
 
-    tg_live = bool((tg_cfg.get("bot_token") or os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip() and (tg_cfg.get("chat_id") or "").strip())
+    tg_live = bool((tg_cfg.get("bot_token") or os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip() and (tg_cfg.get("chat_id") or os.environ.get("TELEGRAM_CHAT_ID") or "").strip())
     gemini_live = bool(os.environ.get("GEMINI_API_KEY", "").strip())
 
     return {

@@ -429,10 +429,15 @@ def app(environ, start_response):
             pass
         if ev_type in ("email.bounced", "email.complained", "email.delivery_delayed", "email.clicked"):
             target_str = ", ".join(to_list)
+            is_test_ev = ("example.com" in target_str or "verify-" in email_id)
             _notify_owner_resend(
                 f"EMAIL MONITOR [{ev_type.upper()}]: {target_str}",
                 f"Resend Deliverability Event on hotelrateintel.com:\n\nEvent: {ev_type}\nAction: {action_taken}\nTo: {target_str}\nSubject: {subj}\nBounce Type: {bounce_type or 'n/a'}\nDetail: {bounce_msg or 'n/a'}\nEmail ID: {email_id}",
-                skip=("example.com" in target_str or "verify-" in email_id),
+                skip=is_test_ev,
+            )
+            _notify_owner_telegram(
+                f"📬 HRI RESEND [{ev_type.upper()}]\nTo: {target_str}\nAction: {action_taken}\nDetail: {bounce_msg or bounce_type or 'n/a'}",
+                skip=is_test_ev,
             )
         return _reply(start_response, "200 OK", json.dumps({"ok": True, "received": ev_type, "action": action_taken, "email_id": email_id}))
     if path.startswith("/api/public/callback") and environ.get("REQUEST_METHOD") == "POST":
@@ -904,6 +909,7 @@ def app(environ, start_response):
             "database_configured": cloud_store.is_db_configured(),
             "stripe_configured": billing.is_stripe_configured(),
             "resend_configured": bool((os.environ.get("RESEND_API_KEY") or "").strip()),
+            "telegram_configured": bool((os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip() and (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()),
             "twilio_configured": bool((os.environ.get("TWILIO_ACCOUNT_SID") or "").strip()),
             "latest_snapshot_date": snap_date or "static_snapshot",
         }))
