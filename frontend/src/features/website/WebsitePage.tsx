@@ -97,6 +97,7 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
   const [trialContact, setTrialContact] = useState('')
   const [trialSending, setTrialSending] = useState(false)
   const [trialConfirmed, setTrialConfirmed] = useState('')
+  const [videoTab, setVideoTab] = useState<'es_reel' | 'walkthrough'>('es_reel')
 
   useEffect(() => {
     if (!initialSection) return
@@ -1315,32 +1316,86 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
             </button>
           </div>
 
-          {/* 10-Second Minimalist Overview Video Card */}
+          {/* Bilingual Video Walkthrough & Real Human Presenter Reel */}
           <div id="blogs-video" className="ember-card p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-            <div className="lg:col-span-7">
-              <div className="rounded-2xl overflow-hidden border border-[#DCE7F8] bg-[#F2F6FD] shadow-sm">
-                <video
-                  controls
-                  playsInline
-                  preload="metadata"
-                  poster="/assets/hri_10s_poster.png"
-                  aria-label="HotelRateIntel 10-Second Miami Hotel Rate Comparison Overview"
-                  className="w-full aspect-video object-cover block"
+            <div className="lg:col-span-6 space-y-3">
+              <div className="inline-flex flex-wrap gap-1.5 p-1 rounded-xl bg-[#F2F6FD] border border-[#DCE7F8]">
+                <button
+                  type="button"
+                  onClick={() => setVideoTab('es_reel')}
+                  className={`px-3 py-1 rounded-lg text-[11px] font-extrabold transition ${
+                    videoTab === 'es_reel'
+                      ? 'bg-[#0D255B] text-white shadow-sm'
+                      : 'text-[#475B80] hover:text-[#0B1B3B]'
+                  }`}
                 >
-                  <source src="/assets/hri_10s_overview.mp4" type="video/mp4" />
-                  Your browser does not support HTML5 video.
-                </video>
+                  Presentación Miami (Español · 0:20)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setVideoTab('walkthrough')}
+                  className={`px-3 py-1 rounded-lg text-[11px] font-extrabold transition ${
+                    videoTab === 'walkthrough'
+                      ? 'bg-[#0D255B] text-white shadow-sm'
+                      : 'text-[#475B80] hover:text-[#0B1B3B]'
+                  }`}
+                >
+                  Portal Walkthrough (English · 0:10)
+                </button>
               </div>
+              {videoTab === 'es_reel' ? (
+                <div className="max-w-[270px] mx-auto rounded-2xl overflow-hidden border-2 border-[#0D255B]/20 bg-[#07122B] shadow-lg">
+                  <video
+                    key="es_reel"
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster="/assets/hri_es_poster.jpg"
+                    aria-label="HotelRateIntel Miami Presenter Video in Spanish"
+                    className="w-full aspect-[9/16] object-cover block"
+                  >
+                    <source src="/assets/hri_es_reel.mp4" type="video/mp4" />
+                    Your browser does not support HTML5 video.
+                  </video>
+                </div>
+              ) : (
+                <div className="rounded-2xl overflow-hidden border border-[#DCE7F8] bg-[#F2F6FD] shadow-sm">
+                  <video
+                    key="walkthrough"
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster="/assets/hri_10s_poster.png"
+                    aria-label="HotelRateIntel 10-Second Miami Hotel Rate Comparison Overview"
+                    className="w-full aspect-video object-cover block"
+                  >
+                    <source src="/assets/hri_10s_overview.mp4" type="video/mp4" />
+                    Your browser does not support HTML5 video.
+                  </video>
+                </div>
+              )}
             </div>
-            <div className="lg:col-span-5 space-y-3">
+            <div className="lg:col-span-6 space-y-3">
               <span className="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[10px] font-extrabold uppercase text-blue-700">
-                0:10 Minimalist Walkthrough · Miami Hotels
+                {videoTab === 'es_reel'
+                  ? '0:20 Bilingual Presenter · Miami Boutique Hotels'
+                  : '0:10 Minimalist Walkthrough · Miami Hotels'}
               </span>
               <h3 className="text-lg sm:text-xl font-black text-[#0B1B3B] leading-snug">
-                See How HotelRateIntel Compares Your Rates in 10 Seconds
+                {videoTab === 'es_reel'
+                  ? 'Deja de Revisar 15 Pestañas de OTAs a las 7 AM'
+                  : 'See How HotelRateIntel Compares Your Rates in 10 Seconds'}
               </h3>
               <p className="text-xs text-[#475B80] leading-relaxed">
-                Every morning at <b>6:00 AM</b>, we automatically scan Booking.com, Expedia, Agoda, Vio.com, Trip.com, and competing Miami hotel websites — then line up exact <b>Suite-vs-Suite</b> pricing and live <b>OOO/OOS</b> room holds on one calm screen.
+                {videoTab === 'es_reel' ? (
+                  <>
+                    Monitoreamos tu competencia en vivo por <b>corredor de Miami</b>, detectando descuentos ocultos y picos de demanda al instante para proteger tu tarifa directa en recepción — sin contratos corporativos de $5,000.
+                  </>
+                ) : (
+                  <>
+                    Every morning at <b>6:00 AM</b>, we automatically scan Booking.com, Expedia, Agoda, Vio.com, Trip.com, and competing Miami hotel websites — then line up exact <b>Suite-vs-Suite</b> pricing and live <b>OOO/OOS</b> room holds on one calm screen.
+                  </>
+                )}
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
                 <button
