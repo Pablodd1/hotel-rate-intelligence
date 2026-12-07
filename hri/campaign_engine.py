@@ -375,7 +375,7 @@ def _notify_telegram_summary(cfg: dict, text: str) -> bool:
 
 
 def _get_resend_key(cfg):
-    rkey = (cfg.get("outreach", {}).get("resend_api_key") or os.environ.get("RESEND_API_KEY") or "").strip()
+    rkey = (os.environ.get("RESEND_API_KEY") or cfg.get("outreach", {}).get("resend_api_key") or "").strip()
     if not rkey:
         env_p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env.local")
         if os.path.exists(env_p):
