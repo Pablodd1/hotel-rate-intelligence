@@ -80,20 +80,25 @@ Every outreach message embeds a **live property proof line** (e.g., exact live X
 
 Currently `outreach.mode = "dry_run"` in `config.json` (all 4 channels safely log drafts + generate 1-click `mailto:`, `sms:`, `wa.me`, and `tel:` links without faking deliveries).
 
-### Itemized Starter Budget (`~$38–$89/mo` Total Variable Stack)
+### Itemized Free vs. Paid Stack (Namecheap + Antigravity + Local Ollama Ready)
 
-| Channel / Tool | Provider & Cost | Free / DIY Alternative | Setup Key Field (`6. Setup` Tab or Env) |
+> **Domain & Local Hardware Context:** Domains are managed in **Namecheap**. This Windows workstation has **Antigravity**, `node`, `ffmpeg 8.1.2`, and **`ollama` (`31.8 GB RAM`, RTX 3050 `4 GB`)** installed (`$0` offline AI copy via `ollama pull qwen2.5:7b` or `qwen2.5:3b` — already supported in `hri/ai_engine.py`). Docker is not installed on this PC.
+
+| Channel / Tool | Free (`$0/mo`) Option | Paid Scale Option & Cost | Setup Link / Env Key |
 | :--- | :--- | :--- | :--- |
-| **Dedicated Cold Outreach Domain + Inbox** | Google Workspace / Zoho + Cloudflare (`~$12–$15/mo` + `$12/yr` domain) | Send 1-by-1 via `mailto:` from Gmail today (`$0`) | Domain SPF/DKIM/DMARC before bulk cold email |
-| **Email Dispatch API** | **Brevo** (`300 emails/day FREE`, `$0/mo`) or **Resend** (`3,000/mo FREE`) | Built-in SMTP (`smtp-relay.brevo.com:587`) | `brevo_api_key` OR `smtp_user` + `smtp_pass` |
-| **SMS + WhatsApp Business** | **Twilio** (`$1.15/mo` 305/786 local number + `~$0.0083/SMS` + `$15–$25` A2P 10DLC reg) | 1-click native `sms:` / `https://wa.me/` links (`$0`) | `twilio_account_sid`, `twilio_auth_token`, `twilio_from_phone`, `twilio_whatsapp_from` |
-| **AI Voice Calls & Recording** | **Vapi.ai** or **Bland.ai** (`~$0.07–$0.12/min`, `~$15–$30/mo` starter credit) | Direct `tel:` + browser mic recorder in Tab 3 (`$0`) | `vapi_api_key` + `vapi_phone_number_id` (or `bland_api_key`) |
-| **Morning Brief Delivery (Owner)** | **Telegram Bot** (`$0/mo`) | Printed Console / Email | `telegram.bot_token`, `telegram.chat_id` |
-| **AI Pitch Polish (Optional)** | **Gemini 2.5 Flash-Lite** (`~$0–$1/mo`) | Local deterministic brief engine (`$0`) | `GEMINI_API_KEY` env var |
-| **Stripe Billing (`$49`/`$99`/`$199`/`$399`)** | `2.9% + $0.30` per transaction (`$0/mo` fixed) | Payment Links | Create Stripe Payment Links per tier |
+| **Secondary Cold Domain + DNS** | Send 1-by-1 via `mailto:` from Gmail today (`$0`) | **Namecheap** secondary domain (`tryhotelrateintel.com`, `~$10–$14/yr`) + Zoho Mail (`~$1/mo`) or Google Workspace (`~$7/mo`) | https://www.namecheap.com/domains/registration/ & [Resend Namecheap DNS Docs](https://resend.com/docs/dashboard/domains/namecheap) |
+| **Email Dispatch API** | **Resend** (`3,000 emails/mo FREE`, primary in `hri/outreach_engine.py`) | **Instantly.ai** (`$37/mo` scale warmup) | https://resend.com/signup (`RESEND_API_KEY`) |
+| **SMS + WhatsApp Business** | 1-click native `sms:` / `https://wa.me/` links (`$0`) | **Twilio** (`$1.15/mo` 305/786 number + `~$0.0083/SMS` + `$15–$25` A2P 10DLC; avoids Meta Business bloat) | https://console.twilio.com/ (`twilio_account_sid`, `twilio_auth_token`, `twilio_from_phone`, `twilio_whatsapp_from`) |
+| **AI Voice Calls & Recording** | Direct `tel:` + browser mic recorder in Tab 3 (`$0`) | **Vapi.ai** or **Bland.ai** (`~$0.07–$0.12/min`, `~$10–$30` starter credit) | https://dashboard.vapi.ai/ (`vapi_api_key`, `vapi_phone_number_id`) |
+| **Morning Brief Delivery (Owner)** | **Telegram Bot (`@BotFather`)** (`$0/mo`) | Same (`$0/mo`) | https://t.me/BotFather (`telegram.bot_token`, `telegram.chat_id`) |
+| **AI Pitch Polish** | **Local Ollama (`qwen2.5:7b` / `qwen2.5:3b` on `localhost:11434`, `$0/mo`)** + local deterministic engine | **Gemini Flash-Lite** (`~$0–$1/mo`) | https://ollama.com/library/qwen2.5 (`GEMINI_API_KEY`) |
+| **Social Scheduling** | Buffer Free (3 channels) / **Antigravity** manual drafts | Buffer Paid (`$6/ch/mo`) or self-hosted **Postiz** (if Docker installed) | https://publish.buffer.com/ & https://github.com/gitroomhq/postiz-app |
+| **Local SEO & Reviews** | **Google Business Profile** + **Search Console** (`$0`) | Same (`$0`) | https://business.google.com/ & https://search.google.com/search-console |
+| **Stripe Billing (`$49`/`$99`/`$199`/`$399`)** | Stripe Payment Links (`$0/mo` fixed) | `2.9% + $0.30` per paid transaction | https://dashboard.stripe.com/ |
 
-### U.S. & Florida Outbound Compliance Rules
-- **CAN-SPAM (Email):** Include your valid physical mailing address (`North Miami, FL 33161` default in `config.json`), non-deceptive subject lines, and honor `"STOP"`/`opt-out` requests immediately (`POST /api/opt-out` -> `do_not_contact` table enforces this automatically).
+### Cross-Ecosystem & U.S./Florida Compliance Rules
+- **3-Way Ecosystem Links:** `hotelrateintel.com` footer, `dashboard/llms.txt`, and Schema.org `creator` connect subtly to parent studio **AI Dynamic Pro** (`https://www.aidynamic.pro`) and sister healthcare platform **Medical Billing Miami Beach** (`https://medicalbillingmb.com`).
+- **CAN-SPAM (Email):** Uses physical address `401 69th St, Miami Beach, FL 33141` (aligned across all 3 projects), RFC 8058 unsubscribe, DNS MX check, and 3% bounce kill-switch in `hri/outreach_engine.py`.
 - **A2P 10DLC & TCPA / Florida Telephone Solicitation Act (SMS & Auto-Dialed Voice):** Register your brand + campaign on Twilio A2P 10DLC before sending automated B2B SMS; call strictly between **8:00 AM – 8:00 PM local time** for sales pitches (quiet `23:30–04:00` night-audit courtesy exchanges remain human/opt-in peer front-desk exchanges); honor every `STOP` / Do-Not-Call request permanently.
 
 ---
