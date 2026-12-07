@@ -341,6 +341,39 @@ CAMPAIGN_20_STEPS = [
 ]
 
 
+def _get_from_email(cfg: dict) -> str:
+    """Resolve outreach sender address, preferring secondary Namecheap domain if configured."""
+    out_cfg = cfg.get("outreach") or {}
+    env_from = (os.environ.get("HRI_OUTREACH_FROM_EMAIL") or "").strip()
+    cfg_from = (out_cfg.get("outreach_from_email") or "").strip()
+    return env_from or cfg_from or FROM_EMAIL
+
+
+def _domain_from_sender(sender: str) -> str:
+    if "<" in sender and ">" in sender:
+        sender = sender.split("<", 1)[1].split(">", 1)[0]
+    return sender.split("@", 1)[1].strip().lower() if "@" in sender else "hotelrateintel.com"
+
+
+def _notify_telegram_summary(cfg: dict, text: str) -> bool:
+    tg = cfg.get("telegram") or {}
+    tok = (os.environ.get("TELEGRAM_BOT_TOKEN") or tg.get("bot_token") or "").strip()
+    cid = (os.environ.get("TELEGRAM_CHAT_ID") or tg.get("chat_id") or "").strip()
+    if not (tok and cid):
+        return False
+    try:
+        req = urllib.request.Request(
+            f"https://api.telegram.com/bot{tok}/sendMessage",
+            data=json.dumps({"chat_id": cid, "text": text[:3800]}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=8) as r:
+            return 200 <= r.status < 300
+    except Exception:
+        return False
+
+
 def _get_resend_key(cfg):
     rkey = (cfg.get("outreach", {}).get("resend_api_key") or os.environ.get("RESEND_API_KEY") or "").strip()
     if not rkey:
@@ -646,16 +679,21 @@ def render_step_email(step_num: int, hotel: dict, recipient_email: str) -> dict:
     }
 
 
-def select_batch_recipients(conn, step_num: int, limit: int = 15) -> list[dict]:
-    """Select verified, non-suppressed Miami hotel recipients honoring 48h cadence spacing."""
+def select_batch_recipients(conn, step_num: int, limit: int = 15, include_secondary: bool = False) -> list[dict]:
+    """Select verified, non-suppressed Miami hotel recipients honoring 48h spacing and 1-per-hotel first."""
     tpl = next((s for s in CAMPAIGN_20_STEPS if s["step"] == step_num), CAMPAIGN_20_STEPS[0])
     depts = tpl["dept_filter"]
     now = time.time()
     hotels = [dict(r) for r in conn.execute("SELECT * FROM hotels ORDER BY id ASC")]
+    sent_hotel_ids = set(
+        r["hotel_id"] for r in conn.execute("SELECT DISTINCT hotel_id FROM campaign_sends WHERE step_number=?", (step_num,)).fetchall()
+    )
     picked = []
     seen_emails = set()
 
     for h in hotels:
+        if not include_secondary and h["id"] in sent_hotel_ids:
+            continue
         cts = conn.execute(
             "SELECT value, department FROM contacts WHERE hotel_id=? AND kind='email' ORDER BY id ASC",
             (h["id"],),
@@ -687,9 +725,9 @@ def select_batch_recipients(conn, step_num: int, limit: int = 15) -> list[dict]:
     return picked
 
 
-def send_via_resend(rkey: str, to_email: str, rendered: dict) -> tuple[bool, str, str]:
+def send_via_resend(rkey: str, to_email: str, rendered: dict, from_email: str = FROM_EMAIL) -> tuple[bool, str, str]:
     payload = {
-        "from": FROM_EMAIL,
+        "from": from_email or FROM_EMAIL,
         "to": [to_email],
         "reply_to": [REPLY_TO],
         "subject": rendered["subject"],
@@ -751,14 +789,20 @@ def main():
             return
 
         if args.cmd == "status":
-            dns = check_dns_deliverability()
+            sender = _get_from_email(cfg)
+            sender_domain = _domain_from_sender(sender)
+            dns = check_dns_deliverability(sender_domain)
             sup_rows = conn.execute("SELECT reason, COUNT(*) c FROM email_suppressions GROUP BY reason").fetchall()
             sent_cnt = conn.execute("SELECT COUNT(*) c FROM campaign_sends").fetchone()["c"]
             ready_step1 = select_batch_recipients(conn, step_num=1, limit=100)
             _, ks = check_bounce_kill_switch(conn)
+            tg_cfg = cfg.get("telegram") or {}
+            tg_ready = bool((os.environ.get("TELEGRAM_BOT_TOKEN") or tg_cfg.get("bot_token")) and (os.environ.get("TELEGRAM_CHAT_ID") or tg_cfg.get("chat_id")))
             print(json.dumps({
                 "dns": dns,
+                "from_email": sender,
                 "resend_key_configured": bool(_get_resend_key(cfg)),
+                "telegram_configured": tg_ready,
                 "steps_loaded": len(CAMPAIGN_20_STEPS),
                 "ready_miami_hotels_step1": len(ready_step1),
                 "campaign_sends_total": sent_cnt,
@@ -769,6 +813,7 @@ def main():
 
         if args.cmd == "send":
             rkey = _get_resend_key(cfg)
+            sender = _get_from_email(cfg)
             if args.test_to:
                 h = dict(conn.execute("SELECT * FROM hotels WHERE id=23").fetchone() or conn.execute("SELECT * FROM hotels LIMIT 1").fetchone())
                 rendered = render_step_email(args.step, h, args.test_to)
@@ -776,8 +821,8 @@ def main():
                 if not gate_ok:
                     print(json.dumps({"ok": False, "error": f"pre_send_gate blocked: {gate_reason}"}, indent=2))
                     return
-                ok, rid, err = send_via_resend(rkey, args.test_to, rendered)
-                print(json.dumps({"ok": ok, "to": args.test_to, "step": args.step, "subject": rendered["subject"], "resend_id": rid, "error": err}, indent=2))
+                ok, rid, err = send_via_resend(rkey, args.test_to, rendered, from_email=sender)
+                print(json.dumps({"ok": ok, "to": args.test_to, "from": sender, "step": args.step, "subject": rendered["subject"], "resend_id": rid, "error": err}, indent=2))
                 return
 
             limit = min(int(args.limit), 80)  # Hard safety cap below Resend 100/day free ceiling
@@ -811,7 +856,7 @@ def main():
                 if not gate_ok:
                     print(f"  [SKIP-GATE] {em} blocked ({gate_reason})")
                     continue
-                ok, rid, err = send_via_resend(rkey, em, rendered)
+                ok, rid, err = send_via_resend(rkey, em, rendered, from_email=sender)
                 status = "sent_live" if ok else "failed"
                 conn.execute(
                     "INSERT OR REPLACE INTO campaign_sends(hotel_id, email, department, step_number, subject, resend_id, status, delivery_status, sent_at) VALUES(?,?,?,?,?,?,?,?,?)",
@@ -825,6 +870,10 @@ def main():
                     print(f"  [{idx}/{len(batch)}] ERR  -> {em} | {err}")
                 time.sleep(1.2)
             print(f"Batch complete: {sent_ok}/{len(batch)} sent cleanly.")
+            _notify_telegram_summary(
+                cfg,
+                f"HotelRateIntel Step #{args.step} batch complete: {sent_ok}/{len(batch)} sent cleanly from {sender}.",
+            )
     finally:
         conn.close()
 

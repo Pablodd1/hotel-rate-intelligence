@@ -47,9 +47,12 @@ def capture_inbound_callback(conn, cfg: dict, payload: dict) -> dict:
     """Record a high-priority visitor callback request ("I can get calls also"), alert owner if Telegram is set,
     and initiate an automated live outbound callback if Twilio/Vapi/Bland keys are configured."""
     raw_phone = (payload.get("phone") or "").strip()
+    raw_email = (payload.get("email") or "").strip()
     e164 = _e164(raw_phone)
-    if not e164:
-        return {"ok": False, "error": "Please enter a valid 10-digit US/Miami phone number so we can call you right back."}
+    valid_email = raw_email if ("@" in raw_email and "." in raw_email.split("@", 1)[-1]) else ""
+    if not e164 and not valid_email:
+        return {"ok": False, "error": "Please enter a valid 10-digit US/Miami phone number or work email."}
+    contact_target = e164 or valid_email
 
     visitor_name = (payload.get("name") or payload.get("contact_name") or "Hotel Website Visitor").strip()
     hotel_name = (payload.get("hotel_name") or "").strip()
@@ -71,10 +74,10 @@ def capture_inbound_callback(conn, cfg: dict, payload: dict) -> dict:
     vapi_num = (out_cfg.get("vapi_phone_number_id") or os.environ.get("VAPI_PHONE_NUMBER_ID") or "").strip()
 
     status = "callback_requested"
-    caller_mode = "Inbound Website Callback Request"
-    call_msg = f"Callback requested by {visitor_name} for {prop_label} on {e164}. Notes: {notes}"
+    caller_mode = "Inbound Website Callback Request" if e164 else "Inbound Website 7-Day Trial"
+    call_msg = f"Callback/trial requested by {visitor_name} for {prop_label} on {contact_target}. Notes: {notes}"
 
-    if live_mode and vapi_key and vapi_num:
+    if e164 and live_mode and vapi_key and vapi_num:
         try:
             req = urllib.request.Request(
                 "https://api.vapi.ai/call/phone",
@@ -106,34 +109,34 @@ def capture_inbound_callback(conn, cfg: dict, payload: dict) -> dict:
              hotel_id, shift, caller_mode, phone_dialed,
              questions_asked, transcript, status, called_at
            ) VALUES (?,?,?,?,?,?,?,?)""",
-        (target_hid, "Inbound Website Hot Lead", caller_mode, e164, notes, call_msg, status, now),
+        (target_hid, "Inbound Website Hot Lead", caller_mode, contact_target, notes, call_msg, status, now),
     )
     conn.execute(
         """INSERT INTO outreach_log(
              hotel_id, channel, recipient, person_name, offer_price_monthly, offer_label,
              subject, body, provider, status, created_at
            ) VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
-        (target_hid, "voice", e164, f"{visitor_name} ({prop_label})", 99, "Instant Callback Lead",
-         f"Website Callback Request: {prop_label}", call_msg, "website_chatbot", status, now),
+        (target_hid, "voice" if e164 else "email", contact_target, f"{visitor_name} ({prop_label})", 99, "Instant Callback / Trial Lead",
+         f"Website Request: {prop_label}", call_msg, "website_chatbot", status, now),
     )
     conn.commit()
 
     # Ping owner on Telegram immediately if configured
-    tg_sent, _ = send_telegram(cfg, f"🔥 HOT WEBSITE CALLBACK!\nHotel: {prop_label}\nName: {visitor_name}\nDial NOW: {e164}\nNotes: {notes}")
+    tg_sent, _ = send_telegram(cfg, f"🔥 HOT WEBSITE LEAD!\nHotel: {prop_label}\nName: {visitor_name}\nContact: {contact_target}\nNotes: {notes}")
 
     owner_phone = (out_cfg.get("sender_phone") or "").strip()
     return {
         "ok": True,
         "callback_id": cur.lastrowid,
-        "phone_e164": e164,
+        "phone_e164": contact_target,
         "hotel_name": prop_label,
         "status": status,
         "telegram_alert_sent": tg_sent,
         "owner_direct_phone": owner_phone,
         "message": (
-            f"BOOM — LOCKED IN!! Your callback request for {prop_label} ({e164}) just hit Jasmel's live Mission Control desk in Miami"
+            f"Locked in! Your request for {prop_label} ({contact_target}) hit Jasmel's live desk in Miami"
             + (" AND dialed out live!" if status == "dispatched_live_callback" else "!")
-            + (f" Want to talk RIGHT THIS SECOND? Tap to call Jasmel direct: {owner_phone}." if owner_phone else "")
+            + (f" Want to talk now? Call Jasmel direct: {owner_phone}." if owner_phone else "")
         ),
     }
 

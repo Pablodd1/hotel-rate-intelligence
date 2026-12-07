@@ -94,6 +94,9 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
   const [schedContact, setSchedContact] = useState('')
   const [schedSending, setSchedSending] = useState(false)
   const [schedConfirmed, setSchedConfirmed] = useState('')
+  const [trialContact, setTrialContact] = useState('')
+  const [trialSending, setTrialSending] = useState(false)
+  const [trialConfirmed, setTrialConfirmed] = useState('')
 
   useEffect(() => {
     if (!initialSection) return
@@ -135,6 +138,102 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
       setSchedSending(false)
     }
   }
+
+  const handleQuickTrialSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    const val = trialContact.trim()
+    if (!val || (!val.includes('@') && val.replace(/\D/g, '').length < 7)) {
+      pushToast({
+        tone: 'warning',
+        title: 'Enter Email or WhatsApp',
+        detail: 'Add your work email or WhatsApp/phone so we can deliver tomorrow’s 6 AM rate sheet.',
+      })
+      return
+    }
+    const isEmail = val.includes('@')
+    const hName = auditResult?.form_autofill?.hotel_name || 'Your Miami Hotel'
+    const hId = Number(auditResult?.hotel_id || selectedSampleId || 23)
+    setTrialSending(true)
+    setTrialConfirmed('')
+    try {
+      const res = await fetch('/api/public/callback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: '7-Day Free Trial Lead',
+          hotel_name: hName,
+          email: isEmail ? val : '',
+          phone: isEmail ? '' : val,
+          preferred_channel: isEmail ? 'email' : 'whatsapp',
+          notes: `1-Field 7-Day Free 6 AM Sheet Trial from / (${auditResult?.decision_assistant?.verdict || 'OTA Parity Check'})`,
+          hotel_id: hId,
+        }),
+      })
+      const d = await res.json()
+      const msg = d?.message || `Active! Tomorrow's 6:00 AM rate sheet for ${hName} will be sent to ${val}.`
+      setTrialConfirmed(msg)
+      setTrialContact('')
+      pushToast({ tone: 'success', title: '7-Day Free Trial Activated', detail: msg })
+    } catch {
+      const fallbackMsg = `Trial queued for ${val} (${hName}). Direct Miami desk: +1 (786) 970-8366.`
+      setTrialConfirmed(fallbackMsg)
+      pushToast({ tone: 'success', title: 'Trial Queued', detail: fallbackMsg })
+    } finally {
+      setTrialSending(false)
+    }
+  }
+
+  const renderQuickTrialBar = (darkSurface = false) => (
+    <form
+      onSubmit={handleQuickTrialSubmit}
+      className={
+        darkSurface
+          ? 'mt-2.5 pt-2.5 border-t border-white/20 space-y-1.5'
+          : 'rounded-2xl border border-blue-200 bg-gradient-to-r from-[#EFF6FF] via-white to-[#F0FDF4] p-3.5 sm:p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3'
+      }
+    >
+      {!darkSurface && (
+        <div className="space-y-0.5">
+          <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-blue-700">
+            Zero Password · 1-Step 7-Day Free Trial
+          </div>
+          <div className="text-xs sm:text-sm font-black text-[#0B1B3B]">
+            Get tomorrow’s 6:00 AM Rate Parity &amp; Comp-Set Sheet free for 7 mornings
+          </div>
+        </div>
+      )}
+      <div className={darkSurface ? 'flex flex-col sm:flex-row gap-1.5' : 'flex flex-col sm:flex-row gap-2 flex-1 max-w-xl'}>
+        <input
+          type="text"
+          value={trialContact}
+          onChange={(e) => setTrialContact(e.target.value)}
+          placeholder="Work email or WhatsApp (e.g. gm@hotel.com)"
+          aria-label="Work email or WhatsApp for 7-day free trial"
+          className={
+            darkSurface
+              ? 'flex-1 min-w-[180px] px-3 py-1.5 rounded-lg bg-white/95 text-[#0B1B3B] placeholder:text-slate-500 text-xs font-semibold outline-none'
+              : 'flex-1 min-w-[210px] px-3.5 py-2 rounded-xl border border-[#CBD5E1] bg-white text-[#0B1B3B] text-xs font-semibold outline-none focus:border-blue-600'
+          }
+        />
+        <button
+          type="submit"
+          disabled={trialSending}
+          className={
+            darkSurface
+              ? 'px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#0B1B3B] text-[11px] font-black whitespace-nowrap disabled:opacity-60 transition'
+              : 'px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black whitespace-nowrap shadow-sm disabled:opacity-60 transition'
+          }
+        >
+          {trialSending ? 'Activating...' : 'Send Me Tomorrow’s 6 AM Sheet Free →'}
+        </button>
+      </div>
+      {trialConfirmed && (
+        <div className={darkSurface ? 'text-[11px] font-bold text-emerald-200' : 'text-xs font-bold text-emerald-700 w-full md:w-auto'}>
+          {trialConfirmed}
+        </div>
+      )}
+    </form>
+  )
 
   const openCoordinatedContact = (channel: 'sms' | 'email' | 'call' | 'whatsapp') => {
     setContactChannel(channel)
@@ -436,6 +535,11 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
           onNavigate={navigate}
         />
 
+        {/* SPEC 1: ZERO-FRICTION 1-FIELD 7-DAY FREE TRIAL CAPTURE */}
+        <section id="free-trial" aria-label="7-Day Free 6 AM Sheet Trial">
+          {renderQuickTrialBar(false)}
+        </section>
+
         {/* SEGMENT 1B: INTERACTIVE HOTELIER ROI CALCULATOR, COST BENCHMARK & LIVE PORTAL PREVIEW */}
         <section className="rounded-[26px] ember-canvas-panel p-5 sm:p-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
@@ -677,6 +781,7 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
                   Target Direct BAR: <b>${auditResult.decision_assistant.recommended_bar}/nt</b> · Est. Upside:{' '}
                   <b>+${auditResult.decision_assistant.total_annual_roi.toLocaleString()}/yr</b>
                 </div>
+                {renderQuickTrialBar(true)}
               </div>
               <ul className="space-y-1.5 text-xs text-[#475B80]">
                 {auditResult.decision_assistant.actions.map((act, i) => (

@@ -227,18 +227,32 @@ def generate_live_ai_pitch(pitch: dict, preferred_model: str = "gemini-2.5-flash
 
     # Try Local Ollama fallback (localhost:11434) if running
     try:
+        ollama_model = "qwen2.5:7b"
+        try:
+            with urllib.request.urlopen("http://127.0.0.1:11434/api/tags", timeout=1.5) as tr:
+                models = [m.get("name", "") for m in json.loads(tr.read().decode("utf-8")).get("models", [])]
+                for cand in ("qwen2.5:7b", "qwen2.5:3b"):
+                    if cand in models:
+                        ollama_model = cand
+                        break
+                else:
+                    q_models = [m for m in models if "qwen" in m.lower()]
+                    if q_models:
+                        ollama_model = q_models[0]
+        except Exception:
+            pass
         req = urllib.request.Request(
             "http://127.0.0.1:11434/api/generate",
-            data=json.dumps({"model": "qwen2.5:7b", "prompt": prompt, "stream": False, "format": "json"}).encode("utf-8"),
+            data=json.dumps({"model": ollama_model, "prompt": prompt, "stream": False, "format": "json"}).encode("utf-8"),
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=1.5) as resp:
+        with urllib.request.urlopen(req, timeout=15) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             parsed = json.loads(data.get("response", "{}"))
             if parsed.get("gm_executive_memo"):
                 return {
-                    "model_used": "ollama/qwen2.5:7b (Local Zero-Cost GPU)",
+                    "model_used": f"ollama/{ollama_model} (Local Zero-Cost GPU)",
                     "cost_usd": 0.0,
                     "confidence_score": 95,
                     "headline": parsed.get("headline", ""),

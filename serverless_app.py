@@ -89,6 +89,64 @@ def _notify_owner_resend(subject, body_text, skip=False):
         return False
 
 
+def _notify_owner_telegram(text, skip=False):
+    if skip:
+        return False
+    tok = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
+    cid = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
+    if not (tok and cid):
+        return False
+    import urllib.request
+    try:
+        req = urllib.request.Request(
+            f"https://api.telegram.com/bot{tok}/sendMessage",
+            data=json.dumps({"chat_id": cid, "text": text[:3800]}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=6) as r:
+            return 200 <= r.status < 300
+    except Exception:
+        return False
+
+
+def _send_visitor_trial_email(to_email, hotel_name, hotel_id, skip=False):
+    if skip or not to_email or "@" not in to_email:
+        return False
+    rkey = (os.environ.get("RESEND_API_KEY") or "").strip()
+    if not rkey:
+        return False
+    import urllib.request
+    from_addr = (os.environ.get("HRI_OUTREACH_FROM_EMAIL") or "Jasmel Acosta · HotelRateIntel <jasmel@hotelrateintel.com>").strip()
+    hid = hotel_id if str(hotel_id or "").isdigit() else "23"
+    portal_url = f"https://hotelrateintel.com/portal?demo_hotel={hid}"
+    audit_url = f"https://hotelrateintel.com/audit?hotel_id={hid}"
+    body_text = (
+        f"Your 7-Day Free 6:00 AM Miami Rate Parity & Comp-Set Brief is activated for {hotel_name}.\n\n"
+        f"Open your live interactive portal anytime (zero password needed): {portal_url}\n"
+        f"Print or download your 1-page rate audit: {audit_url}\n\n"
+        f"Starts at $0/mo Free Starter or $99/mo flat Core after your 7-day trial — reply or call/text +1 (786) 970-8366 anytime.\n\n"
+        f"— Jasmel Acosta | HotelRateIntel | 401 69th St, Miami Beach, FL 33141\nReply STOP to opt out."
+    )
+    try:
+        req = urllib.request.Request(
+            "https://api.resend.com/emails",
+            data=json.dumps({
+                "from": from_addr,
+                "to": [to_email],
+                "reply_to": ["jasmelacosta@gmail.com"],
+                "subject": f"{hotel_name} — 7-day free 6 AM rate sheet activated",
+                "text": body_text,
+            }).encode("utf-8"),
+            headers={"Authorization": f"Bearer {rkey}", "Content-Type": "application/json", "User-Agent": "HotelRateIntel/1.0"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=8) as r:
+            return 200 <= r.status < 300
+    except Exception:
+        return False
+
+
 def app(environ, start_response):
     raw = environ.get("RAW_URI") or environ.get("REQUEST_URI") or environ.get("PATH_INFO", "/")
     path = raw.split("?")[0]
@@ -396,11 +454,16 @@ def app(environ, start_response):
             )
         except Exception:
             pass
-        _notify_owner_resend(
-            f"HOT WEBSITE INQUIRY [{pref.upper()}]: {hn} ({ph or em})",
-            f"New Miami hotel inquiry on hotelrateintel.com:\n\nPreferred Reply Channel: {pref.upper()}\nHotel: {hn}\nName: {nm}\nRole: {role or 'Not specified'}\nPhone: {ph or 'Not provided'}\nEmail: {em or 'Not provided'}\nNotes: {notes or 'None'}\nHotel ID: {body.get('hotel_id') or ''}",
-            skip=("555-0199" in ph or "5550199" in ph),
+        is_test = ("555-0199" in ph or "5550199" in ph or "smoke@" in em.lower() or "example.com" in em.lower())
+        summary_msg = (
+            f"New Miami hotel inquiry on hotelrateintel.com:\n\nPreferred Reply Channel: {pref.upper()}\n"
+            f"Hotel: {hn}\nName: {nm}\nRole: {role or 'Not specified'}\nPhone: {ph or 'Not provided'}\n"
+            f"Email: {em or 'Not provided'}\nNotes: {notes or 'None'}\nHotel ID: {body.get('hotel_id') or ''}"
         )
+        _notify_owner_resend(f"HOT WEBSITE INQUIRY [{pref.upper()}]: {hn} ({ph or em})", summary_msg, skip=is_test)
+        _notify_owner_telegram(f"🔥 HOT HRI LEAD [{pref.upper()}]\nHotel: {hn}\nContact: {ph or em}\nNotes: {notes[:180]}", skip=is_test)
+        if em and "trial" in notes.lower():
+            _send_visitor_trial_email(em, hn, body.get("hotel_id"), skip=is_test)
         chan_label = {"sms": "text you", "email": "email you", "whatsapp": "WhatsApp you", "call": "call you"}.get(pref, "reach out")
         return _reply(start_response, "200 OK", json.dumps({
             "ok": True,
