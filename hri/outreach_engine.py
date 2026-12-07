@@ -263,13 +263,16 @@ def get_channel_readiness(cfg: dict) -> dict:
     tw_tok = (out_cfg.get("twilio_auth_token") or cal_cfg.get("twilio_token") or os.environ.get("TWILIO_AUTH_TOKEN") or "").strip()
     tw_from = (out_cfg.get("twilio_from_phone") or cal_cfg.get("twilio_from") or os.environ.get("TWILIO_FROM_PHONE") or "").strip()
     tw_wa = (out_cfg.get("twilio_whatsapp_from") or os.environ.get("TWILIO_WHATSAPP_FROM") or "").strip()
-    sms_live = bool(tw_sid and tw_tok and tw_from)
+    tn_key = (out_cfg.get("telnyx_api_key") or os.environ.get("TELNYX_API_KEY") or "").strip()
+    tn_from = (out_cfg.get("telnyx_from_phone") or os.environ.get("TELNYX_FROM_NUMBER") or "").strip()
+    tn_conn = (out_cfg.get("telnyx_connection_id") or os.environ.get("TELNYX_CONNECTION_ID") or "").strip()
+    sms_live = bool((tw_sid and tw_tok and tw_from) or (tn_key and tn_from))
     wa_live = bool(tw_sid and tw_tok and tw_wa)
 
     vapi_key = (out_cfg.get("vapi_api_key") or cal_cfg.get("vapi_api_key") or os.environ.get("VAPI_API_KEY") or "").strip()
     vapi_num = (out_cfg.get("vapi_phone_number_id") or os.environ.get("VAPI_PHONE_NUMBER_ID") or "").strip()
     bland_key = (out_cfg.get("bland_api_key") or os.environ.get("BLAND_API_KEY") or "").strip()
-    voice_live = bool((vapi_key and vapi_num) or bland_key or sms_live)
+    voice_live = bool((vapi_key and vapi_num) or bland_key or sms_live or (tn_key and tn_conn and tn_from))
 
     tg_live = bool((tg_cfg.get("bot_token") or os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip() and (tg_cfg.get("chat_id") or "").strip())
     gemini_live = bool(os.environ.get("GEMINI_API_KEY", "").strip())
@@ -288,9 +291,9 @@ def get_channel_readiness(cfg: dict) -> dict:
             },
             "sms": {
                 "ready": sms_live,
-                "provider": "twilio_sms",
-                "cost_estimate": "$1.15/mo number + ~$0.0083/SMS (~$15-25 A2P setup)",
-                "missing": [] if sms_live else ["twilio_account_sid", "twilio_auth_token", "twilio_from_phone"],
+                "provider": "telnyx_sms" if (tn_key and tn_from and not (tw_sid and tw_tok)) else "twilio_sms",
+                "cost_estimate": "$1.15/mo number + ~$0.004-$0.008/SMS",
+                "missing": [] if sms_live else ["(twilio_account_sid + twilio_auth_token + twilio_from_phone) OR (telnyx_api_key + telnyx_from_phone)"],
             },
             "whatsapp": {
                 "ready": wa_live,
@@ -300,9 +303,9 @@ def get_channel_readiness(cfg: dict) -> dict:
             },
             "voice": {
                 "ready": voice_live,
-                "provider": "vapi" if (vapi_key and vapi_num) else ("bland" if bland_key else "twilio_voice"),
-                "cost_estimate": "~$0.07-$0.12/min (Vapi/Bland ~$10-$30 starter credit)",
-                "missing": [] if voice_live else ["(vapi_api_key + vapi_phone_number_id) OR bland_api_key OR twilio_voice"],
+                "provider": "vapi" if (vapi_key and vapi_num) else ("bland" if bland_key else ("telnyx_voice" if (tn_key and tn_conn and tn_from) else "twilio_voice")),
+                "cost_estimate": "~$0.07-$0.12/min (Vapi/Bland/Telnyx ~$10-$30 starter credit)",
+                "missing": [] if voice_live else ["(vapi_api_key + vapi_phone_number_id) OR bland_api_key OR (telnyx_api_key + telnyx_connection_id) OR twilio_voice"],
             },
             "telegram": {
                 "ready": tg_live,
@@ -438,7 +441,17 @@ def _send_live_twilio(cfg: dict, to_phone: str, text_body: str, whatsapp: bool =
     ).strip()
     e164_to = _e164(to_phone)
     if not (sid and tok and from_num and e164_to):
-        return {"ok": False, "provider": "twilio_whatsapp" if whatsapp else "twilio_sms", "msg_id": "", "error": "Twilio credentials or valid recipient phone missing"}
+        tn_key = (out_cfg.get("telnyx_api_key") or os.environ.get("TELNYX_API_KEY") or "").strip()
+        tn_from = (out_cfg.get("telnyx_from_phone") or os.environ.get("TELNYX_FROM_NUMBER") or "").strip()
+        if not whatsapp and tn_key and tn_from and e164_to:
+            ok, code, resp = _http_json(
+                "https://api.telnyx.com/v2/messages",
+                {"from": _e164(tn_from) or tn_from, "to": e164_to, "text": text_body},
+                headers={"Authorization": f"Bearer {tn_key}"},
+            )
+            data_obj = resp.get("data") if isinstance(resp.get("data"), dict) else {}
+            return {"ok": ok, "provider": "telnyx_sms", "msg_id": data_obj.get("id", ""), "error": resp.get("errors", [{}])[0].get("detail", "") if isinstance(resp.get("errors"), list) and resp.get("errors") else resp.get("error", "")}
+        return {"ok": False, "provider": "twilio_whatsapp" if whatsapp else "twilio_sms", "msg_id": "", "error": "Twilio or Telnyx credentials or valid recipient phone missing"}
     to_val = f"whatsapp:{e164_to}" if whatsapp and not e164_to.startswith("whatsapp:") else e164_to
     from_val = f"whatsapp:{_e164(from_num)}" if whatsapp and not from_num.startswith("whatsapp:") else (_e164(from_num) or from_num)
     ok, code, resp = _http_form(
@@ -466,6 +479,9 @@ def _send_live_voice(cfg: dict, to_phone: str, prompt_text: str, first_message: 
     tw_sid = (out_cfg.get("twilio_account_sid") or cal_cfg.get("twilio_sid") or "").strip()
     tw_tok = (out_cfg.get("twilio_auth_token") or cal_cfg.get("twilio_token") or "").strip()
     tw_from = (out_cfg.get("twilio_from_phone") or cal_cfg.get("twilio_from") or "").strip()
+    tn_key = (out_cfg.get("telnyx_api_key") or os.environ.get("TELNYX_API_KEY") or "").strip()
+    tn_conn = (out_cfg.get("telnyx_connection_id") or os.environ.get("TELNYX_CONNECTION_ID") or "").strip()
+    tn_from = (out_cfg.get("telnyx_from_phone") or os.environ.get("TELNYX_FROM_NUMBER") or "").strip()
 
     if vapi_key and vapi_num:
         ok, code, resp = _http_json(
@@ -498,6 +514,15 @@ def _send_live_voice(cfg: dict, to_phone: str, prompt_text: str, first_message: 
             auth_basic=(tw_sid, tw_tok),
         )
         return {"ok": ok, "provider": "twilio_voice", "msg_id": resp.get("sid", ""), "error": resp.get("error") or resp.get("message", "")}
+
+    if tn_key and tn_conn and tn_from:
+        ok, code, resp = _http_json(
+            "https://api.telnyx.com/v2/calls",
+            {"connection_id": tn_conn, "to": e164_to, "from": _e164(tn_from) or tn_from},
+            headers={"Authorization": f"Bearer {tn_key}"},
+        )
+        data_obj = resp.get("data") if isinstance(resp.get("data"), dict) else {}
+        return {"ok": ok, "provider": "telnyx_voice", "msg_id": data_obj.get("call_control_id", ""), "error": resp.get("error", "")}
 
     return {"ok": False, "provider": "none", "msg_id": "", "error": "No Voice AI / Twilio Voice credentials configured"}
 
