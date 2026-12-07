@@ -33,7 +33,7 @@ import urllib.request
 
 from . import config as cfgmod
 from . import db as dbmod
-from .hotel_sites import verify_email_mx
+from .hotel_sites import classify_department, scrape_hotel_contacts, verify_email_mx
 
 PHYSICAL_ADDRESS = "401 69th St, Miami Beach, FL 33141"
 _LEAD_PROOF_CACHE: dict[int, dict] | None = None
@@ -399,22 +399,32 @@ def is_noise_email(email: str) -> bool:
     return any(pat in low for pat in NON_MIAMI_NOISE_PATTERNS)
 
 
-def record_suppression(conn, email: str, reason: str, detail: str = ""):
+def record_suppression(conn, email: str, reason: str, detail: str = "") -> dict:
+    """Permanently block bounced/suppressed emails from reuse AND erase them from active `contacts`."""
     em = (email or "").strip().lower()
     if not em or "@" not in em:
-        return
+        return {"suppressed": "", "erased_from_contacts": 0, "affected_hotel_ids": []}
     dom = em.split("@", 1)[1]
     now = time.time()
+    affected_hids = [
+        r["hotel_id"]
+        for r in conn.execute("SELECT DISTINCT hotel_id FROM contacts WHERE kind='email' AND lower(value)=?", (em,)).fetchall()
+    ]
     row = conn.execute("SELECT soft_bounce_count FROM email_suppressions WHERE email=?", (em,)).fetchone()
+    erase_active = True
+    suppress_dom = 0
     if reason == "soft_bounce":
         cnt = (int(row["soft_bounce_count"]) if row else 0) + 1
         final_reason = "repeated_soft_bounce" if cnt >= 2 else "soft_bounce_warning"
+        erase_active = cnt >= 2
         conn.execute(
             """INSERT INTO email_suppressions(email, domain, reason, soft_bounce_count, suppress_domain, detail, updated_at)
                VALUES(?,?,?,?,0,?,?)
                ON CONFLICT(email) DO UPDATE SET reason=excluded.reason, soft_bounce_count=excluded.soft_bounce_count, detail=excluded.detail, updated_at=excluded.updated_at""",
             (em, dom, final_reason, cnt, detail, now),
         )
+        if erase_active:
+            conn.execute("INSERT OR REPLACE INTO do_not_contact(value, channel, reason, added_at) VALUES(?,?,?,?)", (em, "email", final_reason, now))
     else:
         suppress_dom = 1 if reason in ("spam_complaint_block", "complaint", "blocked") else 0
         conn.execute(
@@ -427,7 +437,23 @@ def record_suppression(conn, email: str, reason: str, detail: str = ""):
             "INSERT OR REPLACE INTO do_not_contact(value, channel, reason, added_at) VALUES(?,?,?,?)",
             (em, "email", reason, now),
         )
+
+    erased = 0
+    if erase_active:
+        if suppress_dom:
+            dom_hids = [
+                r["hotel_id"]
+                for r in conn.execute("SELECT DISTINCT hotel_id FROM contacts WHERE kind='email' AND lower(value) LIKE ?", (f"%@{dom}",)).fetchall()
+            ]
+            for hid in dom_hids:
+                if hid not in affected_hids:
+                    affected_hids.append(hid)
+            cur = conn.execute("DELETE FROM contacts WHERE kind='email' AND lower(value) LIKE ?", (f"%@{dom}",))
+        else:
+            cur = conn.execute("DELETE FROM contacts WHERE kind='email' AND lower(value)=?", (em,))
+        erased = int(cur.rowcount or 0)
     conn.commit()
+    return {"suppressed": em, "erased_from_contacts": erased, "affected_hotel_ids": affected_hids}
 
 
 def is_suppressed(conn, email: str) -> tuple[bool, str]:
@@ -450,12 +476,19 @@ def is_suppressed(conn, email: str) -> tuple[bool, str]:
 
 
 def clean_non_miami_contacts(conn) -> dict:
-    """Remove non-Miami sister hotel emails & Virginia Beach 757 phones from SQLite."""
+    """Remove non-Miami sister hotel emails, suppressed/bounced emails, and out-of-market phones from SQLite contacts."""
     removed_emails = 0
+    removed_suppressed = 0
     for r in conn.execute("SELECT id, value FROM contacts WHERE kind='email'").fetchall():
-        if is_noise_email(r["value"]):
+        val = (r["value"] or "").strip().lower()
+        if is_noise_email(val):
             conn.execute("DELETE FROM contacts WHERE id=?", (r["id"],))
             removed_emails += 1
+            continue
+        sup, _ = is_suppressed(conn, val)
+        if sup:
+            conn.execute("DELETE FROM contacts WHERE id=?", (r["id"],))
+            removed_suppressed += 1
     removed_phones = 0
     for r in conn.execute("SELECT id, value FROM contacts WHERE kind='phone'").fetchall():
         v = r["value"] or ""
@@ -463,7 +496,47 @@ def clean_non_miami_contacts(conn) -> dict:
             conn.execute("DELETE FROM contacts WHERE id=?", (r["id"],))
             removed_phones += 1
     conn.commit()
-    return {"removed_non_miami_emails": removed_emails, "removed_non_miami_phones": removed_phones}
+    return {
+        "removed_non_miami_emails": removed_emails,
+        "removed_suppressed_emails": removed_suppressed,
+        "removed_non_miami_phones": removed_phones,
+    }
+
+
+def find_and_confirm_replacement_email(conn, cfg: dict, hotel_id: int, max_pages: int = 5) -> list[str]:
+    """Search hotel's live site until clean, MX-verified, non-suppressed replacement email(s) are confirmed."""
+    h_row = conn.execute("SELECT * FROM hotels WHERE id=?", (hotel_id,)).fetchone()
+    if not h_row:
+        return []
+    hotel = dict(h_row)
+    existing = {
+        (r["value"] or "").strip().lower()
+        for r in conn.execute("SELECT value FROM contacts WHERE hotel_id=? AND kind='email'", (hotel_id,)).fetchall()
+    }
+    deep_cfg = {
+        **cfg,
+        "collector": {**(cfg.get("collector") or {}), "max_contact_pages_per_hotel": max_pages},
+    }
+    scraped = scrape_hotel_contacts(hotel, deep_cfg, log=lambda *_args, **_kw: None)
+    confirmed_new: list[str] = []
+    now = time.time()
+    for em, ctx, src_url in sorted(scraped.get("email") or []):
+        em_clean = (em or "").strip().lower()
+        if not em_clean or em_clean in existing:
+            continue
+        sup, _ = is_suppressed(conn, em_clean)
+        if sup or not verify_email_mx(em_clean):
+            continue
+        dept = classify_department("email", em_clean, ctx or "")
+        conn.execute(
+            """INSERT OR IGNORE INTO contacts(hotel_id, kind, value, department, context, verified_status, source_url, confidence, found_at)
+               VALUES(?,?,?,?,?,?,?,?,?)""",
+            (hotel_id, "email", em_clean, dept, f"auto_replenish:{ctx}", "mx_verified", src_url, 0.90, now),
+        )
+        existing.add(em_clean)
+        confirmed_new.append(em_clean)
+    conn.commit()
+    return confirmed_new
 
 
 def check_dns_deliverability(domain: str = "hotelrateintel.com") -> dict:
@@ -758,14 +831,56 @@ def send_via_resend(rkey: str, to_email: str, rendered: dict, from_email: str = 
         return False, "", str(e)
 
 
+def sync_resend_bounces(conn, cfg: dict) -> dict:
+    """Pull Resend /emails events (requires Full-Access key); permanently block/erase bounces & confirm backups."""
+    rkey = _get_resend_key(cfg)
+    if not rkey:
+        return {"ok": False, "reason": "missing_resend_key"}
+    req = urllib.request.Request(
+        "https://api.resend.com/emails?limit=100",
+        headers={"Authorization": f"Bearer {rkey}", "User-Agent": "HotelRateIntel/1.0"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=12) as r:
+            items = json.loads(r.read().decode("utf-8")).get("data") or []
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403):
+            return {"ok": False, "reason": f"resend_key_sending_only_http_{e.code}", "bounces_processed": 0}
+        return {"ok": False, "reason": f"http_{e.code}", "bounces_processed": 0}
+    except Exception as e:
+        return {"ok": False, "reason": str(e), "bounces_processed": 0}
+
+    processed = []
+    for it in items:
+        ev = (it.get("last_event") or "").lower()
+        if ev not in ("bounced", "complained", "suppressed"):
+            continue
+        reason = "spam_complaint_block" if ev == "complained" else "hard_bounce"
+        to_list = it.get("to") if isinstance(it.get("to"), list) else ([it.get("to")] if it.get("to") else [])
+        for raw_to in to_list:
+            em = (raw_to or "").strip().lower()
+            if not em:
+                continue
+            s_res = record_suppression(conn, em, reason, f"Synced from Resend last_event={ev}")
+            repl = {}
+            for hid in s_res.get("affected_hotel_ids") or []:
+                repl[hid] = find_and_confirm_replacement_email(conn, cfg, int(hid))
+            processed.append({**s_res, "replacements_found": repl})
+    return {"ok": True, "checked_emails": len(items), "bounces_processed": len(processed), "details": processed}
+
+
 def main():
     parser = argparse.ArgumentParser(description="HotelRateIntel 20-Email Campaign & Deliverability Engine")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("status", help="Inspect DNS deliverability, clean recipient pool, and suppression counts")
-    sub.add_parser("clean-contacts", help="Remove non-Miami sister hotel emails and out-of-market phones")
+    sub.add_parser("clean-contacts", help="Remove non-Miami, suppressed, and out-of-market contacts")
+    sub.add_parser("sync-resend-bounces", help="Sync bounces/complaints from Resend, erase dead contacts & confirm replacements")
+    p_rep = sub.add_parser("replenish-emails", help="Search live hotel sites to confirm backup/replacement MX-verified emails")
+    p_rep.add_argument("--hotel-id", type=int, default=0)
+    p_rep.add_argument("--max-existing", type=int, default=1)
 
-    p_sup = sub.add_parser("suppress", help="Suppress an email or domain (bounce/complaint/unsubscribe/replied)")
+    p_sup = sub.add_parser("suppress", help="Permanently block & erase bounced/suppressed email, then search for replacement")
     p_sup.add_argument("email")
     p_sup.add_argument("--reason", default="manual_opt_out", choices=["hard_bounce", "soft_bounce", "spam_complaint_block", "unsubscribed", "replied", "manual_opt_out"])
     p_sup.add_argument("--detail", default="")
@@ -786,9 +901,34 @@ def main():
             print(json.dumps({"ok": True, **res}, indent=2))
             return
 
+        if args.cmd == "sync-resend-bounces":
+            res = sync_resend_bounces(conn, cfg)
+            print(json.dumps(res, indent=2))
+            return
+
+        if args.cmd == "replenish-emails":
+            if args.hotel_id:
+                targets = conn.execute("SELECT id, name FROM hotels WHERE id=?", (args.hotel_id,)).fetchall()
+            else:
+                targets = conn.execute(
+                    """SELECT h.id, h.name, COUNT(c.id) c_cnt FROM hotels h
+                       LEFT JOIN contacts c ON c.hotel_id=h.id AND c.kind='email'
+                       GROUP BY h.id HAVING c_cnt <= ? ORDER BY c_cnt ASC, h.id ASC""",
+                    (args.max_existing,),
+                ).fetchall()
+            repl_summary = []
+            for t in targets:
+                found = find_and_confirm_replacement_email(conn, cfg, int(t["id"]))
+                repl_summary.append({"hotel_id": t["id"], "name": t["name"], "new_confirmed": found})
+            print(json.dumps({"ok": True, "hotels_checked": len(targets), "replenished": repl_summary}, indent=2))
+            return
+
         if args.cmd == "suppress":
-            record_suppression(conn, args.email, args.reason, args.detail)
-            print(f"Suppressed {args.email} (reason={args.reason})")
+            s_res = record_suppression(conn, args.email, args.reason, args.detail)
+            replacements = {}
+            for hid in s_res.get("affected_hotel_ids") or []:
+                replacements[hid] = find_and_confirm_replacement_email(conn, cfg, int(hid))
+            print(json.dumps({"ok": True, **s_res, "replacements_found": replacements}, indent=2))
             return
 
         if args.cmd == "status":
