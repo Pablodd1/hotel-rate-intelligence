@@ -694,6 +694,9 @@ def select_batch_recipients(conn, step_num: int, limit: int = 15, include_second
     for h in hotels:
         if not include_secondary and h["id"] in sent_hotel_ids:
             continue
+        last_h = conn.execute("SELECT MAX(sent_at) m FROM campaign_sends WHERE hotel_id=?", (h["id"],)).fetchone()
+        if last_h and last_h["m"] and (now - float(last_h["m"])) < MIN_SPACING_SEC:
+            continue
         cts = conn.execute(
             "SELECT value, department FROM contacts WHERE hotel_id=? AND kind='email' ORDER BY id ASC",
             (h["id"],),
