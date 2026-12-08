@@ -44,6 +44,7 @@ import { VoiceConcierge } from '../../components/concierge/VoiceConcierge'
 import { ModalDialog } from '../../components/ui/ModalDialog'
 import { Hero3DGlassStage } from '../../components/website/Hero3DGlassStage'
 import { PendulumHero } from '../../components/website/PendulumHero'
+import { trackHriConversion } from '../../lib/analytics'
 
 const registerSchema = z.object({
   hotel_name: z.string().min(2, 'Enter your hotel name'),
@@ -130,6 +131,12 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
         }),
       })
       const d = await res.json()
+      if (res.ok && d?.ok !== false) {
+        trackHriConversion('Schedule', {
+          content_name: '15-Min HRI Walkthrough',
+          slot: schedSlot,
+        })
+      }
       setSchedConfirmed(d?.message || `Confirmed for ${schedSlot}. Jasmel will reach out at ${schedContact}.`)
       setSchedHotel('')
       setSchedContact('')
@@ -171,6 +178,13 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
         }),
       })
       const d = await res.json()
+      if (res.ok && d?.ok) {
+        trackHriConversion('StartTrial', {
+          content_name: '7-Day Free 6 AM Brief',
+          hotel_id: hId,
+          channel: isEmail ? 'email' : 'whatsapp',
+        })
+      }
       const msg = d?.message || `Active! Tomorrow's 6:00 AM rate sheet for ${hName} will be sent to ${val}.`
       setTrialConfirmed(msg)
       setTrialContact('')
@@ -265,6 +279,12 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
         }),
       })
       const d = await res.json()
+      if (res.ok && d?.ok) {
+        trackHriConversion('Lead', {
+          content_name: 'HRI Direct Desk Inquiry',
+          channel: contactChannel,
+        })
+      }
       const msg = d.ok ? d.message : d.error || 'Request received by our Miami team.'
       setContactConfirmation(msg)
       pushToast({ tone: 'success', title: 'Message Sent to Miami Desk', detail: 'Jasmel received your inquiry via instant alert.' })
@@ -349,6 +369,10 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
       if (res.ok) {
         const d = (await res.json()) as PublicAuditResponse
         if (d?.ok) {
+          trackHriConversion('ViewContent', {
+            content_name: d.form_autofill.hotel_name || 'Live Hotel Audit',
+            hotel_id: d.hotel_id,
+          })
           setAuditResult(d)
           setIsLiveApi(true)
           setValue('hotel_name', d.form_autofill.hotel_name || '')
@@ -384,9 +408,16 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
       if (d?.ok && d.token) {
         setAuthParams(d.token, null)
         if (d.checkout_url) {
+          trackHriConversion('InitiateCheckout', {
+            content_name: values.tier,
+            currency: 'USD',
+          })
           window.location.href = d.checkout_url
           return
         }
+        trackHriConversion('Lead', {
+          content_name: `Workspace Registration (${values.tier})`,
+        })
         await hydratePortal(null, null)
         pushToast({
           tone: 'success',

@@ -316,8 +316,8 @@ def app(environ, start_response):
         ]
         return _reply(start_response, "200 OK", json.dumps({
             "ok": True,
-            "market_summary": mr.get("summary") or {},
-            "corridors": mr.get("corridors") or [],
+            "market_summary": mr.get("metrics") or mr.get("summary") or {},
+            "corridors": (mr.get("metrics") or {}).get("corridors") or mr.get("corridors") or [],
             "tiers": TIER_CATALOG,
             "comparison_matrix": COMPETITOR_COMPARISON_MATRIX,
             "owner_callback_phone": "",
