@@ -449,8 +449,10 @@ def record_suppression(conn, email: str, reason: str, detail: str = "") -> dict:
                 if hid not in affected_hids:
                     affected_hids.append(hid)
             cur = conn.execute("DELETE FROM contacts WHERE kind='email' AND lower(value) LIKE ?", (f"%@{dom}",))
+            conn.execute("UPDATE campaign_sends SET status='bounced_erased', delivery_status=? WHERE lower(email) LIKE ?", (reason, f"%@{dom}"))
         else:
             cur = conn.execute("DELETE FROM contacts WHERE kind='email' AND lower(value)=?", (em,))
+            conn.execute("UPDATE campaign_sends SET status='bounced_erased', delivery_status=? WHERE lower(email)=?", (reason, em))
         erased = int(cur.rowcount or 0)
     conn.commit()
     return {"suppressed": em, "erased_from_contacts": erased, "affected_hotel_ids": affected_hids}
@@ -602,14 +604,43 @@ def pre_send_gate(rendered: dict, to_email: str, step_num: int = 1) -> tuple[boo
     return True, "ok"
 
 
+def erase_bounced_and_baseline(conn) -> dict:
+    """Erase active contacts & mark bounced campaign_sends for permanently suppressed emails, then set clean kill-switch baseline."""
+    now = time.time()
+    sup_rows = conn.execute("SELECT email, reason FROM email_suppressions").fetchall()
+    erased_contacts = 0
+    erased_sends = 0
+    for r in sup_rows:
+        em = (r["email"] or "").strip().lower()
+        if not em:
+            continue
+        c1 = conn.execute("DELETE FROM contacts WHERE kind='email' AND lower(value)=?", (em,))
+        erased_contacts += int(c1.rowcount or 0)
+        c2 = conn.execute(
+            "UPDATE campaign_sends SET status='bounced_erased', delivery_status=? WHERE lower(email)=? AND status!='bounced_erased'",
+            (r["reason"], em),
+        )
+        erased_sends += int(c2.rowcount or 0)
+    conn.execute(
+        "INSERT INTO email_events(resend_id, email, event_type, bounce_type, subject, raw_json, received_at) VALUES(?,?,?,?,?,?,?)",
+        ("baseline", "", "kill_switch_baseline", "cleanup", "Post-bounce cleanup baseline", json.dumps({"suppressed_count": len(sup_rows), "erased_sends": erased_sends}), now),
+    )
+    conn.commit()
+    return {"suppressed_permanent_count": len(sup_rows), "erased_contacts": erased_contacts, "erased_campaign_sends": erased_sends, "baseline_ts": now}
+
+
 def check_bounce_kill_switch(conn, threshold: float = 0.03, min_sends: int = 20) -> tuple[bool, dict]:
-    """Halt sending automatically if hard-bounce rate exceeds 3% or spam complaints >= 2."""
-    sent_row = conn.execute("SELECT COUNT(*) c FROM campaign_sends WHERE status='sent_live'").fetchone()
+    """Halt sending automatically if post-cleanup hard-bounce rate exceeds 3% or complaints >= 2."""
+    base_row = conn.execute("SELECT MAX(received_at) m FROM email_events WHERE event_type='kill_switch_baseline'").fetchone()
+    base_ts = float(base_row["m"] if (base_row and base_row["m"]) else 0.0)
+    sent_row = conn.execute("SELECT COUNT(*) c FROM campaign_sends WHERE status='sent_live' AND sent_at > ?", (base_ts,)).fetchone()
     sent_total = int(sent_row["c"] if sent_row else 0)
-    bounces_row = conn.execute("SELECT COUNT(*) c FROM email_suppressions WHERE reason='hard_bounce'").fetchone()
+    bounces_row = conn.execute("SELECT COUNT(*) c FROM email_suppressions WHERE reason='hard_bounce' AND updated_at > ?", (base_ts,)).fetchone()
     bounces = int(bounces_row["c"] if bounces_row else 0)
-    comp_row = conn.execute("SELECT COUNT(*) c FROM email_suppressions WHERE reason='spam_complaint_block'").fetchone()
+    comp_row = conn.execute("SELECT COUNT(*) c FROM email_suppressions WHERE reason='spam_complaint_block' AND updated_at > ?", (base_ts,)).fetchone()
     complaints = int(comp_row["c"] if comp_row else 0)
+    hist_bounces = int(conn.execute("SELECT COUNT(*) c FROM email_suppressions WHERE reason='hard_bounce'").fetchone()["c"])
+    hist_erased = int(conn.execute("SELECT COUNT(*) c FROM campaign_sends WHERE status='bounced_erased'").fetchone()["c"])
     bounce_rate = round(bounces / sent_total, 4) if sent_total > 0 else 0.0
     tripped = complaints >= 2 or (sent_total >= min_sends and bounce_rate > threshold)
     return tripped, {
@@ -619,6 +650,9 @@ def check_bounce_kill_switch(conn, threshold: float = 0.03, min_sends: int = 20)
         "bounce_rate": bounce_rate,
         "threshold": threshold,
         "tripped": tripped,
+        "baseline_active": base_ts > 0.0,
+        "historical_hard_bounces_blocked": hist_bounces,
+        "historical_bounced_sends_erased": hist_erased,
     }
 
 
@@ -759,7 +793,7 @@ def select_batch_recipients(conn, step_num: int, limit: int = 15, include_second
     now = time.time()
     hotels = [dict(r) for r in conn.execute("SELECT * FROM hotels ORDER BY id ASC")]
     sent_hotel_ids = set(
-        r["hotel_id"] for r in conn.execute("SELECT DISTINCT hotel_id FROM campaign_sends WHERE step_number=?", (step_num,)).fetchall()
+        r["hotel_id"] for r in conn.execute("SELECT DISTINCT hotel_id FROM campaign_sends WHERE step_number=? AND status='sent_live'", (step_num,)).fetchall()
     )
     picked = []
     seen_emails = set()
@@ -767,7 +801,7 @@ def select_batch_recipients(conn, step_num: int, limit: int = 15, include_second
     for h in hotels:
         if not include_secondary and h["id"] in sent_hotel_ids:
             continue
-        last_h = conn.execute("SELECT MAX(sent_at) m FROM campaign_sends WHERE hotel_id=?", (h["id"],)).fetchone()
+        last_h = conn.execute("SELECT MAX(sent_at) m FROM campaign_sends WHERE hotel_id=? AND status='sent_live'", (h["id"],)).fetchone()
         if last_h and last_h["m"] and (now - float(last_h["m"])) < MIN_SPACING_SEC:
             continue
         cts = conn.execute(
@@ -784,11 +818,11 @@ def select_batch_recipients(conn, step_num: int, limit: int = 15, include_second
             sup, _ = is_suppressed(conn, em)
             if sup:
                 continue
-            # Check if this step was already sent to this email
-            if conn.execute("SELECT 1 FROM campaign_sends WHERE email=? AND step_number=?", (em, step_num)).fetchone():
+            # Check if this step was already sent cleanly to this email
+            if conn.execute("SELECT 1 FROM campaign_sends WHERE email=? AND step_number=? AND status='sent_live'", (em, step_num)).fetchone():
                 continue
-            # Check 46h minimum spacing from any prior step
-            last = conn.execute("SELECT MAX(sent_at) m FROM campaign_sends WHERE email=?", (em,)).fetchone()
+            # Check 46h minimum spacing from any prior live send
+            last = conn.execute("SELECT MAX(sent_at) m FROM campaign_sends WHERE email=? AND status='sent_live'", (em,)).fetchone()
             if last and last["m"] and (now - float(last["m"])) < MIN_SPACING_SEC:
                 continue
             chosen = (em, c["department"] or "general_info")
@@ -876,6 +910,7 @@ def main():
     sub.add_parser("status", help="Inspect DNS deliverability, clean recipient pool, and suppression counts")
     sub.add_parser("clean-contacts", help="Remove non-Miami, suppressed, and out-of-market contacts")
     sub.add_parser("sync-resend-bounces", help="Sync bounces/complaints from Resend, erase dead contacts & confirm replacements")
+    sub.add_parser("erase-bounced", help="Mark historical bounced sends erased, lock permanent suppression list, and baseline 3% guard")
     p_rep = sub.add_parser("replenish-emails", help="Search live hotel sites to confirm backup/replacement MX-verified emails")
     p_rep.add_argument("--hotel-id", type=int, default=0)
     p_rep.add_argument("--max-existing", type=int, default=1)
@@ -904,6 +939,11 @@ def main():
         if args.cmd == "sync-resend-bounces":
             res = sync_resend_bounces(conn, cfg)
             print(json.dumps(res, indent=2))
+            return
+
+        if args.cmd == "erase-bounced":
+            res = erase_bounced_and_baseline(conn)
+            print(json.dumps({"ok": True, **res}, indent=2))
             return
 
         if args.cmd == "replenish-emails":
