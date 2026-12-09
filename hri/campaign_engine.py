@@ -427,16 +427,25 @@ def record_suppression(conn, email: str, reason: str, detail: str = "") -> dict:
             conn.execute("INSERT OR REPLACE INTO do_not_contact(value, channel, reason, added_at) VALUES(?,?,?,?)", (em, "email", final_reason, now))
     else:
         suppress_dom = 1 if reason in ("spam_complaint_block", "complaint", "blocked") else 0
-        conn.execute(
-            """INSERT INTO email_suppressions(email, domain, reason, soft_bounce_count, suppress_domain, detail, updated_at)
-               VALUES(?,?,?,0,?,?,?)
-               ON CONFLICT(email) DO UPDATE SET reason=excluded.reason, suppress_domain=MAX(suppress_domain, excluded.suppress_domain), detail=excluded.detail, updated_at=excluded.updated_at""",
-            (em, dom, reason, suppress_dom, detail, now),
-        )
-        conn.execute(
-            "INSERT OR REPLACE INTO do_not_contact(value, channel, reason, added_at) VALUES(?,?,?,?)",
-            (em, "email", reason, now),
-        )
+        existing_sup = conn.execute(
+            "SELECT reason, suppress_domain FROM email_suppressions WHERE email=?",
+            (em,),
+        ).fetchone()
+        if (
+            not existing_sup
+            or existing_sup["reason"] != reason
+            or int(existing_sup["suppress_domain"] or 0) < suppress_dom
+        ):
+            conn.execute(
+                """INSERT INTO email_suppressions(email, domain, reason, soft_bounce_count, suppress_domain, detail, updated_at)
+                   VALUES(?,?,?,0,?,?,?)
+                   ON CONFLICT(email) DO UPDATE SET reason=excluded.reason, suppress_domain=MAX(suppress_domain, excluded.suppress_domain), detail=excluded.detail, updated_at=excluded.updated_at""",
+                (em, dom, reason, suppress_dom, detail, now),
+            )
+            conn.execute(
+                "INSERT OR REPLACE INTO do_not_contact(value, channel, reason, added_at) VALUES(?,?,?,?)",
+                (em, "email", reason, now),
+            )
 
     erased = 0
     if erase_active:
@@ -1008,6 +1017,8 @@ def main():
                 print(json.dumps({"ok": ok, "to": args.test_to, "from": sender, "step": args.step, "subject": rendered["subject"], "resend_id": rid, "error": err}, indent=2))
                 return
 
+            if args.live:
+                sync_resend_bounces(conn, cfg)
             limit = min(int(args.limit), 80)  # Hard safety cap below Resend 100/day free ceiling
             batch = select_batch_recipients(conn, step_num=args.step, limit=limit)
             if args.dry_run or not args.live:
