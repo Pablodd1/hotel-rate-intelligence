@@ -224,7 +224,7 @@ export const BLOGS_SEED = [
       'Guests book based on the final checkout total. When your property charges $245 with no resort fee and the boutique next door advertises $219 plus a $42 resort fee, your direct checkout is actually $16 lower before tax.',
       'Inside HotelRateIntel Suite-vs-Suite Match, every corridor hotel is normalized by identical room class, occupancy count (Single, Double, Triple/Quad), rollaway availability, resort fee, and 14% tax so Reservations adjusts BAR with real checkout math.',
     ],
-    url: 'https://www.aidynamic.pro/blog',
+    url: 'https://hotelrateintel.com/#blogs',
   },
   {
     tag: 'NIGHT AUDIT & FRONT OFFICE',
@@ -246,7 +246,7 @@ export const BLOGS_SEED = [
       'Between 11:30 PM and 1:15 AM, late arrivals are mostly settled and the desk still has live visibility into walk-in pricing and whether a neighboring property needs to walk overflow guests.',
       'HotelRateIntel logs every Pre-Audit and Post-Audit call alongside 1-click neighbor rate-swap email drafts so shift intelligence is never lost on a sticky note at 7:00 AM.',
     ],
-    url: 'https://www.aidynamic.pro/blog',
+    url: 'https://hotelrateintel.com/#blogs',
   },
   {
     tag: 'HOUSEKEEPING & ROOMS OPS',
@@ -268,7 +268,7 @@ export const BLOGS_SEED = [
       'At 92.7% true net occupancy with only 3 rooms left to sell, discounting on Expedia or leaving wholesale channels open costs you both ADR and a potential guest walk.',
       'HotelRateIntel lets Reservations or the MOD toggle OOO, OOS, and Housekeeping holds in five seconds and automatically recalculates guardrailed BAR targets and Stop-Sell flags.',
     ],
-    url: 'https://www.aidynamic.pro/blog',
+    url: 'https://hotelrateintel.com/#blogs',
   },
   {
     tag: 'REVENUE & DISTRIBUTION',
@@ -290,7 +290,7 @@ export const BLOGS_SEED = [
       'Most independent hotels only discover these leaks days later when a guest asks for a price match at check-in.',
       'HotelRateIntel flags every channel undercutting your Direct BAR in the Live Multi-OTA Parity Ladder so you can close the leak or adjust distribution before morning pickup starts.',
     ],
-    url: 'https://www.aidynamic.pro/blog',
+    url: 'https://hotelrateintel.com/#blogs',
   },
   {
     tag: 'GM & PMS SECURITY',
@@ -312,7 +312,7 @@ export const BLOGS_SEED = [
       'For independent Miami properties on Cloudbeds, Mews, or multi-OTA channel managers like Channex and SiteMinder, official REST and OTA XML APIs allow safe, idempotent rate and restriction updates (BAR, Min-LOS, CTA, Stop-Sell).',
       'Every outbound update is clamped inside your hotel’s Floor and Ceiling guardrails, logged with an immutable audit trail, and reversible in one click.',
     ],
-    url: 'https://www.aidynamic.pro/blog',
+    url: 'https://hotelrateintel.com/#blogs',
   },
   {
     tag: 'OWNERSHIP & BUDGET',
@@ -334,7 +334,7 @@ export const BLOGS_SEED = [
       'Most automated RMS platforms require annual commitments and $350–$500+/month minimum fees, leaving smaller properties stuck checking 15–20 browser tabs manually every morning.',
       'HotelRateIntel was built locally in Miami to give independent owners and GMs real rate parity, Suite-vs-Suite math, and OOO/OOS yield tools starting at $0 Free and $99/mo Core.',
     ],
-    url: 'https://www.aidynamic.pro/blog',
+    url: 'https://hotelrateintel.com/#blogs',
   },
 ]
 

@@ -80,7 +80,7 @@ export const VoiceConcierge: React.FC<VoiceConciergeProps> = ({ selectedHotelId 
   const [cbName, setCbName] = useState('')
   const [cbStatus, setCbStatus] = useState('')
   const [actions, setActions] = useState<QuickAction[]>([
-    { label: 'Custom Hotel Apps (aidynamic.pro)', type: 'ask_custom' },
+    { label: 'Custom Hotel AI Workflows', type: 'ask_custom' },
     { label: 'Suite vs. Suite & Fees', type: 'ask_suite' },
     { label: 'Night Audit Call Desk', type: 'ask_audit' },
     { label: 'Call (786) 970-8366', type: 'link', url: 'tel:+17869708366' },
@@ -88,7 +88,7 @@ export const VoiceConcierge: React.FC<VoiceConciergeProps> = ({ selectedHotelId 
   const [messages, setMessages] = useState<ChatItem[]>([
     {
       role: 'bot',
-      text: 'Welcome to HotelRateIntel & AI Dynamic Pro Miami! You can speak or chat with us directly right here — I can answer all your questions about 6 AM hotel rate parity, custom department apps, or connect you straight to the owners (Jasmel Acosta & Juan Diaz) for further details.',
+      text: 'Welcome to HotelRateIntel Miami! You can speak or chat with us directly right here — I can answer all your questions about 6 AM hotel rate parity, Suite-vs-Suite matching, custom hotel department workflows, or connect you straight to our Miami hospitality team for further details.',
     },
   ])
 
@@ -234,8 +234,8 @@ export const VoiceConcierge: React.FC<VoiceConciergeProps> = ({ selectedHotelId 
       setSpokeWelcome(true)
       const welcome =
         lang === 'es'
-          ? '¡Hola y bienvenido a HotelRateIntel y AI Dynamic Pro Miami! Puedes hablar o chatear con nosotros directamente aquí. Puedo responder todas tus preguntas sobre tarifas de hotel, aplicaciones a la medida para tus departamentos, o conectarte directo con los dueños para más detalles.'
-          : 'Hello and welcome to HotelRateIntel and AI Dynamic Pro Miami! You can speak or chat with us directly right here. I can answer all of your questions about hotel rate parity, custom apps for your departments, or connect you straight to the owners for further details.'
+          ? '¡Hola y bienvenido a HotelRateIntel Miami! Puedes hablar o chatear con nosotros directamente aquí. Puedo responder todas tus preguntas sobre tarifas de hotel, flujos a la medida para tus departamentos, o conectarte directo con nuestro equipo para más detalles.'
+          : 'Hello and welcome to HotelRateIntel Miami! You can speak or chat with us directly right here. I can answer all of your questions about hotel rate parity, custom workflows for your departments, or connect you straight to our team for further details.'
       speakText(welcome, lang, false)
     } else if (!next) {
       stopMic()
@@ -254,7 +254,7 @@ export const VoiceConcierge: React.FC<VoiceConciergeProps> = ({ selectedHotelId 
       'Wonderful question! HotelRateIntel matches exact Suite-vs-Suite and Double-vs-Double rooms with rollaways, resort fees, and housekeeping cadence, connects live OOO/OOS holds to AI auto-pricing, and supports Pre-Audit 11:30 PM courtesy calls for Miami hotels!'
     let nextActions: QuickAction[] = [
       { label: 'Open Live Portal Demo →', type: 'link', url: '/portal?demo_hotel=23' },
-      { label: 'Book $99 Hospitality AI Audit', type: 'link', url: 'https://www.aidynamic.pro/booking' },
+      { label: 'Start 7-Day Free Trial', type: 'link', url: '/pricing' },
     ]
     let replyLang: 'en' | 'es' = lang
 

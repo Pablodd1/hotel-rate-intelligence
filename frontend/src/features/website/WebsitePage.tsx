@@ -1605,7 +1605,7 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
         </section>
 
         <footer className="text-center text-xs text-blue-100/90 py-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
-          <b>HotelRateIntel · North Miami, FL 33161</b>
+          <b>HotelRateIntel · Miami Beach, FL 33141</b>
           <span>·</span>
           <a href="mailto:jasmel@hotelrateintel.com" className="underline hover:text-white">jasmel@hotelrateintel.com</a>
           <span>·</span>
@@ -1617,35 +1617,19 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
           <span>·</span>
           <button type="button" onClick={() => navigate('/portal')} className="underline hover:text-white">Client Sign In</button>
           <span>·</span>
+          <button type="button" onClick={() => navigate('/contact')} className="underline hover:text-white">Contact &amp; Trial</button>
+          <span>·</span>
           <button type="button" onClick={() => navigate('/privacy')} className="underline hover:text-white">Privacy Policy</button>
           <span>·</span>
           <button type="button" onClick={() => navigate('/terms')} className="underline hover:text-white">Terms</button>
           <span>·</span>
           <a
-            href="https://www.linkedin.com/in/ai-dynamic-75983a407/"
+            href="https://www.instagram.com/hotelrateintel/"
             target="_blank"
             rel="noreferrer"
             className="underline hover:text-white inline-flex items-center gap-1"
           >
-            LinkedIn <ExternalLink className="w-3 h-3" />
-          </a>
-          <span>·</span>
-          <a
-            href="https://www.aidynamic.pro/?utm_source=hotelrateintel&utm_medium=footer"
-            target="_blank"
-            rel="noreferrer"
-            className="underline hover:text-white inline-flex items-center gap-1"
-          >
-            Engineered by AI Dynamic Pro <ExternalLink className="w-3 h-3" />
-          </a>
-          <span>·</span>
-          <a
-            href="https://medicalbillingmb.com/?utm_source=hotelrateintel&utm_medium=footer"
-            target="_blank"
-            rel="noreferrer"
-            className="underline hover:text-white inline-flex items-center gap-1"
-          >
-            Sister Healthcare AI: MBMB <ExternalLink className="w-3 h-3" />
+            Instagram (@hotelrateintel) <ExternalLink className="w-3 h-3" />
           </a>
         </footer>
       </div>
