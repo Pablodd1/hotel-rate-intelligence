@@ -52,7 +52,7 @@ NON_MIAMI_NOISE_PATTERNS = (
     "palihotelsd", "palihotelwestwood", "palihousesb", "palihousetampa",
     "palihousewh", "arrivehotels", "hotellilibh", "lpp8th", "lppbrentwood",
     "lpplaguna", "lppocean", "lppsthelena", "silverlakepi", "saintjamesfrenchdiner",
-    "cavalierresortvb", "purplepr.com", "hr@", "careers@", "press@", "pr@", "boats@",
+    "cavalierresortvb", "cavalierhotel.com", "purplepr.com", "hr@", "careers@", "press@", "pr@", "boats@",
     "dining@", "restaurant@", "membership@", "customer.svc@marriott.com",
 )
 
@@ -779,7 +779,7 @@ def render_step_email(step_num: int, hotel: dict, recipient_email: str) -> dict:
         f"Inspect {hotel_name}'s live zero-login demo: {demo_url}\n\n"
         f"Starts at $0/mo Free Starter or $99/mo Core month-to-month. Worth a quick look?\n\n"
         f"— Jasmel Acosta | HotelRateIntel ({PHYSICAL_ADDRESS}) | +1 (786) 970-8366\n"
-        f"Unsubscribe instantly: {unsub_url}"
+        f"Unsubscribe in 1 click: {unsub_url} (or reply STOP to opt out)."
     )
 
     return {
@@ -874,11 +874,40 @@ def send_via_resend(rkey: str, to_email: str, rendered: dict, from_email: str = 
         return False, "", str(e)
 
 
+def sync_cloud_optouts(conn, cfg: dict) -> list[dict]:
+    """Pull 1-click unsubscribes and webhook bounces saved in Cloud Postgres via /api/public/optout-feed."""
+    rkey = _get_resend_key(cfg)
+    feed_secret = (rkey or os.environ.get("HRI_AUTH_KEY") or "hri-miami-2026").encode("utf-8")
+    sig = hmac.new(feed_secret, b"hri-optout-feed-v1", hashlib.sha256).hexdigest()[:24]
+    req = urllib.request.Request(
+        f"https://hotelrateintel.com/api/public/optout-feed?sig={sig}",
+        headers={"User-Agent": "HotelRateIntel/1.0"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            items = json.loads(r.read().decode("utf-8")).get("items") or []
+    except Exception:
+        return []
+    synced: list[dict] = []
+    valid_reasons = {"hard_bounce", "soft_bounce", "spam_complaint_block", "unsubscribed", "replied", "manual_opt_out"}
+    for it in items:
+        em = (it.get("email") or "").strip().lower()
+        if not em or "@" not in em:
+            continue
+        raw_reason = (it.get("reason") or "unsubscribed").strip().lower()
+        reason = raw_reason if raw_reason in valid_reasons else "unsubscribed"
+        detail = (it.get("detail") or "Synced from cloud opt-out feed").strip()
+        s_res = record_suppression(conn, em, reason, detail)
+        synced.append(s_res)
+    return synced
+
+
 def sync_resend_bounces(conn, cfg: dict) -> dict:
-    """Pull Resend /emails events (requires Full-Access key); permanently block/erase bounces & confirm backups."""
+    """Pull Cloud 1-click opt-outs + Resend /emails events; permanently block/erase bounces & confirm backups."""
+    cloud_synced = sync_cloud_optouts(conn, cfg)
     rkey = _get_resend_key(cfg)
     if not rkey:
-        return {"ok": False, "reason": "missing_resend_key"}
+        return {"ok": False, "reason": "missing_resend_key", "cloud_optouts_synced": len(cloud_synced)}
     req = urllib.request.Request(
         "https://api.resend.com/emails?limit=100",
         headers={"Authorization": f"Bearer {rkey}", "User-Agent": "HotelRateIntel/1.0"},
@@ -909,7 +938,13 @@ def sync_resend_bounces(conn, cfg: dict) -> dict:
             for hid in s_res.get("affected_hotel_ids") or []:
                 repl[hid] = find_and_confirm_replacement_email(conn, cfg, int(hid))
             processed.append({**s_res, "replacements_found": repl})
-    return {"ok": True, "checked_emails": len(items), "bounces_processed": len(processed), "details": processed}
+    return {
+        "ok": True,
+        "checked_emails": len(items),
+        "cloud_optouts_synced": len(cloud_synced),
+        "bounces_processed": len(processed),
+        "details": processed,
+    }
 
 
 def main():

@@ -365,31 +365,61 @@ def app(environ, start_response):
             )
         except Exception as exc:
             return _reply(start_response, "502 Bad Gateway", json.dumps({"ok": False, "error": str(exc)}))
+    if path.startswith("/api/public/optout-feed"):
+        import hashlib, hmac
+        sig = ((params.get("sig") or [""])[0] or "").strip().lower()
+        feed_secret = ((os.environ.get("RESEND_API_KEY") or "").strip() or _KEY).encode("utf-8")
+        expected_feed_sig = hmac.new(feed_secret, b"hri-optout-feed-v1", hashlib.sha256).hexdigest()[:24]
+        if not sig or not hmac.compare_digest(sig, expected_feed_sig):
+            return _reply(start_response, "403 Forbidden", json.dumps({"ok": False, "error": "forbidden"}))
+        try:
+            from hri import cloud_store
+            if environ.get("REQUEST_METHOD") == "DELETE":
+                test_em = ((params.get("email") or [""])[0] or "").strip().lower()
+                if not test_em.endswith("@example.com"):
+                    return _reply(start_response, "400 Bad Request", json.dumps({"ok": False, "error": "only @example.com smoke rows can be deleted"}))
+                deleted = cloud_store.delete_test_email_optout(test_em)
+                return _reply(start_response, "200 OK", json.dumps({"ok": True, "deleted": deleted, "email": test_em}))
+            items = cloud_store.list_email_optouts(limit=1000)
+            return _reply(start_response, "200 OK", json.dumps({"ok": True, "count": len(items), "items": items}))
+        except Exception as exc:
+            return _reply(start_response, "500 Internal Server Error", json.dumps({"ok": False, "error": str(exc)[:180]}))
     if path.startswith("/api/public/unsubscribe"):
         import hashlib, hmac, time as _t, tempfile
         em = ((params.get("email") or [""])[0] or (body.get("email") or "")).strip().lower()
         sig = ((params.get("sig") or [""])[0] or (body.get("sig") or "")).strip().lower()
         secret = (os.environ.get("HRI_UNSUB_SECRET") or _KEY).encode("utf-8")
         expected = hmac.new(secret, em.encode("utf-8"), hashlib.sha256).hexdigest()[:16] if em else ""
-        if not em or (sig and sig != expected):
+        if not em or not sig or not hmac.compare_digest(sig, expected):
             return _reply(start_response, "400 Bad Request", "Invalid unsubscribe link.", ctype="text/plain; charset=utf-8")
+        cloud_saved = False
+        try:
+            from hri import cloud_store
+            cloud_saved = cloud_store.record_email_optout(email=em, reason="unsubscribed", detail="1-click unsubscribe on hotelrateintel.com")
+        except Exception:
+            cloud_saved = False
         try:
             ev_path = os.path.join(tempfile.gettempdir(), "hri_email_events.jsonl")
             with open(ev_path, "a", encoding="utf-8") as ef:
-                ef.write(json.dumps({"ts": _t.time(), "type": "unsubscribed", "email": em}) + "\n")
+                ef.write(json.dumps({"ts": _t.time(), "type": "unsubscribed", "email": em, "cloud_saved": cloud_saved}) + "\n")
         except Exception:
             pass
+        is_smoke_em = ("smoke@" in em or em.endswith("@example.com"))
         _notify_owner_resend(
-            f"UNSUBSCRIBE CONFIRMED (AUTO-SUPPRESS): {em}",
-            f"Recipient clicked 1-click unsubscribe on hotelrateintel.com:\n\nEmail: {em}\nAction: Permanently add to suppression list via `python -m hri.campaign_engine suppress {em} --reason unsubscribed`.",
-            skip=("smoke@" in em or "example.com" in em),
+            f"UNSUBSCRIBE CONFIRMED (AUTO-SAVED): {em}",
+            f"Recipient clicked 1-click unsubscribe on hotelrateintel.com:\n\nEmail: {em}\nCloud Opt-Out Saved: {cloud_saved}\nAuto-Sync: Will be automatically suppressed & erased before the next campaign wave.",
+            skip=is_smoke_em,
+        )
+        _notify_owner_telegram(
+            f"🛑 HRI 1-CLICK UNSUBSCRIBE: {em}\nSaved to Cloud Opt-Out List ({cloud_saved}) — auto-blocked from all future waves.",
+            skip=is_smoke_em,
         )
         if environ.get("REQUEST_METHOD") == "POST":
-            return _reply(start_response, "200 OK", json.dumps({"ok": True, "unsubscribed": em}))
+            return _reply(start_response, "200 OK", json.dumps({"ok": True, "unsubscribed": em, "cloud_saved": cloud_saved}))
         html_ok = f"""<!doctype html><html><body style="font-family:Inter,sans-serif;background:#f2f6fd;padding:48px;text-align:center;color:#0b1b3b;">
         <div style="max-width:480px;margin:0 auto;background:#fff;border:1px solid #dce7f8;border-radius:20px;padding:32px;">
           <h2 style="margin:0 0 10px;">You&apos;re Unsubscribed</h2>
-          <p style="font-size:14px;color:#475b80;line-height:1.6;"><b>{em}</b> has been removed from HotelRateIntel Miami rate briefs. You will not receive future campaign emails.</p>
+          <p style="font-size:14px;color:#475b80;line-height:1.6;"><b>{em}</b> has been permanently removed from HotelRateIntel Miami rate briefs. You will not receive future campaign emails.</p>
           <p style="font-size:12px;color:#6d81a8;margin-top:20px;">HotelRateIntel · 401 69th St, Miami Beach, FL 33141</p>
         </div></body></html>"""
         return _reply(start_response, "200 OK", html_ok, ctype="text/html; charset=utf-8")
@@ -427,6 +457,19 @@ def app(environ, start_response):
                 ef.write(json.dumps(record) + "\n")
         except Exception:
             pass
+        if ev_type in ("email.bounced", "email.complained") and action_taken in ("suppress_domain_permanently", "hard_bounce_suppress"):
+            try:
+                from hri import cloud_store
+                opt_reason = "spam_complaint_block" if ev_type == "email.complained" else "hard_bounce"
+                for addr in to_list:
+                    if addr and not addr.endswith("@example.com"):
+                        cloud_store.record_email_optout(
+                            email=addr,
+                            reason=opt_reason,
+                            detail=f"Resend webhook {ev_type}: {(bounce_msg or bounce_type)[:160]}",
+                        )
+            except Exception:
+                pass
         if ev_type in ("email.bounced", "email.complained", "email.delivery_delayed", "email.clicked"):
             target_str = ", ".join(to_list)
             is_test_ev = ("example.com" in target_str or "verify-" in email_id)

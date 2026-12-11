@@ -31,9 +31,14 @@ VERIFIED_PROPERTY_UPDATES = [
     ("Uma House by Yurbban South Beach", "South Beach", "https://www.umahouse.com/", 4.0, 136, "independent", "g34439-d87000", "Direct / Yurbban", 25.7924, -80.1297, "Yurbban Hospitality Group"),
     ("Cardozo South Beach", "South Beach", "https://www.cardozohotel.com/", 4.0, 41, "independent", "g34439-d120448", "Direct / Estefan", 25.7840, -80.1301, "Estefan Enterprises"),
     ("The Villa Casa Casuarina", "South Beach", "https://vmmiamibeach.com/", 4.5, 10, "independent", "g34439-d6731449", "Victor Hotels CRS", 25.7820, -80.1304, "Nakash Group / Victor Hotels"),
-    ("Mayfair House Hotel & Garden", "Miami (Wynwood / Downtown)", "https://www.mayfairhousemiami.com/", 4.5, 179, "independent", "g34438-d217395", "HEI / SynXis", 25.7273, -80.2414, "LHCG / HEI Hotels"),
+    ("Mayfair House Hotel & Garden", "Miami (Wynwood / Downtown)", "https://www.mayfairhousemiami.com/", 4.5, 179, "independent", "g34438-d217395", "HEI / SynXis", 25.7273, -80.2414, "Crescent Hotels & Resorts"),
     ("Carillon Miami Wellness Resort", "North Beach", "https://www.carillonhotel.com/", 5.0, 150, "independent", None, "SynXis / Direct", 25.8535, -80.1204, "Independent Luxury Wellness"),
     ("The Biltmore Hotel Miami Coral Gables", "Miami (Wynwood / Downtown)", "https://www.biltmorehotel.com/", 4.5, 271, "independent", "g34152-d115176", "SynXis / Direct", 25.7412, -80.2787, "Seaway Hotels Group"),
+    ("Cavalier South Beach Hotel", "South Beach", "https://cavaliersouthbeach.com/", 3.5, 45, "independent", "g34439-d111876", "Direct / Boutique", 25.7848, -80.1301, "Cavalier South Beach"),
+    ("The Julia Hotel", "South Beach", "https://www.thejuliahotel.com/", 4.0, 29, "independent", None, "Direct / At Mine", 25.7720, -80.1338, "At Mine Hospitality"),
+    ("Le Particulier Miami Beach", "North Beach", "https://www.leparticuliermiami.com/", 3.5, 53, "independent", None, "Direct / Waterford", 25.8672, -80.1235, "Waterford Hotel Group"),
+    ("Hotel Croydon Miami Beach", "Mid-Beach", "https://www.hotelcroydonmiamibeach.com/", 4.0, 104, "independent", None, "Cloudbeds / SBG", 25.8115, -80.1232, "South Beach Group / Think Hospitality"),
+    ("Cadet Hotel", "South Beach", "https://cadethotel.com/", 4.0, 34, "independent", None, "Direct / Boutique", 25.7921, -80.1319, "Independent Boutique"),
 ]
 
 # Closed/parked domains to remove so zero dead prospects remain
@@ -48,7 +53,7 @@ VERIFIED_LEADERSHIP_REGISTRY = {
     "The Vagabond Hotel Miami (MiMo)": ("Avra Jain & Dalia Lagoa", "Owner / Developer & Co-Founder Operations", "Vagabond Group", "https://thevagabondgroupllc.com"),
     "The Colony Hotel": ("Eddie Nunez", "General Manager (Colony & Kent Cluster)", "Colony Boutique Cluster", "https://hoteltechreport.com"),
     "Avalon Hotel South Beach": ("Jose Penaranda", "General Manager", "Avalon Hotel", "https://travelready.org"),
-    "The Betsy Hotel, South Beach": ("Jeff Lehman (GM) & Jonathan Plutzik (Owner)", "General Manager & Chairman/Owner", "The Betsy South Beach", "https://globenewswire.com"),
+    "The Betsy Hotel, South Beach": ("Zachary Plutzik (Managing Director), Jeff Lehman (GM) & Jonathan Plutzik (Owner)", "Managing Director, General Manager & Chairman/Owner", "The Betsy South Beach", "https://www.thebetsyhotel.com"),
     "The Palms Hotel & Spa": ("Hamid Abdulhafid", "General Manager", "Bongchur Family Independent", "https://www.travelweekly.com"),
     "Circa 39 Hotel": ("Joao Woiler & Bruno Piacentini", "Managing Partners (CL Hotels) · Mgmt: Aimbridge", "CL Hotels / Aimbridge", "https://therealdeal.com"),
     "Arlo Wynwood Miami": ("Nicholas Siracusa", "General Manager", "Dauntless Capital / Arlo", "https://www.hospitalitynet.org"),
@@ -60,7 +65,7 @@ VERIFIED_LEADERSHIP_REGISTRY = {
     "The Villa Casa Casuarina": ("Chauncey Copeland", "General Manager", "Nakash Group / Victor Hotels", "https://lmgfl.com"),
     "Marenas Beach Resort": ("Ruben Sabater", "General Manager", "Benchmark / Gemstone", "https://www.hotelmanagement.net"),
     "Solé Miami, A Noble House Resort": ("Noble House / South Street Partners", "Ownership & Resort Management", "Noble House Hotels", "https://hotelbusiness.com"),
-    "Mayfair House Hotel & Garden": ("Michael Stephens", "General Manager", "LHCG / HEI Hotels", "https://www.hospitalitynet.org"),
+    "Mayfair House Hotel & Garden": ("Michael Stephens (GM), Adam Nemirow (SVP Revenue, Crescent) & Rob Smith (CFO, Crescent)", "General Manager & Crescent Revenue / Finance Leadership", "Crescent Hotels & Resorts", "https://www.mayfairhousemiami.com"),
     "Pelican Hotel": ("Renzo Rosso", "Founder & Owner (OTB Hospitality)", "OTB Hospitality", "https://galeriemagazine.com"),
     "Clevelander South Beach Hotel": ("Anthony O'Brien", "Senior Managing Director (Owner: Jesta Group)", "Jesta Group", "https://therealdeal.com"),
     "The Sagamore Hotel South Beach": ("Lionstone Group / Ben-Josef Group", "Ownership Partners", "Lionstone / Ben-Josef", "https://lionstone.net"),
@@ -137,8 +142,31 @@ VERIFIED_DEPARTMENT_CONTACTS = {
         ("email", "sales@savoymiami.com", "sales_groups", "Group Sales Department", "https://www.savoy-miami.com"),
     ],
     "Cavalier South Beach Hotel": [
-        ("email", "reservations@cavaliersouthbeach.com", "reservations", "Reservations Department", "https://www.cavaliersouthbeach.com"),
-        ("phone", "(305) 673-1199", "front_desk_night_audit", "Main Front Desk / Overnight Line", "https://www.cavaliersouthbeach.com"),
+        ("phone", "(305) 673-1199", "front_desk_night_audit", "Main Front Desk / Overnight Line (Phone-Only Property)", "https://cavaliersouthbeach.com"),
+        ("phone", "(305) 673-1012", "reservations", "Reservations Direct Line (Phone-Only Property)", "https://cavaliersouthbeach.com"),
+    ],
+    "Esme Miami Beach": [
+        ("email", "info@esmehotel.com", "general_info", "General Inquiries (Own-Site Confirmed)", "https://www.esmehotel.com"),
+        ("email", "sales@esmehotel.com", "sales_groups", "Sales & Events (Own-Site Confirmed)", "https://www.esmehotel.com"),
+        ("phone", "(305) 800-3763", "front_desk_night_audit", "Main Hotel & Reservations Line", "https://www.esmehotel.com"),
+    ],
+    "The Julia Hotel": [
+        ("email", "reservations@atminehospitality.com", "reservations", "Reservations Department (At Mine Hospitality — Own-Site Confirmed)", "https://www.thejuliahotel.com"),
+        ("phone", "(305) 497-7553", "front_desk_night_audit", "Hotel Direct & Reservations Line", "https://www.thejuliahotel.com"),
+    ],
+    "Le Particulier Miami Beach": [
+        ("email", "reservations@leparticuliermiami.com", "reservations", "Reservations Department (Own-Site /faq Confirmed)", "https://www.leparticuliermiami.com/faq"),
+        ("email", "frontdesk810@waterfordhotelgroup.com", "front_office_mod", "Front Desk / MOD Inbox (Own-Site Confirmed)", "https://www.leparticuliermiami.com"),
+        ("phone", "(786) 988-0877", "front_desk_night_audit", "Hotel Direct Line (Own-Site Confirmed)", "https://www.leparticuliermiami.com"),
+    ],
+    "Hotel Croydon Miami Beach": [
+        ("email", "reservations@hotelcroydonmiamibeach.com", "reservations", "Reservations Department (Own-Site Confirmed)", "https://www.hotelcroydonmiamibeach.com"),
+        ("email", "croydonsales@southbeachgroup.com", "sales_groups", "Hotel Croydon Sales Desk (Own-Site Confirmed)", "https://www.hotelcroydonmiamibeach.com"),
+        ("phone", "(305) 938-1145", "front_desk_night_audit", "Front Desk / Overnight Line", "https://www.hotelcroydonmiamibeach.com"),
+        ("phone", "(305) 703-4641", "reservations", "Reservations & Inquiries Line", "https://www.hotelcroydonmiamibeach.com"),
+    ],
+    "Cadet Hotel": [
+        ("phone", "(305) 672-6688", "front_desk_night_audit", "Hotel Direct Line (Phone-Only on Own Site)", "https://cadethotel.com"),
     ],
     "The Biltmore Hotel Miami Coral Gables": [
         ("email", "general@biltmorehotel.com", "gm_executive", "General Management & Inquiries", "https://www.biltmorehotel.com"),

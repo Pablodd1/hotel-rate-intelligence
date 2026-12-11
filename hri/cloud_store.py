@@ -153,6 +153,16 @@ def ensure_schema() -> bool:
                     );
                     """
                 )
+                cur.execute(
+                    """
+                    CREATE TABLE IF NOT EXISTS hri_email_optouts (
+                        email TEXT PRIMARY KEY,
+                        reason TEXT NOT NULL DEFAULT 'unsubscribed',
+                        detail TEXT NOT NULL DEFAULT '',
+                        created_at BIGINT NOT NULL
+                    );
+                    """
+                )
         _SCHEMA_INITIALIZED = True
         return True
     finally:
@@ -486,6 +496,67 @@ def save_inquiry(
                     """,
                     (name, hotel_name, phone, email, role, preferred_channel, notes, hotel_id, now),
                 )
+        return True
+    finally:
+        conn.close()
+
+
+def record_email_optout(*, email: str, reason: str = "unsubscribed", detail: str = "") -> bool:
+    """Persist 1-click unsubscribes, spam complaints, and bounces to Cloud Postgres."""
+    em = (email or "").strip().lower()
+    if not em or "@" not in em:
+        return False
+    if not ensure_schema():
+        return False
+    now = int(time.time())
+    conn = _connect()
+    try:
+        with conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    INSERT INTO hri_email_optouts (email, reason, detail, created_at)
+                    VALUES (%s, %s, %s, %s)
+                    ON CONFLICT (email) DO UPDATE
+                    SET reason = EXCLUDED.reason,
+                        detail = EXCLUDED.detail
+                    """,
+                    (em, (reason or "unsubscribed")[:64], (detail or "")[:240], now),
+                )
+        return True
+    finally:
+        conn.close()
+
+
+def list_email_optouts(limit: int = 500) -> List[Dict[str, Any]]:
+    """Return persisted opt-outs and webhook bounces from Cloud Postgres for local pre-send sync."""
+    if not ensure_schema():
+        return []
+    lim = min(max(1, int(limit)), 2000)
+    conn = _connect()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(
+                "SELECT email, reason, detail, created_at FROM hri_email_optouts ORDER BY created_at DESC LIMIT %s",
+                (lim,),
+            )
+            return [dict(r) for r in cur.fetchall()]
+    finally:
+        conn.close()
+
+
+def delete_test_email_optout(email: str) -> bool:
+    """Delete ONLY synthetic @example.com smoke-test opt-out rows; real opt-outs are immutable."""
+    em = (email or "").strip().lower()
+    if not em.endswith("@example.com"):
+        return False
+    if not ensure_schema():
+        return False
+    conn = _connect()
+    try:
+        with conn:
+            with conn.cursor() as cur:
+                cur.execute("DELETE FROM hri_email_optouts WHERE email = %s", (em,))
         return True
     finally:
         conn.close()

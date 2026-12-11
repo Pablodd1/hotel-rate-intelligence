@@ -21,6 +21,7 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
 from . import db as dbmod
+from .campaign_engine import make_unsub_url
 from .hotel_sites import verify_email_mx
 from .sales_engine import build_hotel_pitch
 
@@ -361,7 +362,13 @@ def _send_live_email(cfg: dict, to_email: str, subject: str, body_text: str, htm
     sender_name = out_cfg.get("sender_name") or "Jasmel Acosta"
     from_email = (em_cfg.get("from_email") or em_cfg.get("smtp_user") or "jasmel@hotelrateintel.com").strip()
     reply_to = (out_cfg.get("reply_to_email") or em_cfg.get("to_email") or "jasmelacosta@gmail.com").strip()
-    full_body = f"{body_text.rstrip()}\n\n--\n{sender_name} | {phys_addr}\nReply STOP to opt out of future local rate briefs."
+    unsub_url = make_unsub_url(to_email)
+    full_body = f"{body_text.rstrip()}\n\n--\n{sender_name} | {phys_addr}\nUnsubscribe in 1 click: {unsub_url} (or reply STOP to opt out)."
+    if html_body and "/api/public/unsubscribe" not in html_body:
+        html_body = html_body.replace(
+            "Reply STOP to opt out of future local rate briefs.",
+            f'<a href="{unsub_url}" style="color:#64748b;text-decoration:underline;">1-Click Unsubscribe</a> or reply STOP to opt out of future local rate briefs.',
+        )
 
     pref = (out_cfg.get("email_provider") or "resend").lower()
     brevo_key = (out_cfg.get("brevo_api_key") or os.environ.get("BREVO_API_KEY") or "").strip()
@@ -375,7 +382,7 @@ def _send_live_email(cfg: dict, to_email: str, subject: str, body_text: str, htm
             "subject": subject,
             "text": full_body,
             "headers": {
-                "List-Unsubscribe": f"<mailto:{reply_to}?subject=Unsubscribe>",
+                "List-Unsubscribe": f"<{unsub_url}>",
                 "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
             },
         }
