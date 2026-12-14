@@ -1698,6 +1698,68 @@
    "est_annual_upside": 672700
   },
   {
+   "id": 56,
+   "name": "Freehand Miami",
+   "area": "Mid-Beach",
+   "website": "https://freehandhotels.com/miami/",
+   "booking_url": null,
+   "stars": 3.5,
+   "est_rooms": 100,
+   "brand": "independent",
+   "latitude": 25.8041,
+   "longitude": -80.1264,
+   "xotelo_key": null,
+   "booking_engine": "Direct / Freehand",
+   "review_rating": null,
+   "review_count": null,
+   "price_min": null,
+   "price_max": null,
+   "deal_stage": "new",
+   "created": 1797272014.6697762,
+   "est_occupancy_pct": 74,
+   "pricing_personality": "Awaiting Live Quote",
+   "management_group": "Generator / Freehand",
+   "website_status": "http_200",
+   "contacts": [
+    {
+     "kind": "email",
+     "value": "events.miami@thefreehand.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Miami Events Desk (Own-Site Confirmed)",
+     "source_url": "https://freehandhotels.com/miami/"
+    },
+    {
+     "kind": "email",
+     "value": "groups.fhmia@thefreehand.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Miami Groups & Sales Desk (Own-Site Confirmed)",
+     "source_url": "https://freehandhotels.com/miami/"
+    },
+    {
+     "kind": "instagram",
+     "value": "@freehandhotels",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Official Instagram",
+     "source_url": "https://freehandhotels.com/miami/"
+    }
+   ],
+   "contact_count": 3,
+   "price": null,
+   "prev_price": null,
+   "delta_pct": 0.0,
+   "checkin": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "decision_logic": "No live OTA quote stored yet for this property/date.",
+   "score": 90,
+   "tier": "hot",
+   "est_annual_upside": 375800
+  },
+  {
    "id": 6,
    "name": "Grand Beach Hotel Surfside / Miami Beach",
    "area": "North Beach",
@@ -1921,6 +1983,60 @@
    "est_annual_upside": 390800
   },
   {
+   "id": 62,
+   "name": "Hotel Gaythering",
+   "area": "South Beach",
+   "website": "https://www.gaythering.com/",
+   "booking_url": null,
+   "stars": 3.5,
+   "est_rooms": 23,
+   "brand": "independent",
+   "latitude": 25.7905,
+   "longitude": -80.1419,
+   "xotelo_key": null,
+   "booking_engine": "Direct / Boutique",
+   "review_rating": null,
+   "review_count": null,
+   "price_min": null,
+   "price_max": null,
+   "deal_stage": "new",
+   "created": 1797272016.2861822,
+   "est_occupancy_pct": 74,
+   "pricing_personality": "Awaiting Live Quote",
+   "management_group": "Independent Boutique",
+   "website_status": "http_200",
+   "contacts": [
+    {
+     "kind": "email",
+     "value": "info@thegaythering.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Hotel Inquiries (Own-Site Confirmed)",
+     "source_url": "https://www.gaythering.com/"
+    },
+    {
+     "kind": "phone",
+     "value": "(786) 284-1176",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Hotel Direct Line",
+     "source_url": "https://www.gaythering.com/"
+    }
+   ],
+   "contact_count": 2,
+   "price": null,
+   "prev_price": null,
+   "delta_pct": 0.0,
+   "checkin": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "decision_logic": "No live OTA quote stored yet for this property/date.",
+   "score": 90,
+   "tier": "hot",
+   "est_annual_upside": 94000
+  },
+  {
    "id": 32,
    "name": "Hotel Greystone",
    "area": "South Beach",
@@ -2040,6 +2156,60 @@
    "score": 90,
    "tier": "hot",
    "est_annual_upside": 342000
+  },
+  {
+   "id": 63,
+   "name": "Hotel St. Michel Coral Gables",
+   "area": "Miami (Coral Gables)",
+   "website": "https://www.hotelstmichel.com/",
+   "booking_url": null,
+   "stars": 3.5,
+   "est_rooms": 28,
+   "brand": "independent",
+   "latitude": 25.751,
+   "longitude": -80.2564,
+   "xotelo_key": null,
+   "booking_engine": "Direct / Boutique",
+   "review_rating": null,
+   "review_count": null,
+   "price_min": null,
+   "price_max": null,
+   "deal_stage": "new",
+   "created": 1797272016.4466028,
+   "est_occupancy_pct": 74,
+   "pricing_personality": "Awaiting Live Quote",
+   "management_group": "Independent Boutique",
+   "website_status": "http_200",
+   "contacts": [
+    {
+     "kind": "email",
+     "value": "reservations@hotelstmichel.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Reservations Department (Own-Site Confirmed)",
+     "source_url": "https://www.hotelstmichel.com/"
+    },
+    {
+     "kind": "phone",
+     "value": "(305) 444-1666",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Hotel Direct Line",
+     "source_url": "https://www.hotelstmichel.com/"
+    }
+   ],
+   "contact_count": 2,
+   "price": null,
+   "prev_price": null,
+   "delta_pct": 0.0,
+   "checkin": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "decision_logic": "No live OTA quote stored yet for this property/date.",
+   "score": 75,
+   "tier": "hot",
+   "est_annual_upside": 105200
   },
   {
    "id": 31,
@@ -2504,6 +2674,92 @@
    "est_annual_upside": 714000
   },
   {
+   "id": 58,
+   "name": "Marseilles Hotel South Beach",
+   "area": "South Beach",
+   "website": "https://www.marseilleshotel.com/",
+   "booking_url": null,
+   "stars": 4.0,
+   "est_rooms": 112,
+   "brand": "independent",
+   "latitude": 25.7931,
+   "longitude": -80.1286,
+   "xotelo_key": null,
+   "booking_engine": "Direct / SynXis",
+   "review_rating": null,
+   "review_count": null,
+   "price_min": null,
+   "price_max": null,
+   "deal_stage": "new",
+   "created": 1797272015.2453005,
+   "est_occupancy_pct": 74,
+   "pricing_personality": "Awaiting Live Quote",
+   "management_group": "Independent Boutique",
+   "website_status": "http_200",
+   "contacts": [
+    {
+     "kind": "email",
+     "value": "events@gomiamibeach.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Events & Groups Desk (Own-Site Confirmed)",
+     "source_url": "https://www.marseilleshotel.com/"
+    },
+    {
+     "kind": "email",
+     "value": "info@marseilleshotel.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "General Inquiries (Own-Site Confirmed)",
+     "source_url": "https://www.marseilleshotel.com/"
+    },
+    {
+     "kind": "email",
+     "value": "reservations@marseilleshotel.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Reservations Department (Own-Site Confirmed)",
+     "source_url": "https://www.marseilleshotel.com/"
+    },
+    {
+     "kind": "instagram",
+     "value": "@marseilles_hotel",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Official Instagram",
+     "source_url": "https://www.marseilleshotel.com/"
+    },
+    {
+     "kind": "phone",
+     "value": "(305) 538-5711",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Front Desk / Main Line",
+     "source_url": "https://www.marseilleshotel.com/"
+    },
+    {
+     "kind": "phone",
+     "value": "(305) 673-1006",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Reservations Line",
+     "source_url": "https://www.marseilleshotel.com/"
+    }
+   ],
+   "contact_count": 6,
+   "price": null,
+   "prev_price": null,
+   "delta_pct": 0.0,
+   "checkin": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "decision_logic": "No live OTA quote stored yet for this property/date.",
+   "score": 90,
+   "tier": "hot",
+   "est_annual_upside": 420900
+  },
+  {
    "id": 49,
    "name": "Mayfair House Hotel & Garden",
    "area": "Miami (Wynwood / Downtown)",
@@ -2541,6 +2797,14 @@
      "context": "homepage",
      "verified_status": "resend_delivered_verified",
      "person_title": null,
+     "source_url": "https://www.mayfairhousemiami.com/"
+    },
+    {
+     "kind": "email",
+     "value": "michael.stephens@mayfairhousemiami.com",
+     "context": "own_site_gm_confirmed",
+     "verified_status": "mx_verified",
+     "person_title": "Michael Stephens \u2014 General Manager",
      "source_url": "https://www.mayfairhousemiami.com/"
     },
     {
@@ -2600,7 +2864,7 @@
      "source_url": "https://www.mayfairhousemiami.com/gather/meetings/"
     }
    ],
-   "contact_count": 9,
+   "contact_count": 10,
    "price": 504.0,
    "prev_price": 381.0,
    "delta_pct": 32.3,
@@ -2850,6 +3114,92 @@
    "score": 30,
    "tier": "watch",
    "est_annual_upside": 826800
+  },
+  {
+   "id": 57,
+   "name": "Mr. C Miami - Coconut Grove",
+   "area": "Miami (Coconut Grove)",
+   "website": "https://www.mrccoconutgrove.com/",
+   "booking_url": null,
+   "stars": 5.0,
+   "est_rooms": 100,
+   "brand": "independent",
+   "latitude": 25.7282,
+   "longitude": -80.2408,
+   "xotelo_key": null,
+   "booking_engine": "SynXis / Cipriani",
+   "review_rating": null,
+   "review_count": null,
+   "price_min": null,
+   "price_max": null,
+   "deal_stage": "new",
+   "created": 1797272014.899964,
+   "est_occupancy_pct": 74,
+   "pricing_personality": "Awaiting Live Quote",
+   "management_group": "Ignazio & Maggio Cipriani",
+   "website_status": "http_200",
+   "contacts": [
+    {
+     "kind": "email",
+     "value": "info.grove@mrchotels.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Coconut Grove General Inquiries (Own-Site Confirmed)",
+     "source_url": "https://www.mrccoconutgrove.com/"
+    },
+    {
+     "kind": "email",
+     "value": "reservations.coconutgrove@mrchotels.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Coconut Grove Reservations (Own-Site Confirmed)",
+     "source_url": "https://www.mrccoconutgrove.com/"
+    },
+    {
+     "kind": "email",
+     "value": "sales.grove@mrchotels.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Coconut Grove Sales Desk (Own-Site Confirmed)",
+     "source_url": "https://www.mrccoconutgrove.com/"
+    },
+    {
+     "kind": "instagram",
+     "value": "@mrcmiamicoconutgrove",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Official Instagram",
+     "source_url": "https://www.mrccoconutgrove.com/"
+    },
+    {
+     "kind": "phone",
+     "value": "(305) 800-7672",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Hotel Direct Line",
+     "source_url": "https://www.mrccoconutgrove.com/"
+    },
+    {
+     "kind": "phone",
+     "value": "(786) 475-2170",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Reservations Direct Line",
+     "source_url": "https://www.mrccoconutgrove.com/"
+    }
+   ],
+   "contact_count": 6,
+   "price": null,
+   "prev_price": null,
+   "delta_pct": 0.0,
+   "checkin": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "decision_logic": "No live OTA quote stored yet for this property/date.",
+   "score": 60,
+   "tier": "warm",
+   "est_annual_upside": 375800
   },
   {
    "id": 39,
@@ -4235,6 +4585,76 @@
    "est_annual_upside": 826800
   },
   {
+   "id": 60,
+   "name": "THesis Hotel Miami Coral Gables",
+   "area": "Miami (Coral Gables)",
+   "website": "https://www.thesishotelmiami.com/",
+   "booking_url": null,
+   "stars": 4.5,
+   "est_rooms": 245,
+   "brand": "independent",
+   "latitude": 25.7145,
+   "longitude": -80.2768,
+   "xotelo_key": null,
+   "booking_engine": "Direct / Curio",
+   "review_rating": null,
+   "review_count": null,
+   "price_min": null,
+   "price_max": null,
+   "deal_stage": "new",
+   "created": 1797272015.832196,
+   "est_occupancy_pct": 74,
+   "pricing_personality": "Awaiting Live Quote",
+   "management_group": "Nolan Reynolds / THesis",
+   "website_status": "http_200",
+   "contacts": [
+    {
+     "kind": "email",
+     "value": "info@thesishotelmiami.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Hotel Inquiries (Own-Site Confirmed)",
+     "source_url": "https://www.thesishotelmiami.com/"
+    },
+    {
+     "kind": "email",
+     "value": "sales@thesishotelmiami.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Sales & Events (Own-Site Confirmed)",
+     "source_url": "https://www.thesishotelmiami.com/"
+    },
+    {
+     "kind": "instagram",
+     "value": "@THesishotelmiami",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Official Instagram",
+     "source_url": "https://www.thesishotelmiami.com/"
+    },
+    {
+     "kind": "phone",
+     "value": "(305) 667-5611",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Hotel Direct Line",
+     "source_url": "https://www.thesishotelmiami.com/"
+    }
+   ],
+   "contact_count": 4,
+   "price": null,
+   "prev_price": null,
+   "delta_pct": 0.0,
+   "checkin": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "decision_logic": "No live OTA quote stored yet for this property/date.",
+   "score": 55,
+   "tier": "warm",
+   "est_annual_upside": 826800
+  },
+  {
    "id": 43,
    "name": "The Altair Hotel Bay Harbor",
    "area": "North Beach",
@@ -4877,6 +5297,84 @@
    "est_annual_upside": 187900
   },
   {
+   "id": 59,
+   "name": "The Elser Hotel Miami",
+   "area": "Miami (Wynwood / Downtown)",
+   "website": "https://www.theelserhotel.com/",
+   "booking_url": null,
+   "stars": 4.5,
+   "est_rooms": 646,
+   "brand": "independent",
+   "latitude": 25.7782,
+   "longitude": -80.1879,
+   "xotelo_key": null,
+   "booking_engine": "SynXis / Highgate",
+   "review_rating": null,
+   "review_count": null,
+   "price_min": null,
+   "price_max": null,
+   "deal_stage": "new",
+   "created": 1797272015.686265,
+   "est_occupancy_pct": 74,
+   "pricing_personality": "Awaiting Live Quote",
+   "management_group": "Highgate / PMG",
+   "website_status": "http_200",
+   "contacts": [
+    {
+     "kind": "email",
+     "value": "concierge@theelserhotel.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Concierge / Guest Services (Own-Site Confirmed)",
+     "source_url": "https://www.theelserhotel.com/"
+    },
+    {
+     "kind": "email",
+     "value": "reservations@theelserhotel.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Reservations Department (Own-Site Confirmed)",
+     "source_url": "https://www.theelserhotel.com/"
+    },
+    {
+     "kind": "email",
+     "value": "sales@theelserhotel.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Sales & Groups Department (Own-Site Confirmed)",
+     "source_url": "https://www.theelserhotel.com/"
+    },
+    {
+     "kind": "instagram",
+     "value": "@theelserhotelmiami",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Official Instagram",
+     "source_url": "https://www.theelserhotel.com/"
+    },
+    {
+     "kind": "phone",
+     "value": "(786) 472-1000",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Hotel Direct Line",
+     "source_url": "https://www.theelserhotel.com/"
+    }
+   ],
+   "contact_count": 5,
+   "price": null,
+   "prev_price": null,
+   "delta_pct": 0.0,
+   "checkin": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "decision_logic": "No live OTA quote stored yet for this property/date.",
+   "score": 70,
+   "tier": "hot",
+   "est_annual_upside": 826800
+  },
+  {
    "id": 40,
    "name": "The Goodtime Hotel",
    "area": "South Beach",
@@ -5000,6 +5498,76 @@
    "score": 70,
    "tier": "hot",
    "est_annual_upside": 826800
+  },
+  {
+   "id": 61,
+   "name": "The Hotel of South Beach",
+   "area": "South Beach",
+   "website": "https://www.thehotelofsouthbeach.com/",
+   "booking_url": null,
+   "stars": 4.0,
+   "est_rooms": 73,
+   "brand": "independent",
+   "latitude": 25.7784,
+   "longitude": -80.1319,
+   "xotelo_key": null,
+   "booking_engine": "Direct / Boutique",
+   "review_rating": null,
+   "review_count": null,
+   "price_min": null,
+   "price_max": null,
+   "deal_stage": "new",
+   "created": 1797272016.1001546,
+   "est_occupancy_pct": 74,
+   "pricing_personality": "Awaiting Live Quote",
+   "management_group": "Goldman Properties",
+   "website_status": "http_200",
+   "contacts": [
+    {
+     "kind": "email",
+     "value": "frontdesk@thetonyhotel.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Front Desk / MOD Inbox (Own-Site Confirmed)",
+     "source_url": "https://www.thehotelofsouthbeach.com/"
+    },
+    {
+     "kind": "email",
+     "value": "reservations@thetonyhotel.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Reservations Department (Own-Site Confirmed)",
+     "source_url": "https://www.thehotelofsouthbeach.com/"
+    },
+    {
+     "kind": "instagram",
+     "value": "@thehotelofsobe",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Official Instagram",
+     "source_url": "https://www.thehotelofsouthbeach.com/"
+    },
+    {
+     "kind": "phone",
+     "value": "(305) 531-2222",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Hotel Direct Line",
+     "source_url": "https://www.thehotelofsouthbeach.com/"
+    }
+   ],
+   "contact_count": 4,
+   "price": null,
+   "prev_price": null,
+   "delta_pct": 0.0,
+   "checkin": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "decision_logic": "No live OTA quote stored yet for this property/date.",
+   "score": 90,
+   "tier": "hot",
+   "est_annual_upside": 274300
   },
   {
    "id": 52,

@@ -4706,10 +4706,10 @@
    "current_bar": 177,
    "prev_bar": 186,
    "delta_pct": -4.8,
-   "comp_avg_bar": 312,
+   "comp_avg_bar": 328,
    "recommended_bar": 212,
    "strategy_action": "RAISE BAR +$35/NT ($177 -> $212/nt)",
-   "strategy_rationale": "Corridor peers average $312/nt vs your live quote of $177/nt (pressure index ~52%).",
+   "strategy_rationale": "Corridor peers average $328/nt vs your live quote of $177/nt (pressure index ~52%).",
    "occupancy": {
     "est_occupancy_pct": 52,
     "pricing_personality": "Passive Wholesale Leaker",
@@ -4797,18 +4797,6 @@
      "est_occupancy_pct": 60,
      "personality": "Steady Tier Holder",
      "decision_summary": "Holding $229/nt across live scans (pressure index ~60%, band $181-$436)."
-    },
-    {
-     "hotel_id": 16,
-     "name": "The Palms Hotel & Spa",
-     "area": "Mid-Beach",
-     "bar": 250,
-     "prev_bar": 345,
-     "delta_pct": -27.5,
-     "undercut_pct": 0.0,
-     "est_occupancy_pct": 44,
-     "personality": "Last-Minute Discounter",
-     "decision_summary": "Rate dropped -27.5% across live scans to $250 (pressure index ~44%)."
     }
    ],
    "memory_logs": [
@@ -5225,10 +5213,10 @@
    "current_bar": 137,
    "prev_bar": 209,
    "delta_pct": -34.4,
-   "comp_avg_bar": 321,
+   "comp_avg_bar": 338,
    "recommended_bar": 172,
    "strategy_action": "RAISE BAR +$35/NT ($137 -> $172/nt)",
-   "strategy_rationale": "Corridor peers average $321/nt vs your live quote of $137/nt (pressure index ~44%).",
+   "strategy_rationale": "Corridor peers average $338/nt vs your live quote of $137/nt (pressure index ~44%).",
    "occupancy": {
     "est_occupancy_pct": 44,
     "pricing_personality": "Passive Wholesale Leaker",
@@ -5316,18 +5304,6 @@
      "est_occupancy_pct": 67,
      "personality": "Passive Wholesale Leaker",
      "decision_summary": "Live OTA undercut detected (-14.3% vs benchmark retail BAR $442). Algorithmic pressure index ~67% (0 live channels reporting)."
-    },
-    {
-     "hotel_id": 6,
-     "name": "Grand Beach Hotel Surfside / Miami Beach",
-     "area": "North Beach",
-     "bar": 251,
-     "prev_bar": 243,
-     "delta_pct": 3.3,
-     "undercut_pct": -20.3,
-     "est_occupancy_pct": 58,
-     "personality": "Passive Wholesale Leaker",
-     "decision_summary": "Live OTA undercut detected (-20.3% vs benchmark retail BAR $251). Algorithmic pressure index ~58% (0 live channels reporting)."
     }
    ],
    "memory_logs": [
@@ -5738,10 +5714,10 @@
    "current_bar": 229,
    "prev_bar": 229,
    "delta_pct": 0.0,
-   "comp_avg_bar": 302,
+   "comp_avg_bar": 315,
    "recommended_bar": 264,
    "strategy_action": "RAISE BAR +$35/NT ($229 -> $264/nt)",
-   "strategy_rationale": "Corridor peers average $302/nt vs your live quote of $229/nt (pressure index ~64%).",
+   "strategy_rationale": "Corridor peers average $315/nt vs your live quote of $229/nt (pressure index ~64%).",
    "occupancy": {
     "est_occupancy_pct": 64,
     "pricing_personality": "Steady Tier Holder",
@@ -5822,18 +5798,6 @@
      "est_occupancy_pct": 67,
      "personality": "Passive Wholesale Leaker",
      "decision_summary": "Live OTA undercut detected (-14.3% vs benchmark retail BAR $442). Algorithmic pressure index ~67% (0 live channels reporting)."
-    },
-    {
-     "hotel_id": 6,
-     "name": "Grand Beach Hotel Surfside / Miami Beach",
-     "area": "North Beach",
-     "bar": 251,
-     "prev_bar": 243,
-     "delta_pct": 3.3,
-     "undercut_pct": -20.3,
-     "est_occupancy_pct": 58,
-     "personality": "Passive Wholesale Leaker",
-     "decision_summary": "Live OTA undercut detected (-20.3% vs benchmark retail BAR $251). Algorithmic pressure index ~58% (0 live channels reporting)."
     }
    ],
    "memory_logs": [
@@ -6251,10 +6215,10 @@
    "current_bar": 242,
    "prev_bar": 856,
    "delta_pct": -71.7,
-   "comp_avg_bar": 322,
-   "recommended_bar": 277,
-   "strategy_action": "RAISE BAR +$35/NT ($242 -> $277/nt)",
-   "strategy_rationale": "Corridor peers average $322/nt vs your live quote of $242/nt (pressure index ~50%).",
+   "comp_avg_bar": 259,
+   "recommended_bar": 253,
+   "strategy_action": "RAISE BAR +$11/NT ($242 -> $253/nt)",
+   "strategy_rationale": "Corridor peers average $259/nt vs your live quote of $242/nt (pressure index ~50%).",
    "occupancy": {
     "est_occupancy_pct": 50,
     "pricing_personality": "Last-Minute Discounter",
@@ -6323,18 +6287,6 @@
      "est_occupancy_pct": 44,
      "personality": "Last-Minute Discounter",
      "decision_summary": "Rate dropped -27.5% across live scans to $250 (pressure index ~44%)."
-    },
-    {
-     "hotel_id": 19,
-     "name": "Andaz Miami Beach (formerly The Confidante)",
-     "area": "Mid-Beach",
-     "bar": 510,
-     "prev_bar": 546,
-     "delta_pct": -6.6,
-     "undercut_pct": 0.0,
-     "est_occupancy_pct": 49,
-     "personality": "Last-Minute Discounter",
-     "decision_summary": "Rate dropped -6.6% across live scans to $510 (pressure index ~49%)."
     }
    ],
    "memory_logs": [
@@ -9836,10 +9788,10 @@
    "current_bar": 169,
    "prev_bar": 114,
    "delta_pct": 48.2,
-   "comp_avg_bar": 254,
+   "comp_avg_bar": 256,
    "recommended_bar": 204,
    "strategy_action": "RAISE BAR +$35/NT ($169 -> $204/nt)",
-   "strategy_rationale": "Corridor peers average $254/nt vs your live quote of $169/nt (pressure index ~79%).",
+   "strategy_rationale": "Corridor peers average $256/nt vs your live quote of $169/nt (pressure index ~79%).",
    "occupancy": {
     "est_occupancy_pct": 79,
     "pricing_personality": "Passive Wholesale Leaker",
@@ -9934,18 +9886,6 @@
      "est_occupancy_pct": 81,
      "personality": "Passive Wholesale Leaker",
      "decision_summary": "Live OTA undercut detected (-59.2% vs benchmark retail BAR $265). Algorithmic pressure index ~81% (0 live channels reporting)."
-    },
-    {
-     "hotel_id": 21,
-     "name": "Pelican Hotel",
-     "area": "South Beach",
-     "bar": 245,
-     "prev_bar": 288,
-     "delta_pct": -14.9,
-     "undercut_pct": 0.0,
-     "est_occupancy_pct": 50,
-     "personality": "Last-Minute Discounter",
-     "decision_summary": "Rate dropped -14.9% across live scans to $245 (pressure index ~50%)."
     }
    ],
    "memory_logs": [
@@ -10829,10 +10769,10 @@
    "current_bar": 238,
    "prev_bar": 204,
    "delta_pct": 16.7,
-   "comp_avg_bar": 240,
+   "comp_avg_bar": 239,
    "recommended_bar": 248,
    "strategy_action": "RAISE BAR +$10/NT ($238 -> $248/nt)",
-   "strategy_rationale": "Corridor peers average $240/nt vs your live quote of $238/nt (pressure index ~81%).",
+   "strategy_rationale": "Corridor peers average $239/nt vs your live quote of $238/nt (pressure index ~81%).",
    "occupancy": {
     "est_occupancy_pct": 81,
     "pricing_personality": "Early Compression Yielder",
@@ -10927,18 +10867,6 @@
      "est_occupancy_pct": 81,
      "personality": "Passive Wholesale Leaker",
      "decision_summary": "Live OTA undercut detected (-59.2% vs benchmark retail BAR $265). Algorithmic pressure index ~81% (0 live channels reporting)."
-    },
-    {
-     "hotel_id": 21,
-     "name": "Pelican Hotel",
-     "area": "South Beach",
-     "bar": 245,
-     "prev_bar": 288,
-     "delta_pct": -14.9,
-     "undercut_pct": 0.0,
-     "est_occupancy_pct": 50,
-     "personality": "Last-Minute Discounter",
-     "decision_summary": "Rate dropped -14.9% across live scans to $245 (pressure index ~50%)."
     }
    ],
    "memory_logs": [
@@ -11451,18 +11379,6 @@
      "est_occupancy_pct": 81,
      "personality": "Passive Wholesale Leaker",
      "decision_summary": "Live OTA undercut detected (-59.2% vs benchmark retail BAR $265). Algorithmic pressure index ~81% (0 live channels reporting)."
-    },
-    {
-     "hotel_id": 21,
-     "name": "Pelican Hotel",
-     "area": "South Beach",
-     "bar": 245,
-     "prev_bar": 288,
-     "delta_pct": -14.9,
-     "undercut_pct": 0.0,
-     "est_occupancy_pct": 50,
-     "personality": "Last-Minute Discounter",
-     "decision_summary": "Rate dropped -14.9% across live scans to $245 (pressure index ~50%)."
     }
    ],
    "memory_logs": [
@@ -12375,10 +12291,10 @@
    "current_bar": 304,
    "prev_bar": 220,
    "delta_pct": 38.2,
-   "comp_avg_bar": 227,
-   "recommended_bar": 266,
-   "strategy_action": "CLOSE OTA LEAK & ALIGN BAR ($304 -> $266/nt)",
-   "strategy_rationale": "Live quote shows a -26.3% third-party OTA undercut while corridor neighbors average $227/nt.",
+   "comp_avg_bar": 222,
+   "recommended_bar": 263,
+   "strategy_action": "CLOSE OTA LEAK & ALIGN BAR ($304 -> $263/nt)",
+   "strategy_rationale": "Live quote shows a -26.3% third-party OTA undercut while corridor neighbors average $222/nt.",
    "occupancy": {
     "est_occupancy_pct": 89,
     "pricing_personality": "Passive Wholesale Leaker",
@@ -12466,18 +12382,6 @@
      "est_occupancy_pct": 81,
      "personality": "Passive Wholesale Leaker",
      "decision_summary": "Live OTA undercut detected (-59.2% vs benchmark retail BAR $265). Algorithmic pressure index ~81% (0 live channels reporting)."
-    },
-    {
-     "hotel_id": 21,
-     "name": "Pelican Hotel",
-     "area": "South Beach",
-     "bar": 245,
-     "prev_bar": 288,
-     "delta_pct": -14.9,
-     "undercut_pct": 0.0,
-     "est_occupancy_pct": 50,
-     "personality": "Last-Minute Discounter",
-     "decision_summary": "Rate dropped -14.9% across live scans to $245 (pressure index ~50%)."
     }
    ],
    "memory_logs": [
@@ -20070,10 +19974,10 @@
    "current_bar": 265,
    "prev_bar": 170,
    "delta_pct": 55.9,
-   "comp_avg_bar": 235,
-   "recommended_bar": 250,
-   "strategy_action": "CLOSE OTA LEAK & ALIGN BAR ($265 -> $250/nt)",
-   "strategy_rationale": "Live quote shows a -59.2% third-party OTA undercut while corridor neighbors average $235/nt.",
+   "comp_avg_bar": 232,
+   "recommended_bar": 248,
+   "strategy_action": "CLOSE OTA LEAK & ALIGN BAR ($265 -> $248/nt)",
+   "strategy_rationale": "Live quote shows a -59.2% third-party OTA undercut while corridor neighbors average $232/nt.",
    "occupancy": {
     "est_occupancy_pct": 85,
     "pricing_personality": "Passive Wholesale Leaker",
@@ -20168,18 +20072,6 @@
      "est_occupancy_pct": 85,
      "personality": "Passive Wholesale Leaker",
      "decision_summary": "Live OTA undercut detected (-26.3% vs benchmark retail BAR $304). Algorithmic pressure index ~85% (0 live channels reporting)."
-    },
-    {
-     "hotel_id": 21,
-     "name": "Pelican Hotel",
-     "area": "South Beach",
-     "bar": 245,
-     "prev_bar": 288,
-     "delta_pct": -14.9,
-     "undercut_pct": 0.0,
-     "est_occupancy_pct": 50,
-     "personality": "Last-Minute Discounter",
-     "decision_summary": "Rate dropped -14.9% across live scans to $245 (pressure index ~50%)."
     }
    ],
    "memory_logs": [
@@ -23252,8 +23144,8 @@
    "website": "https://www.mayfairhousemiami.com/",
    "website_status": "http_200",
    "verify_url": "https://www.tripadvisor.com/Hotel_Review-g34438-d217395.html",
-   "primary_email": "info@mayfairhousemiami.com",
-   "email_verified": false,
+   "primary_email": "michael.stephens@mayfairhousemiami.com",
+   "email_verified": true,
    "primary_phone": "(305) 441-0000",
    "primary_address": "3000 Florida Ave",
    "instagram": "@mayfairhousemiami",
@@ -23264,6 +23156,7 @@
    "target_person_verified": true,
    "target_person_source": "https://www.hospitalitynet.org",
    "all_emails": [
+    "michael.stephens@mayfairhousemiami.com",
     "info@mayfairhousemiami.com",
     "reservations@mayfairhousemiami.com"
    ],
@@ -23374,10 +23267,10 @@
    "current_bar": 504,
    "prev_bar": 381,
    "delta_pct": 32.3,
-   "comp_avg_bar": 247,
+   "comp_avg_bar": 246,
    "recommended_bar": 399,
    "strategy_action": "CLOSE OTA LEAK & ALIGN BAR ($504 -> $399/nt)",
-   "strategy_rationale": "Live quote shows a -6.9% third-party OTA undercut while corridor neighbors average $247/nt.",
+   "strategy_rationale": "Live quote shows a -6.9% third-party OTA undercut while corridor neighbors average $246/nt.",
    "occupancy": {
     "est_occupancy_pct": 77,
     "pricing_personality": "Passive Wholesale Leaker",
@@ -23451,18 +23344,6 @@
      "est_occupancy_pct": 60,
      "personality": "Steady Tier Holder",
      "decision_summary": "Holding $229/nt across live scans (pressure index ~60%, band $181-$436)."
-    },
-    {
-     "hotel_id": 16,
-     "name": "The Palms Hotel & Spa",
-     "area": "Mid-Beach",
-     "bar": 250,
-     "prev_bar": 345,
-     "delta_pct": -27.5,
-     "undercut_pct": 0.0,
-     "est_occupancy_pct": 44,
-     "personality": "Last-Minute Discounter",
-     "decision_summary": "Rate dropped -27.5% across live scans to $250 (pressure index ~44%)."
     }
    ],
    "memory_logs": [
@@ -23661,10 +23542,10 @@
     },
     {
      "objection": "\"Send it to my email first.\"",
-     "response": "\"Sending the live Mayfair House Hotel & Garden vs Arlo Wynwood Miami & The Biltmore Hotel Miami Coral Gables sheet right now to info@mayfairhousemiami.com. Let's run it free for 7 mornings \u2014 no card needed.\""
+     "response": "\"Sending the live Mayfair House Hotel & Garden vs Arlo Wynwood Miami & The Biltmore Hotel Miami Coral Gables sheet right now to michael.stephens@mayfairhousemiami.com. Let's run it free for 7 mornings \u2014 no card needed.\""
     }
    ],
-   "trial_close": "\"I'll turn on Mayfair House Hotel & Garden's free 7-day 6:00 AM Rate Brief to info@mayfairhousemiami.com. If it pays for itself week one, it's just $99/month month-to-month.\""
+   "trial_close": "\"I'll turn on Mayfair House Hotel & Garden's free 7-day 6:00 AM Rate Brief to michael.stephens@mayfairhousemiami.com. If it pays for itself week one, it's just $99/month month-to-month.\""
   },
   "sms_templates": [
    {
@@ -23681,19 +23562,19 @@
   "emails": [
    {
     "step": "Touch 1 (Day 1 \u00b7 YC 3-Sentence Rule) \u2014 Casual Subject + Live Proof + 1-Line Ask",
-    "to": "info@mayfairhousemiami.com",
+    "to": "michael.stephens@mayfairhousemiami.com",
     "subject": "mayfair house hotel & garden rate on trip.com today",
     "body": "Hi Michael,\n\nI live right here in North Miami and built a daily 6 AM rate & OTA undercut tracker for independent Miami (Wynwood / Downtown) hotels (Free $0 starter tier, or $99/mo flat with no contract).\n\nOur scanner caught Trip.com quoting Mayfair House Hotel & Garden at $469/nt vs your $504/nt retail BAR for 2026-12-14 (-6.9% undercut), while Arlo Wynwood Miami is at $177/nt and The Biltmore Hotel Miami Coral Gables is at $442/nt.\n\nWant me to send you Mayfair House Hotel & Garden's free 6 AM rate sheet tomorrow morning (or open Mayfair House Hotel & Garden's private live demo panel at http://127.0.0.1:8317/portal?demo_hotel=49)?\n\nBest,\nJasmel Acosta\nHotel Rate Intelligence \u00b7 North Miami, FL (Reply STOP to opt out)"
    },
    {
     "step": "Touch 2 (Day 4 \u00b7 YC Follow-Up #1) \u2014 Neighbor Rate Shift + 1-Line Ask",
-    "to": "info@mayfairhousemiami.com",
+    "to": "michael.stephens@mayfairhousemiami.com",
     "subject": "re: mayfair house hotel & garden rate on trip.com today",
     "body": "Hi Michael,\n\nQuick follow-up from North Miami \u2014 Arlo Wynwood Miami ($177/nt) and The Biltmore Hotel Miami Coral Gables ($442/nt) just updated their Miami (Wynwood / Downtown) rates ahead of upcoming weekend compression.\n\nWe already unlocked a free ($0/mo) isolated rate portal for Mayfair House Hotel & Garden so your desk doesn't spend 45+ hours a month checking OTAs by hand.\n\nShould I email over your free login link at http://127.0.0.1:8317/website?hotel_id=49#register, or reply YES and I'll send tomorrow's 6 AM sheet directly?\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
    },
    {
     "step": "Touch 3 (Day 8 \u00b7 YC Follow-Up #2) \u2014 Compression Floor Check + Zero-Pressure Close",
-    "to": "info@mayfairhousemiami.com",
+    "to": "michael.stephens@mayfairhousemiami.com",
     "subject": "mayfair house hotel & garden weekend floor vs arlo wynwood miami",
     "body": "Hi Michael,\n\nLast quick note for now \u2014 we're tracking 49 Miami Beach & Biscayne hotels (including Avalon, Savoy, and Vagabond corridors) and Mayfair House Hotel & Garden currently has an estimated +$803,100/yr parity & weekend ADR upside.\n\nIf you ever want to test the free ($0) daily comp-set tracker or the $99/mo flat plan, just reply 'SEND' anytime and I'll turn it on for Mayfair House Hotel & Garden.\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
    }
@@ -24299,10 +24180,10 @@
    "current_bar": 442,
    "prev_bar": 442,
    "delta_pct": 0.0,
-   "comp_avg_bar": 259,
-   "recommended_bar": 350,
-   "strategy_action": "CLOSE OTA LEAK & ALIGN BAR ($442 -> $350/nt)",
-   "strategy_rationale": "Live quote shows a -14.3% third-party OTA undercut while corridor neighbors average $259/nt.",
+   "comp_avg_bar": 262,
+   "recommended_bar": 352,
+   "strategy_action": "CLOSE OTA LEAK & ALIGN BAR ($442 -> $352/nt)",
+   "strategy_rationale": "Live quote shows a -14.3% third-party OTA undercut while corridor neighbors average $262/nt.",
    "occupancy": {
     "est_occupancy_pct": 67,
     "pricing_personality": "Passive Wholesale Leaker",
@@ -24376,18 +24257,6 @@
      "est_occupancy_pct": 60,
      "personality": "Steady Tier Holder",
      "decision_summary": "Holding $229/nt across live scans (pressure index ~60%, band $181-$436)."
-    },
-    {
-     "hotel_id": 16,
-     "name": "The Palms Hotel & Spa",
-     "area": "Mid-Beach",
-     "bar": 250,
-     "prev_bar": 345,
-     "delta_pct": -27.5,
-     "undercut_pct": 0.0,
-     "est_occupancy_pct": 44,
-     "personality": "Last-Minute Discounter",
-     "decision_summary": "Rate dropped -27.5% across live scans to $250 (pressure index ~44%)."
     }
    ],
    "memory_logs": [
@@ -26402,6 +26271,3551 @@
     "to": "",
     "subject": "cadet hotel weekend floor vs pelican hotel",
     "body": "Hi Cadet Hotel Team,\n\nLast quick note for now \u2014 we're tracking 49 Miami Beach & Biscayne hotels (including Avalon, Savoy, and Vagabond corridors) and Cadet Hotel currently has an estimated +$84,500/yr parity & weekend ADR upside.\n\nIf you ever want to test the free ($0) daily comp-set tracker or the $99/mo flat plan, just reply 'SEND' anytime and I'll turn it on for Cadet Hotel.\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
+   }
+  ],
+  "pricing_tiers": [
+   {
+    "id": "pulse",
+    "name": "Small Boutique Pulse",
+    "price_monthly": 99,
+    "setup_fee": 0,
+    "best_for": "Small independent hotels & motels (15-60 rooms) \u2014 $3.30/day",
+    "features": [
+     "Flat $99/mo (NO per-room fee \u2014 less than 1/3 of one room night)",
+     "10-neighbor hyper-local corridor comp set (North Beach, MiMo, Mid/South Beach)",
+     "Daily 6:00 AM Telegram & Email Rate + OTA Parity Brief",
+     "Live OTA Parity check across Booking.com, Agoda, Expedia, Vio.com",
+     "Month-to-month \u2014 zero annual contract or PMS integration required"
+    ]
+   },
+   {
+    "id": "pro",
+    "name": "Parity & Yield Pro",
+    "price_monthly": 199,
+    "setup_fee": 0,
+    "recommended": true,
+    "best_for": "Full-service boutiques (40-150 rooms) \u2014 Most Popular",
+    "features": [
+     "Full Greater Miami, North Beach, Sunny Isles, MiMo & South Beach matrix",
+     "Instant SMS/WhatsApp alert when Agoda, Vio, or Trip.com undercuts retail BAR",
+     "Reputation-vs-Price Positioning + Overnight Courtesy Call-Around Desk",
+     "Hard Rock Stadium, Art Basel, Boat Show & F1 Compression Radar",
+     "Live 24/7 Dashboard + Weekly 1-Page Owner/GM Printable Audit"
+    ]
+   },
+   {
+    "id": "portfolio",
+    "name": "Local Owner / Group Portfolio",
+    "price_monthly": 399,
+    "setup_fee": 0,
+    "best_for": "Multi-property owners & management groups (up to 5 hotels)",
+    "features": [
+     "Up to 5 properties across Miami, MiMo Biscayne, North Beach & South Beach",
+     "Multi-horizon rate shopping (7, 14, 30, 60 & 90 days out)",
+     "Direct CSV export for Cloudbeds, SynXis, Mews & Little Hotelier",
+     "Monthly in-person (North Miami / Miami Beach) or Zoom revenue review"
+    ]
+   }
+  ]
+ },
+ "56": {
+  "hotel": {
+   "id": 56,
+   "name": "Freehand Miami",
+   "short_name": "Freehand Miami",
+   "area": "Mid-Beach",
+   "stars": 3.5,
+   "review_rating": 3.5,
+   "review_count": 0,
+   "est_rooms": 100,
+   "booking_engine": "Direct / Freehand",
+   "management_group": "Generator / Freehand",
+   "website": "https://freehandhotels.com/miami/",
+   "website_status": "http_200",
+   "verify_url": null,
+   "primary_email": "events.miami@thefreehand.com",
+   "email_verified": false,
+   "primary_phone": null,
+   "primary_address": "Mid-Beach, FL",
+   "instagram": "@freehandhotels",
+   "linkedin": null,
+   "target_role": "General Manager / Owner (Freehand Miami)",
+   "target_person_name": null,
+   "target_person_title": "General Manager / Owner",
+   "target_person_verified": false,
+   "target_person_source": null,
+   "all_emails": [
+    "events.miami@thefreehand.com",
+    "groups.fhmia@thefreehand.com"
+   ],
+   "all_phones": []
+  },
+  "rate_intel": {
+   "has_live_rate": false,
+   "checkin": "Upcoming Stay",
+   "checkout": "Check-out",
+   "source": "no_live_quote",
+   "direct_bar": null,
+   "prev_bar": null,
+   "delta_pct": 0.0,
+   "lowest_ota_name": null,
+   "lowest_ota_price": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "comp_avg": 257,
+   "vs_comp_diff": 0,
+   "suggested_rate_bump": 13,
+   "neighbors": [
+    {
+     "id": 13,
+     "name": "Circa 39 Hotel",
+     "area": "Mid-Beach",
+     "stars": 3.5,
+     "est_rooms": 100,
+     "review_rating": 4.4,
+     "price": 242,
+     "prev_price": 856,
+     "delta_pct": -71.7
+    },
+    {
+     "id": 14,
+     "name": "Palihouse Miami Beach",
+     "area": "Mid-Beach",
+     "stars": 4.0,
+     "est_rooms": 71,
+     "review_rating": 4.8,
+     "price": 270,
+     "prev_price": 208,
+     "delta_pct": 29.8
+    },
+    {
+     "id": 15,
+     "name": "Casa Faena",
+     "area": "Mid-Beach",
+     "stars": 4.0,
+     "est_rooms": 50,
+     "review_rating": 4.2,
+     "price": 258,
+     "prev_price": 264,
+     "delta_pct": -2.3
+    }
+   ]
+  },
+  "out_the_door": {
+   "est_resort_fee": 34,
+   "comp_avg_resort_fee": 39,
+   "tax_rate_pct": 14,
+   "direct_tax": 41,
+   "direct_out_the_door": 332,
+   "ota_out_the_door": 332,
+   "otd_gap": 0,
+   "fee_hook": "True Checkout Total is $332/nt ($257 BAR + ~$34 resort fee + $41 tax) vs $332/nt on OTA."
+  },
+  "ai_brief": {
+   "model_used": "gemini-2.5-flash-lite (Hybrid Deterministic + Cached Engine)",
+   "cost_usd": 0.0,
+   "confidence_score": 93,
+   "headline": "YIELD EXPANSION READY: Freehand Miami is in parity and priced $8/nt below Mid-Beach comp ceiling",
+   "gm_executive_memo": "1) Parity Protected: Direct BAR ($257/nt, $332 out-the-door) is holding clean parity across OTAs. 2) Capture Neighbor Rate Lift: Circa 39 Hotel is at $242/nt (Mid-Beach avg $257/nt). Given your 3.5\u2605 guest score, nudge weekend BAR up by +$13/nt to capture +$105,100/yr without occupancy loss.",
+   "voice_note_15_sec": "Hey Freehand Miami team, Jasmel here in Miami\u2014quick 15-second heads up for Upcoming Stay: your direct site is at $257, OTA is showing $257, and Circa 39 Hotel next door is at $242. I just printed your 1-page Mid-Beach rate sheet\u2014want me to text it over?"
+  },
+  "memory": {
+   "hotel_id": 56,
+   "hotel_name": "Freehand Miami",
+   "area": "Mid-Beach",
+   "current_bar": null,
+   "prev_bar": null,
+   "delta_pct": 0.0,
+   "comp_avg_bar": 255,
+   "recommended_bar": 255,
+   "strategy_action": "NO LIVE QUOTE YET \u2014 RUN SCRAPE OR VERIFY XOTELO KEY",
+   "strategy_rationale": "Waiting for a live OTA quote before issuing a rate change recommendation.",
+   "occupancy": {
+    "est_occupancy_pct": 74,
+    "pricing_personality": "Awaiting Live Quote",
+    "pattern_code": "NO_LIVE_QUOTE",
+    "decision_logic": "No live OTA quote stored yet for this property/date.",
+    "band_position_pct": 50,
+    "price_min": 0,
+    "price_max": 0
+   },
+   "history_timeline": [],
+   "competitor_decisions": [
+    {
+     "hotel_id": 13,
+     "name": "Circa 39 Hotel",
+     "area": "Mid-Beach",
+     "bar": 242,
+     "prev_bar": 856,
+     "delta_pct": -71.7,
+     "undercut_pct": 0.0,
+     "est_occupancy_pct": 50,
+     "personality": "Last-Minute Discounter",
+     "decision_summary": "Rate dropped -71.7% across live scans to $242 (pressure index ~50%)."
+    },
+    {
+     "hotel_id": 14,
+     "name": "Palihouse Miami Beach",
+     "area": "Mid-Beach",
+     "bar": 270,
+     "prev_bar": 208,
+     "delta_pct": 29.8,
+     "undercut_pct": 0.0,
+     "est_occupancy_pct": 72,
+     "personality": "Steady Tier Holder",
+     "decision_summary": "Holding $270/nt across live scans (pressure index ~72%, band $203-$576)."
+    },
+    {
+     "hotel_id": 15,
+     "name": "Casa Faena",
+     "area": "Mid-Beach",
+     "bar": 258,
+     "prev_bar": 264,
+     "delta_pct": -2.3,
+     "undercut_pct": -2.7,
+     "est_occupancy_pct": 58,
+     "personality": "Steady Tier Holder",
+     "decision_summary": "Holding $258/nt across live scans (pressure index ~58%, band $209-$469)."
+    },
+    {
+     "hotel_id": 16,
+     "name": "The Palms Hotel & Spa",
+     "area": "Mid-Beach",
+     "bar": 250,
+     "prev_bar": 345,
+     "delta_pct": -27.5,
+     "undercut_pct": 0.0,
+     "est_occupancy_pct": 44,
+     "personality": "Last-Minute Discounter",
+     "decision_summary": "Rate dropped -27.5% across live scans to $250 (pressure index ~44%)."
+    }
+   ],
+   "memory_logs": []
+  },
+  "ai_models": [
+   {
+    "id": "gemini-2.5-flash-lite",
+    "name": "Gemini 2.5 Flash-Lite",
+    "provider": "Google AI Studio / Vertex",
+    "role": "Primary Daily Brief & Parity Note Generator (RECOMMENDED)",
+    "input_cost_1m": "$0.10",
+    "output_cost_1m": "$0.40",
+    "monthly_42_hotels_cost": "$0.00 (Free Tier) / $0.03 paid",
+    "latency": "320ms",
+    "margin_pct": "99.97%",
+    "recommended": true,
+    "why": "Lowest cost per token in 2026 with structured JSON adherence and 1,500 req/day free tier."
+   },
+   {
+    "id": "gemini-2.5-flash",
+    "name": "Gemini 2.5 Flash",
+    "provider": "Google AI Studio",
+    "role": "Custom GM Objection Rebuttals & Multi-Step Outbound Personalizer",
+    "input_cost_1m": "$0.30",
+    "output_cost_1m": "$2.50",
+    "monthly_42_hotels_cost": "$0.00 (Free Tier) / $0.14 paid",
+    "latency": "480ms",
+    "margin_pct": "99.85%",
+    "recommended": false,
+    "why": "Ideal balance of persuasive sales copywriting and sub-second speed for live phone/walk-in prep."
+   },
+   {
+    "id": "gemini-3-flash",
+    "name": "Gemini 3.x Flash",
+    "provider": "Google AI Studio",
+    "role": "Deep Portfolio Yield & Multi-Property Strategy",
+    "input_cost_1m": "$0.75",
+    "output_cost_1m": "$3.75",
+    "monthly_42_hotels_cost": "$0.32/mo",
+    "latency": "690ms",
+    "margin_pct": "99.65%",
+    "recommended": false,
+    "why": "Next-gen thinking model for $399/mo 5-hotel portfolio clients."
+   },
+   {
+    "id": "ollama/qwen2.5:7b",
+    "name": "Local Ollama (Qwen 2.5 7B / Llama 3.1 8B)",
+    "provider": "Local Windows GPU/CPU (localhost:11434)",
+    "role": "100% Offline Zero-Key Fallback",
+    "input_cost_1m": "$0.00",
+    "output_cost_1m": "$0.00",
+    "monthly_42_hotels_cost": "$0.00/mo",
+    "latency": "1.2s local",
+    "margin_pct": "100.0%",
+    "recommended": false,
+    "why": "Zero cloud dependency; runs locally on your machine with zero API keys."
+   }
+  ],
+  "action_recommendations": [
+   {
+    "title": "1. Protect Direct Parity & Capture Out-of-State Rate Checks",
+    "detail": "Monitor Booking.com, Agoda, Expedia, and Vio.com every morning at 6 AM so third-party wholesalers never quietly undercut your direct checkout.",
+    "impact": "Est. +$121,600/yr"
+   },
+   {
+    "title": "2. Reputation-vs-Comp Positioning (+$13/nt Weekend Opportunity)",
+    "detail": "Freehand Miami carries a 3.5\u2605 review score while Circa 39 Hotel is live at $242/nt and Palihouse Miami Beach is live at $270/nt (Comp Avg: $257/nt).",
+    "impact": "Est. +$105,100/yr"
+   },
+   {
+    "title": "3. Lock In Upcoming Miami & Stadium Compression Floors",
+    "detail": "Raise minimum BAR floors ahead of Art Basel (Dec 3-6), Hard Rock Stadium weekends, and Miami Boat Show before OTAs sell cheap base rooms.",
+    "impact": "Peak Event Protection"
+   }
+  ],
+  "miami_events": [
+   {
+    "dates": "Nov 14-16, 2026",
+    "event": "Hard Rock Stadium & Autumn Weekend Compression",
+    "recommended_lift": "+18% to +25% BAR"
+   },
+   {
+    "dates": "Dec 3-6, 2026",
+    "event": "Art Basel Miami Beach & Miami Art Week (Peak Compression)",
+    "recommended_lift": "+65% to +140% BAR"
+   },
+   {
+    "dates": "Dec 30-Jan 2, 2027",
+    "event": "New Year's Eve & Orange Bowl Week",
+    "recommended_lift": "+50% to +95% BAR"
+   },
+   {
+    "dates": "Feb 11-15, 2027",
+    "event": "Discover Boating Miami International Boat Show",
+    "recommended_lift": "+40% to +75% BAR"
+   },
+   {
+    "dates": "Feb 18-21, 2027",
+    "event": "South Beach Wine & Food Festival (SOBEWFF)",
+    "recommended_lift": "+35% to +60% BAR"
+   }
+  ],
+  "local_routes": [
+   {
+    "route_id": "route_north_mimo",
+    "name": "Route 1: MiMo Biscayne Blvd & North Miami / 79th St Causeway (5-10 mins from North Miami)",
+    "best_hours": "Tue-Thu \u00b7 10:15 AM - 11:45 AM or 2:00 PM - 3:30 PM",
+    "corridor": "Biscayne Blvd (60th-75th St) -> 79th St Causeway -> Sunny Isles / Surfside",
+    "target_areas": [
+     "Miami (MiMo / Biscayne)",
+     "Sunny Isles / North Miami"
+    ],
+    "why_it_converts": "Owner-operators and GMs work directly on property. Handing them a 1-page live comp-set & OTA sheet converts at $99/mo."
+   },
+   {
+    "route_id": "route_north_beach",
+    "name": "Route 2: North Beach Collins & Harding Corridor (60th-75th St)",
+    "best_hours": "Tue-Thu \u00b7 10:30 AM - 12:00 PM",
+    "corridor": "7500 Collins Ave south to 6000 Collins Ave",
+    "target_areas": [
+     "North Beach"
+    ],
+    "why_it_converts": "Boutique beach & all-suite hotels competing directly for weekend family and stadium overflow."
+   },
+   {
+    "route_id": "route_mid_beach",
+    "name": "Route 3: Mid-Beach Collins & Indian Creek (29th-48th St)",
+    "best_hours": "Tue-Thu \u00b7 1:45 PM - 3:30 PM",
+    "corridor": "48th St south to 29th St along Collins & Indian Creek",
+    "target_areas": [
+     "Mid-Beach"
+    ],
+    "why_it_converts": "High-ADR boutiques sensitive to third-party Vio.com / Agoda wholesale undercuts."
+   },
+   {
+    "route_id": "route_south_beach",
+    "name": "Route 4: South Beach Art Deco Walk (Ocean Dr, Collins & Washington 4th-21st St)",
+    "best_hours": "Wed-Fri \u00b7 10:30 AM - 12:00 PM or 2:00 PM - 3:30 PM",
+    "corridor": "Park once at 12th St Garage \u2014 walk Ocean Dr & Collins Ave (15 properties in 6 blocks)",
+    "target_areas": [
+     "South Beach",
+     "Miami (Wynwood / Downtown)"
+    ],
+    "why_it_converts": "Highest density of independent 30-120 room hotels in South Florida."
+   }
+  ],
+  "roi_calculator": {
+   "est_rooms": 100,
+   "assumed_occupancy_pct": 72,
+   "annual_sold_nights": 26280,
+   "adr_lift_per_night": 10,
+   "annual_adr_upside": 105100,
+   "annual_commission_saved": 121600,
+   "total_annual_roi": 226700,
+   "recommended_tier": "Small Boutique Pulse ($99/mo Flat)",
+   "monthly_investment": 99,
+   "daily_investment": 3.3,
+   "roi_multiple": 190.8
+  },
+  "call_script": {
+   "target_hotel": "Freehand Miami",
+   "dial_number": "No verified phone scraped",
+   "target_persona": "General Manager / Owner (Freehand Miami)",
+   "target_person_verified": false,
+   "target_person_source": null,
+   "walk_in_script": "[Walk into Freehand Miami at Mid-Beach, FL \u00b7 Target: General Manager / Owner (Freehand Miami) (Generator / Freehand)]\n\nYOU:\n\"Good morning! I'm Jasmel \u2014 I'm local right here in North Miami / Miami Beach and run our daily Miami Hotel Rate & Parity Brief. Look at this 1-page live scan sheet I printed for Freehand Miami Team: Mid-Beach corridor live benchmark: $257/nt (Circa 39 Hotel: $242, Palihouse Miami Beach: $270). Enterprise tools charge $500/month for this; we send independent Mid-Beach hotels the daily 6 AM comp-set + OTA undercut brief for $99/month flat ($3.30/day, no contract). Can I send tomorrow's brief free for 7 mornings?\"",
+   "gatekeeper_bypass": "\"Hi there \u2014 good morning! Calling for the General Manager at Freehand Miami. This is Jasmel locally here in Miami \u2014 not a guest booking call. Our live Mid-Beach rate scanner pulled Mid-Beach corridor live benchmark: $257/nt (Circa 39 Hotel: $242, Palihouse Miami Beach: $270), and I wanted to drop the 1-page comp-set & OTA check on Freehand Miami Team's screen. Are they around, or what's the best email?\"",
+   "gm_opener_30_sec": "\"Hi Freehand Miami Team, Jasmel here \u2014 local in North Miami / Miami Beach. Quick 25 seconds: Your Mid-Beach corridor neighbors (Circa 39 Hotel at $242/nt and Palihouse Miami Beach at $270/nt) currently average $257/night in live OTA scans, while Freehand Miami returned no public availability quote for Upcoming Stay. Big chains pay $500/month for software to watch this daily. We built a flat $99/month ($3.30/day) 6 AM brief specifically for independent Mid-Beach hotels \u2014 no contract. Want me to send tomorrow's sheet free for 7 mornings so you can judge it yourself?\"",
+   "voice_ai_prompt": "You are Jasmel Acosta's local Miami hospitality assistant calling Freehand Miami on the front desk line. Ask politely for General Manager / Owner (Freehand Miami). Share one verified live fact: Mid-Beach corridor live benchmark: $257/nt (Circa 39 Hotel: $242, Palihouse Miami Beach: $270). Offer a 100% free 7-morning 6 AM rate & OTA parity email/WhatsApp brief ($99/mo flat if they keep it). Keep the call under 45 seconds.",
+   "discovery_questions": [
+    "1. \"Who currently checks Circa 39 Hotel, Palihouse Miami Beach, and Agoda/Booking.com rates at Freehand Miami each morning?\"",
+    "2. \"Have you caught wholesalers or OTAs undercutting your Direct / Freehand direct rate on weekends?\"",
+    "3. \"At $99/mo flat (less than one third of a single room night, cancel anytime), would a 7-day free 6 AM brief save your team time?\""
+   ],
+   "objections": [
+    {
+     "objection": "\"We already use Cloudbeds / SynXis / our PMS.\"",
+     "response": "\"Direct / Freehand runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
+    },
+    {
+     "objection": "\"We're a small hotel, we check Booking.com manually.\"",
+     "response": "\"That's why we priced it at $99/mo ($3.30/day)! Manually clicking 6 OTAs and neighbors takes 20+ minutes daily and misses wholesale rates on Vio/Agoda.\""
+    },
+    {
+     "objection": "\"Send it to my email first.\"",
+     "response": "\"Sending the live Freehand Miami vs Circa 39 Hotel & Palihouse Miami Beach sheet right now to events.miami@thefreehand.com. Let's run it free for 7 mornings \u2014 no card needed.\""
+    }
+   ],
+   "trial_close": "\"I'll turn on Freehand Miami's free 7-day 6:00 AM Rate Brief to events.miami@thefreehand.com. If it pays for itself week one, it's just $99/month month-to-month.\""
+  },
+  "sms_templates": [
+   {
+    "label": "SMS / WhatsApp #1 \u2014 Live Rate Proof + $99/mo Offer",
+    "text": "Hi Freehand Miami Team (Freehand Miami) \u2014 Jasmel here locally in Miami. Mid-Beach corridor live benchmark: $257/nt (Circa 39 Hotel: $242, Palihouse Miami Beach: $270). I track independent Mid-Beach hotels for $99/mo flat (first 7 mornings free). Reply YES for your 1-page sheet or STOP to opt out."
+   },
+   {
+    "label": "SMS / WhatsApp #2 \u2014 Comp-Set Move Alert",
+    "text": "Morning Freehand Miami Team \u2014 Circa 39 Hotel is live at $242/nt & Palihouse Miami Beach at $270/nt in Mid-Beach today. Happy to text your free 6 AM Freehand Miami rate brief for 7 days ($99/mo after if useful). Reply STOP to opt out."
+   }
+  ],
+  "instagram_dm": "Hey Freehand Miami team! Local Miami founder here \u2014 our scanner just checked Mid-Beach corridor live benchmark: $257/nt (Circa 39 Hotel: $242, Palihouse Miami Beach: $270). Can I send your GM our free 7-day 6 AM comp-set brief? ($99/mo flat if helpful).",
+  "linkedin_dm": "Hi Freehand Miami Team \u2014 I'm local here in North Miami and built a $99/mo flat daily rate & OTA parity brief for independent Mid-Beach hotels (Mid-Beach corridor live benchmark: $257/nt (Circa 39 Hotel: $242, Palihouse Miami Beach: $270)). Happy to send Freehand Miami's 1-page live scan sheet free!",
+  "emails": [
+   {
+    "step": "Touch 1 (Day 1 \u00b7 YC 3-Sentence Rule) \u2014 Casual Subject + Live Proof + 1-Line Ask",
+    "to": "events.miami@thefreehand.com",
+    "subject": "freehand miami vs circa 39 hotel rates",
+    "body": "Hi Freehand Miami Team,\n\nI live right here in North Miami and built a daily 6 AM rate & OTA undercut tracker for independent Mid-Beach hotels (Free $0 starter tier, or $99/mo flat with no contract).\n\nRight down the street in Mid-Beach, Circa 39 Hotel is quoting $242/nt and Palihouse Miami Beach is at $270/nt ($257/nt avg), while Freehand Miami showed no public OTA quote for Upcoming Stay.\n\nWant me to send you Freehand Miami's free 6 AM rate sheet tomorrow morning (or open Freehand Miami's private live demo panel at http://127.0.0.1:8317/portal?demo_hotel=56)?\n\nBest,\nJasmel Acosta\nHotel Rate Intelligence \u00b7 North Miami, FL (Reply STOP to opt out)"
+   },
+   {
+    "step": "Touch 2 (Day 4 \u00b7 YC Follow-Up #1) \u2014 Neighbor Rate Shift + 1-Line Ask",
+    "to": "events.miami@thefreehand.com",
+    "subject": "re: freehand miami vs circa 39 hotel rates",
+    "body": "Hi Freehand Miami Team,\n\nQuick follow-up from North Miami \u2014 Circa 39 Hotel ($242/nt) and Palihouse Miami Beach ($270/nt) just updated their Mid-Beach rates ahead of upcoming weekend compression.\n\nWe already unlocked a free ($0/mo) isolated rate portal for Freehand Miami so your desk doesn't spend 45+ hours a month checking OTAs by hand.\n\nShould I email over your free login link at http://127.0.0.1:8317/website?hotel_id=56#register, or reply YES and I'll send tomorrow's 6 AM sheet directly?\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
+   },
+   {
+    "step": "Touch 3 (Day 8 \u00b7 YC Follow-Up #2) \u2014 Compression Floor Check + Zero-Pressure Close",
+    "to": "events.miami@thefreehand.com",
+    "subject": "freehand miami weekend floor vs circa 39 hotel",
+    "body": "Hi Freehand Miami Team,\n\nLast quick note for now \u2014 we're tracking 49 Miami Beach & Biscayne hotels (including Avalon, Savoy, and Vagabond corridors) and Freehand Miami currently has an estimated +$226,700/yr parity & weekend ADR upside.\n\nIf you ever want to test the free ($0) daily comp-set tracker or the $99/mo flat plan, just reply 'SEND' anytime and I'll turn it on for Freehand Miami.\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
+   }
+  ],
+  "pricing_tiers": [
+   {
+    "id": "pulse",
+    "name": "Small Boutique Pulse",
+    "price_monthly": 99,
+    "setup_fee": 0,
+    "best_for": "Small independent hotels & motels (15-60 rooms) \u2014 $3.30/day",
+    "features": [
+     "Flat $99/mo (NO per-room fee \u2014 less than 1/3 of one room night)",
+     "10-neighbor hyper-local corridor comp set (North Beach, MiMo, Mid/South Beach)",
+     "Daily 6:00 AM Telegram & Email Rate + OTA Parity Brief",
+     "Live OTA Parity check across Booking.com, Agoda, Expedia, Vio.com",
+     "Month-to-month \u2014 zero annual contract or PMS integration required"
+    ]
+   },
+   {
+    "id": "pro",
+    "name": "Parity & Yield Pro",
+    "price_monthly": 199,
+    "setup_fee": 0,
+    "recommended": true,
+    "best_for": "Full-service boutiques (40-150 rooms) \u2014 Most Popular",
+    "features": [
+     "Full Greater Miami, North Beach, Sunny Isles, MiMo & South Beach matrix",
+     "Instant SMS/WhatsApp alert when Agoda, Vio, or Trip.com undercuts retail BAR",
+     "Reputation-vs-Price Positioning + Overnight Courtesy Call-Around Desk",
+     "Hard Rock Stadium, Art Basel, Boat Show & F1 Compression Radar",
+     "Live 24/7 Dashboard + Weekly 1-Page Owner/GM Printable Audit"
+    ]
+   },
+   {
+    "id": "portfolio",
+    "name": "Local Owner / Group Portfolio",
+    "price_monthly": 399,
+    "setup_fee": 0,
+    "best_for": "Multi-property owners & management groups (up to 5 hotels)",
+    "features": [
+     "Up to 5 properties across Miami, MiMo Biscayne, North Beach & South Beach",
+     "Multi-horizon rate shopping (7, 14, 30, 60 & 90 days out)",
+     "Direct CSV export for Cloudbeds, SynXis, Mews & Little Hotelier",
+     "Monthly in-person (North Miami / Miami Beach) or Zoom revenue review"
+    ]
+   }
+  ]
+ },
+ "57": {
+  "hotel": {
+   "id": 57,
+   "name": "Mr. C Miami - Coconut Grove",
+   "short_name": "Mr. C Miami - Coconut Grove",
+   "area": "Miami (Coconut Grove)",
+   "stars": 5.0,
+   "review_rating": 5.0,
+   "review_count": 0,
+   "est_rooms": 100,
+   "booking_engine": "SynXis / Cipriani",
+   "management_group": "Ignazio & Maggio Cipriani",
+   "website": "https://www.mrccoconutgrove.com/",
+   "website_status": "http_200",
+   "verify_url": null,
+   "primary_email": "info.grove@mrchotels.com",
+   "email_verified": false,
+   "primary_phone": "(305) 800-7672",
+   "primary_address": "Miami (Coconut Grove), FL",
+   "instagram": "@mrcmiamicoconutgrove",
+   "linkedin": null,
+   "target_role": "General Manager / Owner (Mr. C Miami - Coconut Grove)",
+   "target_person_name": null,
+   "target_person_title": "General Manager / Owner",
+   "target_person_verified": false,
+   "target_person_source": null,
+   "all_emails": [
+    "info.grove@mrchotels.com",
+    "reservations.coconutgrove@mrchotels.com",
+    "sales.grove@mrchotels.com"
+   ],
+   "all_phones": [
+    "(305) 800-7672",
+    "(786) 475-2170"
+   ]
+  },
+  "rate_intel": {
+   "has_live_rate": false,
+   "checkin": "Upcoming Stay",
+   "checkout": "Check-out",
+   "source": "no_live_quote",
+   "direct_bar": null,
+   "prev_bar": null,
+   "delta_pct": 0.0,
+   "lowest_ota_name": null,
+   "lowest_ota_price": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "comp_avg": 1365,
+   "vs_comp_diff": 0,
+   "suggested_rate_bump": 68,
+   "neighbors": [
+    {
+     "id": 17,
+     "name": "Faena Hotel Miami Beach",
+     "area": "Mid-Beach",
+     "stars": 5.0,
+     "est_rooms": 179,
+     "review_rating": 4.8,
+     "price": 2190,
+     "prev_price": 1680,
+     "delta_pct": 30.4
+    },
+    {
+     "id": 18,
+     "name": "Miami Beach EDITION",
+     "area": "Mid-Beach",
+     "stars": 5.0,
+     "est_rooms": 294,
+     "review_rating": 4.5,
+     "price": 794,
+     "prev_price": 954,
+     "delta_pct": -16.8
+    },
+    {
+     "id": 41,
+     "name": "1 Hotel South Beach",
+     "area": "South Beach",
+     "stars": 5.0,
+     "est_rooms": 425,
+     "review_rating": 4.7,
+     "price": 1112,
+     "prev_price": 982,
+     "delta_pct": 13.2
+    }
+   ]
+  },
+  "out_the_door": {
+   "est_resort_fee": 39,
+   "comp_avg_resort_fee": 38,
+   "tax_rate_pct": 14,
+   "direct_tax": 197,
+   "direct_out_the_door": 1601,
+   "ota_out_the_door": 1601,
+   "otd_gap": 0,
+   "fee_hook": "True Checkout Total is $1601/nt ($1365 BAR + ~$39 resort fee + $197 tax) vs $1601/nt on OTA."
+  },
+  "ai_brief": {
+   "model_used": "gemini-2.5-flash-lite (Hybrid Deterministic + Cached Engine)",
+   "cost_usd": 0.0,
+   "confidence_score": 93,
+   "headline": "YIELD EXPANSION READY: Mr. C Miami - Coconut Grove is in parity and priced $8/nt below Miami (Coconut Grove) comp ceiling",
+   "gm_executive_memo": "1) Parity Protected: Direct BAR ($1365/nt, $1601 out-the-door) is holding clean parity across OTAs. 2) Capture Neighbor Rate Lift: Faena Hotel Miami Beach is at $2190/nt (Miami (Coconut Grove) avg $1365/nt). Given your 5.0\u2605 guest score, nudge weekend BAR up by +$68/nt to capture +$578,200/yr without occupancy loss.",
+   "voice_note_15_sec": "Hey Mr. C Miami - Coconut Grove team, Jasmel here in Miami\u2014quick 15-second heads up for Upcoming Stay: your direct site is at $1365, OTA is showing $1365, and Faena Hotel Miami Beach next door is at $2190. I just printed your 1-page Miami (Coconut Grove) rate sheet\u2014want me to text it over?"
+  },
+  "memory": {
+   "hotel_id": 57,
+   "hotel_name": "Mr. C Miami - Coconut Grove",
+   "area": "Miami (Coconut Grove)",
+   "current_bar": null,
+   "prev_bar": null,
+   "delta_pct": 0.0,
+   "comp_avg_bar": 1068,
+   "recommended_bar": 1068,
+   "strategy_action": "NO LIVE QUOTE YET \u2014 RUN SCRAPE OR VERIFY XOTELO KEY",
+   "strategy_rationale": "Waiting for a live OTA quote before issuing a rate change recommendation.",
+   "occupancy": {
+    "est_occupancy_pct": 74,
+    "pricing_personality": "Awaiting Live Quote",
+    "pattern_code": "NO_LIVE_QUOTE",
+    "decision_logic": "No live OTA quote stored yet for this property/date.",
+    "band_position_pct": 50,
+    "price_min": 0,
+    "price_max": 0
+   },
+   "history_timeline": [],
+   "competitor_decisions": [
+    {
+     "hotel_id": 17,
+     "name": "Faena Hotel Miami Beach",
+     "area": "Mid-Beach",
+     "bar": 2190,
+     "prev_bar": 1680,
+     "delta_pct": 30.4,
+     "undercut_pct": 0.0,
+     "est_occupancy_pct": 87,
+     "personality": "Early Compression Yielder",
+     "decision_summary": "Rate rose +30.4% across live scans to $2190 (pressure index ~87%)."
+    },
+    {
+     "hotel_id": 18,
+     "name": "Miami Beach EDITION",
+     "area": "Mid-Beach",
+     "bar": 794,
+     "prev_bar": 954,
+     "delta_pct": -16.8,
+     "undercut_pct": 0.0,
+     "est_occupancy_pct": 46,
+     "personality": "Last-Minute Discounter",
+     "decision_summary": "Rate dropped -16.8% across live scans to $794 (pressure index ~46%)."
+    },
+    {
+     "hotel_id": 41,
+     "name": "1 Hotel South Beach",
+     "area": "South Beach",
+     "bar": 1112,
+     "prev_bar": 982,
+     "delta_pct": 13.2,
+     "undercut_pct": -10.3,
+     "est_occupancy_pct": 71,
+     "personality": "Passive Wholesale Leaker",
+     "decision_summary": "Live OTA undercut detected (-10.3% vs benchmark retail BAR $1112). Algorithmic pressure index ~71% (0 live channels reporting)."
+    },
+    {
+     "hotel_id": 10,
+     "name": "Arlo Wynwood Miami",
+     "area": "Miami (Wynwood / Downtown)",
+     "bar": 177,
+     "prev_bar": 186,
+     "delta_pct": -4.8,
+     "undercut_pct": -14.1,
+     "est_occupancy_pct": 52,
+     "personality": "Passive Wholesale Leaker",
+     "decision_summary": "Live OTA undercut detected (-14.1% vs benchmark retail BAR $177). Algorithmic pressure index ~52% (0 live channels reporting)."
+    }
+   ],
+   "memory_logs": []
+  },
+  "ai_models": [
+   {
+    "id": "gemini-2.5-flash-lite",
+    "name": "Gemini 2.5 Flash-Lite",
+    "provider": "Google AI Studio / Vertex",
+    "role": "Primary Daily Brief & Parity Note Generator (RECOMMENDED)",
+    "input_cost_1m": "$0.10",
+    "output_cost_1m": "$0.40",
+    "monthly_42_hotels_cost": "$0.00 (Free Tier) / $0.03 paid",
+    "latency": "320ms",
+    "margin_pct": "99.97%",
+    "recommended": true,
+    "why": "Lowest cost per token in 2026 with structured JSON adherence and 1,500 req/day free tier."
+   },
+   {
+    "id": "gemini-2.5-flash",
+    "name": "Gemini 2.5 Flash",
+    "provider": "Google AI Studio",
+    "role": "Custom GM Objection Rebuttals & Multi-Step Outbound Personalizer",
+    "input_cost_1m": "$0.30",
+    "output_cost_1m": "$2.50",
+    "monthly_42_hotels_cost": "$0.00 (Free Tier) / $0.14 paid",
+    "latency": "480ms",
+    "margin_pct": "99.85%",
+    "recommended": false,
+    "why": "Ideal balance of persuasive sales copywriting and sub-second speed for live phone/walk-in prep."
+   },
+   {
+    "id": "gemini-3-flash",
+    "name": "Gemini 3.x Flash",
+    "provider": "Google AI Studio",
+    "role": "Deep Portfolio Yield & Multi-Property Strategy",
+    "input_cost_1m": "$0.75",
+    "output_cost_1m": "$3.75",
+    "monthly_42_hotels_cost": "$0.32/mo",
+    "latency": "690ms",
+    "margin_pct": "99.65%",
+    "recommended": false,
+    "why": "Next-gen thinking model for $399/mo 5-hotel portfolio clients."
+   },
+   {
+    "id": "ollama/qwen2.5:7b",
+    "name": "Local Ollama (Qwen 2.5 7B / Llama 3.1 8B)",
+    "provider": "Local Windows GPU/CPU (localhost:11434)",
+    "role": "100% Offline Zero-Key Fallback",
+    "input_cost_1m": "$0.00",
+    "output_cost_1m": "$0.00",
+    "monthly_42_hotels_cost": "$0.00/mo",
+    "latency": "1.2s local",
+    "margin_pct": "100.0%",
+    "recommended": false,
+    "why": "Zero cloud dependency; runs locally on your machine with zero API keys."
+   }
+  ],
+  "action_recommendations": [
+   {
+    "title": "1. Protect Direct Parity & Capture Out-of-State Rate Checks",
+    "detail": "Monitor Booking.com, Agoda, Expedia, and Vio.com every morning at 6 AM so third-party wholesalers never quietly undercut your direct checkout.",
+    "impact": "Est. +$645,700/yr"
+   },
+   {
+    "title": "2. Reputation-vs-Comp Positioning (+$68/nt Weekend Opportunity)",
+    "detail": "Mr. C Miami - Coconut Grove carries a 5.0\u2605 review score while Faena Hotel Miami Beach is live at $2190/nt and Miami Beach EDITION is live at $794/nt (Comp Avg: $1365/nt).",
+    "impact": "Est. +$578,200/yr"
+   },
+   {
+    "title": "3. Lock In Upcoming Miami & Stadium Compression Floors",
+    "detail": "Raise minimum BAR floors ahead of Art Basel (Dec 3-6), Hard Rock Stadium weekends, and Miami Boat Show before OTAs sell cheap base rooms.",
+    "impact": "Peak Event Protection"
+   }
+  ],
+  "miami_events": [
+   {
+    "dates": "Nov 14-16, 2026",
+    "event": "Hard Rock Stadium & Autumn Weekend Compression",
+    "recommended_lift": "+18% to +25% BAR"
+   },
+   {
+    "dates": "Dec 3-6, 2026",
+    "event": "Art Basel Miami Beach & Miami Art Week (Peak Compression)",
+    "recommended_lift": "+65% to +140% BAR"
+   },
+   {
+    "dates": "Dec 30-Jan 2, 2027",
+    "event": "New Year's Eve & Orange Bowl Week",
+    "recommended_lift": "+50% to +95% BAR"
+   },
+   {
+    "dates": "Feb 11-15, 2027",
+    "event": "Discover Boating Miami International Boat Show",
+    "recommended_lift": "+40% to +75% BAR"
+   },
+   {
+    "dates": "Feb 18-21, 2027",
+    "event": "South Beach Wine & Food Festival (SOBEWFF)",
+    "recommended_lift": "+35% to +60% BAR"
+   }
+  ],
+  "local_routes": [
+   {
+    "route_id": "route_north_mimo",
+    "name": "Route 1: MiMo Biscayne Blvd & North Miami / 79th St Causeway (5-10 mins from North Miami)",
+    "best_hours": "Tue-Thu \u00b7 10:15 AM - 11:45 AM or 2:00 PM - 3:30 PM",
+    "corridor": "Biscayne Blvd (60th-75th St) -> 79th St Causeway -> Sunny Isles / Surfside",
+    "target_areas": [
+     "Miami (MiMo / Biscayne)",
+     "Sunny Isles / North Miami"
+    ],
+    "why_it_converts": "Owner-operators and GMs work directly on property. Handing them a 1-page live comp-set & OTA sheet converts at $99/mo."
+   },
+   {
+    "route_id": "route_north_beach",
+    "name": "Route 2: North Beach Collins & Harding Corridor (60th-75th St)",
+    "best_hours": "Tue-Thu \u00b7 10:30 AM - 12:00 PM",
+    "corridor": "7500 Collins Ave south to 6000 Collins Ave",
+    "target_areas": [
+     "North Beach"
+    ],
+    "why_it_converts": "Boutique beach & all-suite hotels competing directly for weekend family and stadium overflow."
+   },
+   {
+    "route_id": "route_mid_beach",
+    "name": "Route 3: Mid-Beach Collins & Indian Creek (29th-48th St)",
+    "best_hours": "Tue-Thu \u00b7 1:45 PM - 3:30 PM",
+    "corridor": "48th St south to 29th St along Collins & Indian Creek",
+    "target_areas": [
+     "Mid-Beach"
+    ],
+    "why_it_converts": "High-ADR boutiques sensitive to third-party Vio.com / Agoda wholesale undercuts."
+   },
+   {
+    "route_id": "route_south_beach",
+    "name": "Route 4: South Beach Art Deco Walk (Ocean Dr, Collins & Washington 4th-21st St)",
+    "best_hours": "Wed-Fri \u00b7 10:30 AM - 12:00 PM or 2:00 PM - 3:30 PM",
+    "corridor": "Park once at 12th St Garage \u2014 walk Ocean Dr & Collins Ave (15 properties in 6 blocks)",
+    "target_areas": [
+     "South Beach",
+     "Miami (Wynwood / Downtown)"
+    ],
+    "why_it_converts": "Highest density of independent 30-120 room hotels in South Florida."
+   }
+  ],
+  "roi_calculator": {
+   "est_rooms": 100,
+   "assumed_occupancy_pct": 72,
+   "annual_sold_nights": 26280,
+   "adr_lift_per_night": 55,
+   "annual_adr_upside": 578200,
+   "annual_commission_saved": 645700,
+   "total_annual_roi": 1223900,
+   "recommended_tier": "Small Boutique Pulse ($99/mo Flat)",
+   "monthly_investment": 99,
+   "daily_investment": 3.3,
+   "roi_multiple": 1030.2
+  },
+  "call_script": {
+   "target_hotel": "Mr. C Miami - Coconut Grove",
+   "dial_number": "(305) 800-7672",
+   "target_persona": "General Manager / Owner (Mr. C Miami - Coconut Grove)",
+   "target_person_verified": false,
+   "target_person_source": null,
+   "walk_in_script": "[Walk into Mr. C Miami - Coconut Grove at Miami (Coconut Grove), FL \u00b7 Target: General Manager / Owner (Mr. C Miami - Coconut Grove) (Ignazio & Maggio Cipriani)]\n\nYOU:\n\"Good morning! I'm Jasmel \u2014 I'm local right here in North Miami / Miami Beach and run our daily Miami Hotel Rate & Parity Brief. Look at this 1-page live scan sheet I printed for Mr. C Miami - Coconut Grove Team: Miami (Coconut Grove) corridor live benchmark: $1365/nt (Faena Hotel Miami Beach: $2190, Miami Beach EDITION: $794). Enterprise tools charge $500/month for this; we send independent Miami (Coconut Grove) hotels the daily 6 AM comp-set + OTA undercut brief for $99/month flat ($3.30/day, no contract). Can I send tomorrow's brief free for 7 mornings?\"",
+   "gatekeeper_bypass": "\"Hi there \u2014 good morning! Calling for the General Manager at Mr. C Miami - Coconut Grove. This is Jasmel locally here in Miami \u2014 not a guest booking call. Our live Miami (Coconut Grove) rate scanner pulled Miami (Coconut Grove) corridor live benchmark: $1365/nt (Faena Hotel Miami Beach: $2190, Miami Beach EDITION: $794), and I wanted to drop the 1-page comp-set & OTA check on Mr. C Miami - Coconut Grove Team's screen. Are they around, or what's the best email?\"",
+   "gm_opener_30_sec": "\"Hi Mr. C Miami - Coconut Grove Team, Jasmel here \u2014 local in North Miami / Miami Beach. Quick 25 seconds: Your Miami (Coconut Grove) corridor neighbors (Faena Hotel Miami Beach at $2190/nt and Miami Beach EDITION at $794/nt) currently average $1365/night in live OTA scans, while Mr. C Miami - Coconut Grove returned no public availability quote for Upcoming Stay. Big chains pay $500/month for software to watch this daily. We built a flat $99/month ($3.30/day) 6 AM brief specifically for independent Miami (Coconut Grove) hotels \u2014 no contract. Want me to send tomorrow's sheet free for 7 mornings so you can judge it yourself?\"",
+   "voice_ai_prompt": "You are Jasmel Acosta's local Miami hospitality assistant calling Mr. C Miami - Coconut Grove on (305) 800-7672. Ask politely for General Manager / Owner (Mr. C Miami - Coconut Grove). Share one verified live fact: Miami (Coconut Grove) corridor live benchmark: $1365/nt (Faena Hotel Miami Beach: $2190, Miami Beach EDITION: $794). Offer a 100% free 7-morning 6 AM rate & OTA parity email/WhatsApp brief ($99/mo flat if they keep it). Keep the call under 45 seconds.",
+   "discovery_questions": [
+    "1. \"Who currently checks Faena Hotel Miami Beach, Miami Beach EDITION, and Agoda/Booking.com rates at Mr. C Miami - Coconut Grove each morning?\"",
+    "2. \"Have you caught wholesalers or OTAs undercutting your SynXis / Cipriani direct rate on weekends?\"",
+    "3. \"At $99/mo flat (less than one third of a single room night, cancel anytime), would a 7-day free 6 AM brief save your team time?\""
+   ],
+   "objections": [
+    {
+     "objection": "\"We already use Cloudbeds / SynXis / our PMS.\"",
+     "response": "\"SynXis / Cipriani runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
+    },
+    {
+     "objection": "\"We're a small hotel, we check Booking.com manually.\"",
+     "response": "\"That's why we priced it at $99/mo ($3.30/day)! Manually clicking 6 OTAs and neighbors takes 20+ minutes daily and misses wholesale rates on Vio/Agoda.\""
+    },
+    {
+     "objection": "\"Send it to my email first.\"",
+     "response": "\"Sending the live Mr. C Miami - Coconut Grove vs Faena Hotel Miami Beach & Miami Beach EDITION sheet right now to info.grove@mrchotels.com. Let's run it free for 7 mornings \u2014 no card needed.\""
+    }
+   ],
+   "trial_close": "\"I'll turn on Mr. C Miami - Coconut Grove's free 7-day 6:00 AM Rate Brief to info.grove@mrchotels.com. If it pays for itself week one, it's just $99/month month-to-month.\""
+  },
+  "sms_templates": [
+   {
+    "label": "SMS / WhatsApp #1 \u2014 Live Rate Proof + $99/mo Offer",
+    "text": "Hi Mr. C Miami - Coconut Grove Team (Mr. C Miami - Coconut Grove) \u2014 Jasmel here locally in Miami. Miami (Coconut Grove) corridor live benchmark: $1365/nt (Faena Hotel Miami Beach: $2190, Miami Beach EDITION: $794). I track independent Miami (Coconut Grove) hotels for $99/mo flat (first 7 mornings free). "
+   },
+   {
+    "label": "SMS / WhatsApp #2 \u2014 Comp-Set Move Alert",
+    "text": "Morning Mr. C Miami - Coconut Grove Team \u2014 Faena Hotel Miami Beach is live at $2190/nt & Miami Beach EDITION at $794/nt in Miami (Coconut Grove) today. Happy to text your free 6 AM Mr. C Miami - Coconut Grove rate brief for 7 days ($99/mo after if useful). Reply STOP to opt out."
+   }
+  ],
+  "instagram_dm": "Hey Mr. C Miami - Coconut Grove team! Local Miami founder here \u2014 our scanner just checked Miami (Coconut Grove) corridor live benchmark: $1365/nt (Faena Hotel Miami Beach: $2190, Miami Beach EDITION: $794). Can I send your GM our free 7-day 6 AM comp-set brief? ($99/mo flat if helpful).",
+  "linkedin_dm": "Hi Mr. C Miami - Coconut Grove Team \u2014 I'm local here in North Miami and built a $99/mo flat daily rate & OTA parity brief for independent Miami (Coconut Grove) hotels (Miami (Coconut Grove) corridor live benchmark: $1365/nt (Faena Hotel Miami Beach: $2190, Miami Beach EDITION: $794)). Happy to send Mr. C Miami - Coconut Grove's 1-page live scan sheet free!",
+  "emails": [
+   {
+    "step": "Touch 1 (Day 1 \u00b7 YC 3-Sentence Rule) \u2014 Casual Subject + Live Proof + 1-Line Ask",
+    "to": "info.grove@mrchotels.com",
+    "subject": "mr. c miami - coconut grove vs faena hotel miami beach rates",
+    "body": "Hi Mr. C Miami - Coconut Grove Team,\n\nI live right here in North Miami and built a daily 6 AM rate & OTA undercut tracker for independent Miami (Coconut Grove) hotels (Free $0 starter tier, or $99/mo flat with no contract).\n\nRight down the street in Miami (Coconut Grove), Faena Hotel Miami Beach is quoting $2190/nt and Miami Beach EDITION is at $794/nt ($1365/nt avg), while Mr. C Miami - Coconut Grove showed no public OTA quote for Upcoming Stay.\n\nWant me to send you Mr. C Miami - Coconut Grove's free 6 AM rate sheet tomorrow morning (or open Mr. C Miami - Coconut Grove's private live demo panel at http://127.0.0.1:8317/portal?demo_hotel=57)?\n\nBest,\nJasmel Acosta\nHotel Rate Intelligence \u00b7 North Miami, FL (Reply STOP to opt out)"
+   },
+   {
+    "step": "Touch 2 (Day 4 \u00b7 YC Follow-Up #1) \u2014 Neighbor Rate Shift + 1-Line Ask",
+    "to": "info.grove@mrchotels.com",
+    "subject": "re: mr. c miami - coconut grove vs faena hotel miami beach rates",
+    "body": "Hi Mr. C Miami - Coconut Grove Team,\n\nQuick follow-up from North Miami \u2014 Faena Hotel Miami Beach ($2190/nt) and Miami Beach EDITION ($794/nt) just updated their Miami (Coconut Grove) rates ahead of upcoming weekend compression.\n\nWe already unlocked a free ($0/mo) isolated rate portal for Mr. C Miami - Coconut Grove so your desk doesn't spend 45+ hours a month checking OTAs by hand.\n\nShould I email over your free login link at http://127.0.0.1:8317/website?hotel_id=57#register, or reply YES and I'll send tomorrow's 6 AM sheet directly?\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
+   },
+   {
+    "step": "Touch 3 (Day 8 \u00b7 YC Follow-Up #2) \u2014 Compression Floor Check + Zero-Pressure Close",
+    "to": "info.grove@mrchotels.com",
+    "subject": "mr. c miami - coconut grove weekend floor vs faena hotel miami beach",
+    "body": "Hi Mr. C Miami - Coconut Grove Team,\n\nLast quick note for now \u2014 we're tracking 49 Miami Beach & Biscayne hotels (including Avalon, Savoy, and Vagabond corridors) and Mr. C Miami - Coconut Grove currently has an estimated +$1,223,900/yr parity & weekend ADR upside.\n\nIf you ever want to test the free ($0) daily comp-set tracker or the $99/mo flat plan, just reply 'SEND' anytime and I'll turn it on for Mr. C Miami - Coconut Grove.\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
+   }
+  ],
+  "pricing_tiers": [
+   {
+    "id": "pulse",
+    "name": "Small Boutique Pulse",
+    "price_monthly": 99,
+    "setup_fee": 0,
+    "best_for": "Small independent hotels & motels (15-60 rooms) \u2014 $3.30/day",
+    "features": [
+     "Flat $99/mo (NO per-room fee \u2014 less than 1/3 of one room night)",
+     "10-neighbor hyper-local corridor comp set (North Beach, MiMo, Mid/South Beach)",
+     "Daily 6:00 AM Telegram & Email Rate + OTA Parity Brief",
+     "Live OTA Parity check across Booking.com, Agoda, Expedia, Vio.com",
+     "Month-to-month \u2014 zero annual contract or PMS integration required"
+    ]
+   },
+   {
+    "id": "pro",
+    "name": "Parity & Yield Pro",
+    "price_monthly": 199,
+    "setup_fee": 0,
+    "recommended": true,
+    "best_for": "Full-service boutiques (40-150 rooms) \u2014 Most Popular",
+    "features": [
+     "Full Greater Miami, North Beach, Sunny Isles, MiMo & South Beach matrix",
+     "Instant SMS/WhatsApp alert when Agoda, Vio, or Trip.com undercuts retail BAR",
+     "Reputation-vs-Price Positioning + Overnight Courtesy Call-Around Desk",
+     "Hard Rock Stadium, Art Basel, Boat Show & F1 Compression Radar",
+     "Live 24/7 Dashboard + Weekly 1-Page Owner/GM Printable Audit"
+    ]
+   },
+   {
+    "id": "portfolio",
+    "name": "Local Owner / Group Portfolio",
+    "price_monthly": 399,
+    "setup_fee": 0,
+    "best_for": "Multi-property owners & management groups (up to 5 hotels)",
+    "features": [
+     "Up to 5 properties across Miami, MiMo Biscayne, North Beach & South Beach",
+     "Multi-horizon rate shopping (7, 14, 30, 60 & 90 days out)",
+     "Direct CSV export for Cloudbeds, SynXis, Mews & Little Hotelier",
+     "Monthly in-person (North Miami / Miami Beach) or Zoom revenue review"
+    ]
+   }
+  ]
+ },
+ "58": {
+  "hotel": {
+   "id": 58,
+   "name": "Marseilles Hotel South Beach",
+   "short_name": "Marseilles Hotel South Beach",
+   "area": "South Beach",
+   "stars": 4.0,
+   "review_rating": 4.0,
+   "review_count": 0,
+   "est_rooms": 112,
+   "booking_engine": "Direct / SynXis",
+   "management_group": "Independent Boutique",
+   "website": "https://www.marseilleshotel.com/",
+   "website_status": "http_200",
+   "verify_url": null,
+   "primary_email": "events@gomiamibeach.com",
+   "email_verified": false,
+   "primary_phone": "(305) 538-5711",
+   "primary_address": "South Beach, FL",
+   "instagram": "@marseilles_hotel",
+   "linkedin": null,
+   "target_role": "General Manager / Owner (Marseilles Hotel South Beach)",
+   "target_person_name": null,
+   "target_person_title": "General Manager / Owner",
+   "target_person_verified": false,
+   "target_person_source": null,
+   "all_emails": [
+    "events@gomiamibeach.com",
+    "info@marseilleshotel.com",
+    "reservations@marseilleshotel.com"
+   ],
+   "all_phones": [
+    "(305) 538-5711",
+    "(305) 673-1006"
+   ]
+  },
+  "rate_intel": {
+   "has_live_rate": false,
+   "checkin": "Upcoming Stay",
+   "checkout": "Check-out",
+   "source": "no_live_quote",
+   "direct_bar": null,
+   "prev_bar": null,
+   "delta_pct": 0.0,
+   "lowest_ota_name": null,
+   "lowest_ota_price": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "comp_avg": 212,
+   "vs_comp_diff": 0,
+   "suggested_rate_bump": 12,
+   "neighbors": [
+    {
+     "id": 34,
+     "name": "The Plymouth South Beach",
+     "area": "South Beach",
+     "stars": 4.0,
+     "est_rooms": 110,
+     "review_rating": 4.3,
+     "price": 155,
+     "prev_price": 256,
+     "delta_pct": -39.5
+    },
+    {
+     "id": 33,
+     "name": "The Sagamore Hotel South Beach",
+     "area": "South Beach",
+     "stars": 4.0,
+     "est_rooms": 101,
+     "review_rating": 4.3,
+     "price": 259,
+     "prev_price": 372,
+     "delta_pct": -30.4
+    },
+    {
+     "id": 31,
+     "name": "Hotel Victor South Beach",
+     "area": "South Beach",
+     "stars": 4.0,
+     "est_rooms": 91,
+     "review_rating": 4.4,
+     "price": 222,
+     "prev_price": 530,
+     "delta_pct": -58.1
+    }
+   ]
+  },
+  "out_the_door": {
+   "est_resort_fee": 39,
+   "comp_avg_resort_fee": 38,
+   "tax_rate_pct": 14,
+   "direct_tax": 35,
+   "direct_out_the_door": 286,
+   "ota_out_the_door": 286,
+   "otd_gap": 0,
+   "fee_hook": "True Checkout Total is $286/nt ($212 BAR + ~$39 resort fee + $35 tax) vs $286/nt on OTA."
+  },
+  "ai_brief": {
+   "model_used": "gemini-2.5-flash-lite (Hybrid Deterministic + Cached Engine)",
+   "cost_usd": 0.0,
+   "confidence_score": 93,
+   "headline": "YIELD EXPANSION READY: Marseilles Hotel South Beach is in parity and priced $8/nt below South Beach comp ceiling",
+   "gm_executive_memo": "1) Parity Protected: Direct BAR ($212/nt, $286 out-the-door) is holding clean parity across OTAs. 2) Capture Neighbor Rate Lift: The Plymouth South Beach is at $155/nt (South Beach avg $212/nt). Given your 4.0\u2605 guest score, nudge weekend BAR up by +$12/nt to capture +$94,200/yr without occupancy loss.",
+   "voice_note_15_sec": "Hey Marseilles Hotel South Beach team, Jasmel here in Miami\u2014quick 15-second heads up for Upcoming Stay: your direct site is at $212, OTA is showing $212, and The Plymouth South Beach next door is at $155. I just printed your 1-page South Beach rate sheet\u2014want me to text it over?"
+  },
+  "memory": {
+   "hotel_id": 58,
+   "hotel_name": "Marseilles Hotel South Beach",
+   "area": "South Beach",
+   "current_bar": null,
+   "prev_bar": null,
+   "delta_pct": 0.0,
+   "comp_avg_bar": 236,
+   "recommended_bar": 236,
+   "strategy_action": "NO LIVE QUOTE YET \u2014 RUN SCRAPE OR VERIFY XOTELO KEY",
+   "strategy_rationale": "Waiting for a live OTA quote before issuing a rate change recommendation.",
+   "occupancy": {
+    "est_occupancy_pct": 74,
+    "pricing_personality": "Awaiting Live Quote",
+    "pattern_code": "NO_LIVE_QUOTE",
+    "decision_logic": "No live OTA quote stored yet for this property/date.",
+    "band_position_pct": 50,
+    "price_min": 0,
+    "price_max": 0
+   },
+   "history_timeline": [],
+   "competitor_decisions": [
+    {
+     "hotel_id": 21,
+     "name": "Pelican Hotel",
+     "area": "South Beach",
+     "bar": 245,
+     "prev_bar": 288,
+     "delta_pct": -14.9,
+     "undercut_pct": 0.0,
+     "est_occupancy_pct": 50,
+     "personality": "Last-Minute Discounter",
+     "decision_summary": "Rate dropped -14.9% across live scans to $245 (pressure index ~50%)."
+    },
+    {
+     "hotel_id": 25,
+     "name": "Beacon South Beach Hotel",
+     "area": "South Beach",
+     "bar": 190,
+     "prev_bar": 123,
+     "delta_pct": 54.5,
+     "undercut_pct": -45.8,
+     "est_occupancy_pct": 76,
+     "personality": "Passive Wholesale Leaker",
+     "decision_summary": "Live OTA undercut detected (-45.8% vs benchmark retail BAR $190). Algorithmic pressure index ~76% (0 live channels reporting)."
+    },
+    {
+     "hotel_id": 27,
+     "name": "The Marlin Hotel",
+     "area": "South Beach",
+     "bar": 322,
+     "prev_bar": 189,
+     "delta_pct": 70.4,
+     "undercut_pct": -30.7,
+     "est_occupancy_pct": 81,
+     "personality": "Passive Wholesale Leaker",
+     "decision_summary": "Live OTA undercut detected (-30.7% vs benchmark retail BAR $322). Algorithmic pressure index ~81% (0 live channels reporting)."
+    },
+    {
+     "hotel_id": 30,
+     "name": "The Savoy Hotel & Beach Club",
+     "area": "South Beach",
+     "bar": 185,
+     "prev_bar": 305,
+     "delta_pct": -39.3,
+     "undercut_pct": -8.1,
+     "est_occupancy_pct": 44,
+     "personality": "Passive Wholesale Leaker",
+     "decision_summary": "Live OTA undercut detected (-8.1% vs benchmark retail BAR $185). Algorithmic pressure index ~44% (0 live channels reporting)."
+    }
+   ],
+   "memory_logs": []
+  },
+  "ai_models": [
+   {
+    "id": "gemini-2.5-flash-lite",
+    "name": "Gemini 2.5 Flash-Lite",
+    "provider": "Google AI Studio / Vertex",
+    "role": "Primary Daily Brief & Parity Note Generator (RECOMMENDED)",
+    "input_cost_1m": "$0.10",
+    "output_cost_1m": "$0.40",
+    "monthly_42_hotels_cost": "$0.00 (Free Tier) / $0.03 paid",
+    "latency": "320ms",
+    "margin_pct": "99.97%",
+    "recommended": true,
+    "why": "Lowest cost per token in 2026 with structured JSON adherence and 1,500 req/day free tier."
+   },
+   {
+    "id": "gemini-2.5-flash",
+    "name": "Gemini 2.5 Flash",
+    "provider": "Google AI Studio",
+    "role": "Custom GM Objection Rebuttals & Multi-Step Outbound Personalizer",
+    "input_cost_1m": "$0.30",
+    "output_cost_1m": "$2.50",
+    "monthly_42_hotels_cost": "$0.00 (Free Tier) / $0.14 paid",
+    "latency": "480ms",
+    "margin_pct": "99.85%",
+    "recommended": false,
+    "why": "Ideal balance of persuasive sales copywriting and sub-second speed for live phone/walk-in prep."
+   },
+   {
+    "id": "gemini-3-flash",
+    "name": "Gemini 3.x Flash",
+    "provider": "Google AI Studio",
+    "role": "Deep Portfolio Yield & Multi-Property Strategy",
+    "input_cost_1m": "$0.75",
+    "output_cost_1m": "$3.75",
+    "monthly_42_hotels_cost": "$0.32/mo",
+    "latency": "690ms",
+    "margin_pct": "99.65%",
+    "recommended": false,
+    "why": "Next-gen thinking model for $399/mo 5-hotel portfolio clients."
+   },
+   {
+    "id": "ollama/qwen2.5:7b",
+    "name": "Local Ollama (Qwen 2.5 7B / Llama 3.1 8B)",
+    "provider": "Local Windows GPU/CPU (localhost:11434)",
+    "role": "100% Offline Zero-Key Fallback",
+    "input_cost_1m": "$0.00",
+    "output_cost_1m": "$0.00",
+    "monthly_42_hotels_cost": "$0.00/mo",
+    "latency": "1.2s local",
+    "margin_pct": "100.0%",
+    "recommended": false,
+    "why": "Zero cloud dependency; runs locally on your machine with zero API keys."
+   }
+  ],
+  "action_recommendations": [
+   {
+    "title": "1. Protect Direct Parity & Capture Out-of-State Rate Checks",
+    "detail": "Monitor Booking.com, Agoda, Expedia, and Vio.com every morning at 6 AM so third-party wholesalers never quietly undercut your direct checkout.",
+    "impact": "Est. +$112,300/yr"
+   },
+   {
+    "title": "2. Reputation-vs-Comp Positioning (+$12/nt Weekend Opportunity)",
+    "detail": "Marseilles Hotel South Beach carries a 4.0\u2605 review score while The Plymouth South Beach is live at $155/nt and The Sagamore Hotel South Beach is live at $259/nt (Comp Avg: $212/nt).",
+    "impact": "Est. +$94,200/yr"
+   },
+   {
+    "title": "3. Lock In Upcoming Miami & Stadium Compression Floors",
+    "detail": "Raise minimum BAR floors ahead of Art Basel (Dec 3-6), Hard Rock Stadium weekends, and Miami Boat Show before OTAs sell cheap base rooms.",
+    "impact": "Peak Event Protection"
+   }
+  ],
+  "miami_events": [
+   {
+    "dates": "Nov 14-16, 2026",
+    "event": "Hard Rock Stadium & Autumn Weekend Compression",
+    "recommended_lift": "+18% to +25% BAR"
+   },
+   {
+    "dates": "Dec 3-6, 2026",
+    "event": "Art Basel Miami Beach & Miami Art Week (Peak Compression)",
+    "recommended_lift": "+65% to +140% BAR"
+   },
+   {
+    "dates": "Dec 30-Jan 2, 2027",
+    "event": "New Year's Eve & Orange Bowl Week",
+    "recommended_lift": "+50% to +95% BAR"
+   },
+   {
+    "dates": "Feb 11-15, 2027",
+    "event": "Discover Boating Miami International Boat Show",
+    "recommended_lift": "+40% to +75% BAR"
+   },
+   {
+    "dates": "Feb 18-21, 2027",
+    "event": "South Beach Wine & Food Festival (SOBEWFF)",
+    "recommended_lift": "+35% to +60% BAR"
+   }
+  ],
+  "local_routes": [
+   {
+    "route_id": "route_north_mimo",
+    "name": "Route 1: MiMo Biscayne Blvd & North Miami / 79th St Causeway (5-10 mins from North Miami)",
+    "best_hours": "Tue-Thu \u00b7 10:15 AM - 11:45 AM or 2:00 PM - 3:30 PM",
+    "corridor": "Biscayne Blvd (60th-75th St) -> 79th St Causeway -> Sunny Isles / Surfside",
+    "target_areas": [
+     "Miami (MiMo / Biscayne)",
+     "Sunny Isles / North Miami"
+    ],
+    "why_it_converts": "Owner-operators and GMs work directly on property. Handing them a 1-page live comp-set & OTA sheet converts at $99/mo."
+   },
+   {
+    "route_id": "route_north_beach",
+    "name": "Route 2: North Beach Collins & Harding Corridor (60th-75th St)",
+    "best_hours": "Tue-Thu \u00b7 10:30 AM - 12:00 PM",
+    "corridor": "7500 Collins Ave south to 6000 Collins Ave",
+    "target_areas": [
+     "North Beach"
+    ],
+    "why_it_converts": "Boutique beach & all-suite hotels competing directly for weekend family and stadium overflow."
+   },
+   {
+    "route_id": "route_mid_beach",
+    "name": "Route 3: Mid-Beach Collins & Indian Creek (29th-48th St)",
+    "best_hours": "Tue-Thu \u00b7 1:45 PM - 3:30 PM",
+    "corridor": "48th St south to 29th St along Collins & Indian Creek",
+    "target_areas": [
+     "Mid-Beach"
+    ],
+    "why_it_converts": "High-ADR boutiques sensitive to third-party Vio.com / Agoda wholesale undercuts."
+   },
+   {
+    "route_id": "route_south_beach",
+    "name": "Route 4: South Beach Art Deco Walk (Ocean Dr, Collins & Washington 4th-21st St)",
+    "best_hours": "Wed-Fri \u00b7 10:30 AM - 12:00 PM or 2:00 PM - 3:30 PM",
+    "corridor": "Park once at 12th St Garage \u2014 walk Ocean Dr & Collins Ave (15 properties in 6 blocks)",
+    "target_areas": [
+     "South Beach",
+     "Miami (Wynwood / Downtown)"
+    ],
+    "why_it_converts": "Highest density of independent 30-120 room hotels in South Florida."
+   }
+  ],
+  "roi_calculator": {
+   "est_rooms": 112,
+   "assumed_occupancy_pct": 72,
+   "annual_sold_nights": 29434,
+   "adr_lift_per_night": 8,
+   "annual_adr_upside": 94200,
+   "annual_commission_saved": 112300,
+   "total_annual_roi": 206500,
+   "recommended_tier": "Small Boutique Pulse ($99/mo Flat)",
+   "monthly_investment": 99,
+   "daily_investment": 3.3,
+   "roi_multiple": 173.8
+  },
+  "call_script": {
+   "target_hotel": "Marseilles Hotel South Beach",
+   "dial_number": "(305) 538-5711",
+   "target_persona": "General Manager / Owner (Marseilles Hotel South Beach)",
+   "target_person_verified": false,
+   "target_person_source": null,
+   "walk_in_script": "[Walk into Marseilles Hotel South Beach at South Beach, FL \u00b7 Target: General Manager / Owner (Marseilles Hotel South Beach) (Independent Boutique)]\n\nYOU:\n\"Good morning! I'm Jasmel \u2014 I'm local right here in North Miami / Miami Beach and run our daily Miami Hotel Rate & Parity Brief. Look at this 1-page live scan sheet I printed for Marseilles Hotel South Beach Team: South Beach corridor live benchmark: $212/nt (The Plymouth South Beach: $155, The Sagamore Hotel South Beach: $259). Enterprise tools charge $500/month for this; we send independent South Beach hotels the daily 6 AM comp-set + OTA undercut brief for $99/month flat ($3.30/day, no contract). Can I send tomorrow's brief free for 7 mornings?\"",
+   "gatekeeper_bypass": "\"Hi there \u2014 good morning! Calling for the General Manager at Marseilles Hotel South Beach. This is Jasmel locally here in Miami \u2014 not a guest booking call. Our live South Beach rate scanner pulled South Beach corridor live benchmark: $212/nt (The Plymouth South Beach: $155, The Sagamore Hotel South Beach: $259), and I wanted to drop the 1-page comp-set & OTA check on Marseilles Hotel South Beach Team's screen. Are they around, or what's the best email?\"",
+   "gm_opener_30_sec": "\"Hi Marseilles Hotel South Beach Team, Jasmel here \u2014 local in North Miami / Miami Beach. Quick 25 seconds: Your South Beach corridor neighbors (The Plymouth South Beach at $155/nt and The Sagamore Hotel South Beach at $259/nt) currently average $212/night in live OTA scans, while Marseilles Hotel South Beach returned no public availability quote for Upcoming Stay. Big chains pay $500/month for software to watch this daily. We built a flat $99/month ($3.30/day) 6 AM brief specifically for independent South Beach hotels \u2014 no contract. Want me to send tomorrow's sheet free for 7 mornings so you can judge it yourself?\"",
+   "voice_ai_prompt": "You are Jasmel Acosta's local Miami hospitality assistant calling Marseilles Hotel South Beach on (305) 538-5711. Ask politely for General Manager / Owner (Marseilles Hotel South Beach). Share one verified live fact: South Beach corridor live benchmark: $212/nt (The Plymouth South Beach: $155, The Sagamore Hotel South Beach: $259). Offer a 100% free 7-morning 6 AM rate & OTA parity email/WhatsApp brief ($99/mo flat if they keep it). Keep the call under 45 seconds.",
+   "discovery_questions": [
+    "1. \"Who currently checks The Plymouth South Beach, The Sagamore Hotel South Beach, and Agoda/Booking.com rates at Marseilles Hotel South Beach each morning?\"",
+    "2. \"Have you caught wholesalers or OTAs undercutting your Direct / SynXis direct rate on weekends?\"",
+    "3. \"At $99/mo flat (less than one third of a single room night, cancel anytime), would a 7-day free 6 AM brief save your team time?\""
+   ],
+   "objections": [
+    {
+     "objection": "\"We already use Cloudbeds / SynXis / our PMS.\"",
+     "response": "\"Direct / SynXis runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
+    },
+    {
+     "objection": "\"We're a small hotel, we check Booking.com manually.\"",
+     "response": "\"That's why we priced it at $99/mo ($3.30/day)! Manually clicking 6 OTAs and neighbors takes 20+ minutes daily and misses wholesale rates on Vio/Agoda.\""
+    },
+    {
+     "objection": "\"Send it to my email first.\"",
+     "response": "\"Sending the live Marseilles Hotel South Beach vs The Plymouth South Beach & The Sagamore Hotel South Beach sheet right now to events@gomiamibeach.com. Let's run it free for 7 mornings \u2014 no card needed.\""
+    }
+   ],
+   "trial_close": "\"I'll turn on Marseilles Hotel South Beach's free 7-day 6:00 AM Rate Brief to events@gomiamibeach.com. If it pays for itself week one, it's just $99/month month-to-month.\""
+  },
+  "sms_templates": [
+   {
+    "label": "SMS / WhatsApp #1 \u2014 Live Rate Proof + $99/mo Offer",
+    "text": "Hi Marseilles Hotel South Beach Team (Marseilles Hotel South Beach) \u2014 Jasmel here locally in Miami. South Beach corridor live benchmark: $212/nt (The Plymouth South Beach: $155, The Sagamore Hotel South Beach: $259). I track independent South Beach hotels for $99/mo flat (first 7 mornings free). Reply YE"
+   },
+   {
+    "label": "SMS / WhatsApp #2 \u2014 Comp-Set Move Alert",
+    "text": "Morning Marseilles Hotel South Beach Team \u2014 The Plymouth South Beach is live at $155/nt & The Sagamore Hotel South Beach at $259/nt in South Beach today. Happy to text your free 6 AM Marseilles Hotel South Beach rate brief for 7 days ($99/mo after if useful). Reply STOP to opt out."
+   }
+  ],
+  "instagram_dm": "Hey Marseilles Hotel South Beach team! Local Miami founder here \u2014 our scanner just checked South Beach corridor live benchmark: $212/nt (The Plymouth South Beach: $155, The Sagamore Hotel South Beach: $259). Can I send your GM our free 7-day 6 AM comp-set brief? ($99/mo flat if helpful).",
+  "linkedin_dm": "Hi Marseilles Hotel South Beach Team \u2014 I'm local here in North Miami and built a $99/mo flat daily rate & OTA parity brief for independent South Beach hotels (South Beach corridor live benchmark: $212/nt (The Plymouth South Beach: $155, The Sagamore Hotel South Beach: $259)). Happy to send Marseilles Hotel South Beach's 1-page live scan sheet free!",
+  "emails": [
+   {
+    "step": "Touch 1 (Day 1 \u00b7 YC 3-Sentence Rule) \u2014 Casual Subject + Live Proof + 1-Line Ask",
+    "to": "events@gomiamibeach.com",
+    "subject": "marseilles hotel south beach vs the plymouth south beach rates",
+    "body": "Hi Marseilles Hotel South Beach Team,\n\nI live right here in North Miami and built a daily 6 AM rate & OTA undercut tracker for independent South Beach hotels (Free $0 starter tier, or $99/mo flat with no contract).\n\nRight down the street in South Beach, The Plymouth South Beach is quoting $155/nt and The Sagamore Hotel South Beach is at $259/nt ($212/nt avg), while Marseilles Hotel South Beach showed no public OTA quote for Upcoming Stay.\n\nWant me to send you Marseilles Hotel South Beach's free 6 AM rate sheet tomorrow morning (or open Marseilles Hotel South Beach's private live demo panel at http://127.0.0.1:8317/portal?demo_hotel=58)?\n\nBest,\nJasmel Acosta\nHotel Rate Intelligence \u00b7 North Miami, FL (Reply STOP to opt out)"
+   },
+   {
+    "step": "Touch 2 (Day 4 \u00b7 YC Follow-Up #1) \u2014 Neighbor Rate Shift + 1-Line Ask",
+    "to": "events@gomiamibeach.com",
+    "subject": "re: marseilles hotel south beach vs the plymouth south beach rates",
+    "body": "Hi Marseilles Hotel South Beach Team,\n\nQuick follow-up from North Miami \u2014 The Plymouth South Beach ($155/nt) and The Sagamore Hotel South Beach ($259/nt) just updated their South Beach rates ahead of upcoming weekend compression.\n\nWe already unlocked a free ($0/mo) isolated rate portal for Marseilles Hotel South Beach so your desk doesn't spend 45+ hours a month checking OTAs by hand.\n\nShould I email over your free login link at http://127.0.0.1:8317/website?hotel_id=58#register, or reply YES and I'll send tomorrow's 6 AM sheet directly?\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
+   },
+   {
+    "step": "Touch 3 (Day 8 \u00b7 YC Follow-Up #2) \u2014 Compression Floor Check + Zero-Pressure Close",
+    "to": "events@gomiamibeach.com",
+    "subject": "marseilles hotel south beach weekend floor vs the plymouth south beach",
+    "body": "Hi Marseilles Hotel South Beach Team,\n\nLast quick note for now \u2014 we're tracking 49 Miami Beach & Biscayne hotels (including Avalon, Savoy, and Vagabond corridors) and Marseilles Hotel South Beach currently has an estimated +$206,500/yr parity & weekend ADR upside.\n\nIf you ever want to test the free ($0) daily comp-set tracker or the $99/mo flat plan, just reply 'SEND' anytime and I'll turn it on for Marseilles Hotel South Beach.\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
+   }
+  ],
+  "pricing_tiers": [
+   {
+    "id": "pulse",
+    "name": "Small Boutique Pulse",
+    "price_monthly": 99,
+    "setup_fee": 0,
+    "best_for": "Small independent hotels & motels (15-60 rooms) \u2014 $3.30/day",
+    "features": [
+     "Flat $99/mo (NO per-room fee \u2014 less than 1/3 of one room night)",
+     "10-neighbor hyper-local corridor comp set (North Beach, MiMo, Mid/South Beach)",
+     "Daily 6:00 AM Telegram & Email Rate + OTA Parity Brief",
+     "Live OTA Parity check across Booking.com, Agoda, Expedia, Vio.com",
+     "Month-to-month \u2014 zero annual contract or PMS integration required"
+    ]
+   },
+   {
+    "id": "pro",
+    "name": "Parity & Yield Pro",
+    "price_monthly": 199,
+    "setup_fee": 0,
+    "recommended": true,
+    "best_for": "Full-service boutiques (40-150 rooms) \u2014 Most Popular",
+    "features": [
+     "Full Greater Miami, North Beach, Sunny Isles, MiMo & South Beach matrix",
+     "Instant SMS/WhatsApp alert when Agoda, Vio, or Trip.com undercuts retail BAR",
+     "Reputation-vs-Price Positioning + Overnight Courtesy Call-Around Desk",
+     "Hard Rock Stadium, Art Basel, Boat Show & F1 Compression Radar",
+     "Live 24/7 Dashboard + Weekly 1-Page Owner/GM Printable Audit"
+    ]
+   },
+   {
+    "id": "portfolio",
+    "name": "Local Owner / Group Portfolio",
+    "price_monthly": 399,
+    "setup_fee": 0,
+    "best_for": "Multi-property owners & management groups (up to 5 hotels)",
+    "features": [
+     "Up to 5 properties across Miami, MiMo Biscayne, North Beach & South Beach",
+     "Multi-horizon rate shopping (7, 14, 30, 60 & 90 days out)",
+     "Direct CSV export for Cloudbeds, SynXis, Mews & Little Hotelier",
+     "Monthly in-person (North Miami / Miami Beach) or Zoom revenue review"
+    ]
+   }
+  ]
+ },
+ "59": {
+  "hotel": {
+   "id": 59,
+   "name": "The Elser Hotel Miami",
+   "short_name": "The Elser Hotel Miami",
+   "area": "Miami (Wynwood / Downtown)",
+   "stars": 4.5,
+   "review_rating": 4.5,
+   "review_count": 0,
+   "est_rooms": 646,
+   "booking_engine": "SynXis / Highgate",
+   "management_group": "Highgate / PMG",
+   "website": "https://www.theelserhotel.com/",
+   "website_status": "http_200",
+   "verify_url": null,
+   "primary_email": "concierge@theelserhotel.com",
+   "email_verified": false,
+   "primary_phone": "(786) 472-1000",
+   "primary_address": "Miami (Wynwood / Downtown), FL",
+   "instagram": "@theelserhotelmiami",
+   "linkedin": null,
+   "target_role": "General Manager / Owner (The Elser Hotel Miami)",
+   "target_person_name": null,
+   "target_person_title": "General Manager / Owner",
+   "target_person_verified": false,
+   "target_person_source": null,
+   "all_emails": [
+    "concierge@theelserhotel.com",
+    "reservations@theelserhotel.com",
+    "sales@theelserhotel.com"
+   ],
+   "all_phones": [
+    "(786) 472-1000"
+   ]
+  },
+  "rate_intel": {
+   "has_live_rate": false,
+   "checkin": "Upcoming Stay",
+   "checkout": "Check-out",
+   "source": "no_live_quote",
+   "direct_bar": null,
+   "prev_bar": null,
+   "delta_pct": 0.0,
+   "lowest_ota_name": null,
+   "lowest_ota_price": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "comp_avg": 374,
+   "vs_comp_diff": 0,
+   "suggested_rate_bump": 19,
+   "neighbors": [
+    {
+     "id": 51,
+     "name": "The Biltmore Hotel Miami Coral Gables",
+     "area": "Miami (Wynwood / Downtown)",
+     "stars": 4.5,
+     "est_rooms": 271,
+     "review_rating": null,
+     "price": 442,
+     "prev_price": 442,
+     "delta_pct": 0.0
+    },
+    {
+     "id": 10,
+     "name": "Arlo Wynwood Miami",
+     "area": "Miami (Wynwood / Downtown)",
+     "stars": 4.5,
+     "est_rooms": 217,
+     "review_rating": 4.6,
+     "price": 177,
+     "prev_price": 186,
+     "delta_pct": -4.8
+    },
+    {
+     "id": 49,
+     "name": "Mayfair House Hotel & Garden",
+     "area": "Miami (Wynwood / Downtown)",
+     "stars": 4.5,
+     "est_rooms": 179,
+     "review_rating": 4.6,
+     "price": 504,
+     "prev_price": 381,
+     "delta_pct": 32.3
+    }
+   ]
+  },
+  "out_the_door": {
+   "est_resort_fee": 32,
+   "comp_avg_resort_fee": 30,
+   "tax_rate_pct": 13,
+   "direct_tax": 53,
+   "direct_out_the_door": 459,
+   "ota_out_the_door": 459,
+   "otd_gap": 0,
+   "fee_hook": "True Checkout Total is $459/nt ($374 BAR + ~$32 resort fee + $53 tax) vs $459/nt on OTA."
+  },
+  "ai_brief": {
+   "model_used": "gemini-2.5-flash-lite (Hybrid Deterministic + Cached Engine)",
+   "cost_usd": 0.0,
+   "confidence_score": 93,
+   "headline": "YIELD EXPANSION READY: The Elser Hotel Miami is in parity and priced $8/nt below Miami (Wynwood / Downtown) comp ceiling",
+   "gm_executive_memo": "1) Parity Protected: Direct BAR ($374/nt, $459 out-the-door) is holding clean parity across OTAs. 2) Capture Neighbor Rate Lift: The Biltmore Hotel Miami Coral Gables is at $442/nt (Miami (Wynwood / Downtown) avg $374/nt). Given your 4.5\u2605 guest score, nudge weekend BAR up by +$19/nt to capture +$1,018,600/yr without occupancy loss.",
+   "voice_note_15_sec": "Hey The Elser Hotel Miami team, Jasmel here in Miami\u2014quick 15-second heads up for Upcoming Stay: your direct site is at $374, OTA is showing $374, and The Biltmore Hotel Miami Coral Gables next door is at $442. I just printed your 1-page Miami (Wynwood / Downtown) rate sheet\u2014want me to text it over?"
+  },
+  "memory": {
+   "hotel_id": 59,
+   "hotel_name": "The Elser Hotel Miami",
+   "area": "Miami (Wynwood / Downtown)",
+   "current_bar": null,
+   "prev_bar": null,
+   "delta_pct": 0.0,
+   "comp_avg_bar": 298,
+   "recommended_bar": 298,
+   "strategy_action": "NO LIVE QUOTE YET \u2014 RUN SCRAPE OR VERIFY XOTELO KEY",
+   "strategy_rationale": "Waiting for a live OTA quote before issuing a rate change recommendation.",
+   "occupancy": {
+    "est_occupancy_pct": 74,
+    "pricing_personality": "Awaiting Live Quote",
+    "pattern_code": "NO_LIVE_QUOTE",
+    "decision_logic": "No live OTA quote stored yet for this property/date.",
+    "band_position_pct": 50,
+    "price_min": 0,
+    "price_max": 0
+   },
+   "history_timeline": [],
+   "competitor_decisions": [
+    {
+     "hotel_id": 10,
+     "name": "Arlo Wynwood Miami",
+     "area": "Miami (Wynwood / Downtown)",
+     "bar": 177,
+     "prev_bar": 186,
+     "delta_pct": -4.8,
+     "undercut_pct": -14.1,
+     "est_occupancy_pct": 52,
+     "personality": "Passive Wholesale Leaker",
+     "decision_summary": "Live OTA undercut detected (-14.1% vs benchmark retail BAR $177). Algorithmic pressure index ~52% (0 live channels reporting)."
+    },
+    {
+     "hotel_id": 49,
+     "name": "Mayfair House Hotel & Garden",
+     "area": "Miami (Wynwood / Downtown)",
+     "bar": 504,
+     "prev_bar": 381,
+     "delta_pct": 32.3,
+     "undercut_pct": -6.9,
+     "est_occupancy_pct": 77,
+     "personality": "Passive Wholesale Leaker",
+     "decision_summary": "Live OTA undercut detected (-6.9% vs benchmark retail BAR $504). Algorithmic pressure index ~77% (0 live channels reporting)."
+    },
+    {
+     "hotel_id": 51,
+     "name": "The Biltmore Hotel Miami Coral Gables",
+     "area": "Miami (Wynwood / Downtown)",
+     "bar": 442,
+     "prev_bar": 442,
+     "delta_pct": 0.0,
+     "undercut_pct": -14.3,
+     "est_occupancy_pct": 67,
+     "personality": "Passive Wholesale Leaker",
+     "decision_summary": "Live OTA undercut detected (-14.3% vs benchmark retail BAR $442). Algorithmic pressure index ~67% (0 live channels reporting)."
+    },
+    {
+     "hotel_id": 11,
+     "name": "Eurostars Langford Downtown Miami",
+     "area": "Miami (Wynwood / Downtown)",
+     "bar": 137,
+     "prev_bar": 209,
+     "delta_pct": -34.4,
+     "undercut_pct": -9.5,
+     "est_occupancy_pct": 44,
+     "personality": "Passive Wholesale Leaker",
+     "decision_summary": "Live OTA undercut detected (-9.5% vs benchmark retail BAR $137). Algorithmic pressure index ~44% (0 live channels reporting)."
+    },
+    {
+     "hotel_id": 12,
+     "name": "The Mutiny Luxury Suites Hotel",
+     "area": "Miami (Wynwood / Downtown)",
+     "bar": 229,
+     "prev_bar": 229,
+     "delta_pct": 0.0,
+     "undercut_pct": -3.9,
+     "est_occupancy_pct": 60,
+     "personality": "Steady Tier Holder",
+     "decision_summary": "Holding $229/nt across live scans (pressure index ~60%, band $181-$436)."
+    }
+   ],
+   "memory_logs": []
+  },
+  "ai_models": [
+   {
+    "id": "gemini-2.5-flash-lite",
+    "name": "Gemini 2.5 Flash-Lite",
+    "provider": "Google AI Studio / Vertex",
+    "role": "Primary Daily Brief & Parity Note Generator (RECOMMENDED)",
+    "input_cost_1m": "$0.10",
+    "output_cost_1m": "$0.40",
+    "monthly_42_hotels_cost": "$0.00 (Free Tier) / $0.03 paid",
+    "latency": "320ms",
+    "margin_pct": "99.97%",
+    "recommended": true,
+    "why": "Lowest cost per token in 2026 with structured JSON adherence and 1,500 req/day free tier."
+   },
+   {
+    "id": "gemini-2.5-flash",
+    "name": "Gemini 2.5 Flash",
+    "provider": "Google AI Studio",
+    "role": "Custom GM Objection Rebuttals & Multi-Step Outbound Personalizer",
+    "input_cost_1m": "$0.30",
+    "output_cost_1m": "$2.50",
+    "monthly_42_hotels_cost": "$0.00 (Free Tier) / $0.14 paid",
+    "latency": "480ms",
+    "margin_pct": "99.85%",
+    "recommended": false,
+    "why": "Ideal balance of persuasive sales copywriting and sub-second speed for live phone/walk-in prep."
+   },
+   {
+    "id": "gemini-3-flash",
+    "name": "Gemini 3.x Flash",
+    "provider": "Google AI Studio",
+    "role": "Deep Portfolio Yield & Multi-Property Strategy",
+    "input_cost_1m": "$0.75",
+    "output_cost_1m": "$3.75",
+    "monthly_42_hotels_cost": "$0.32/mo",
+    "latency": "690ms",
+    "margin_pct": "99.65%",
+    "recommended": false,
+    "why": "Next-gen thinking model for $399/mo 5-hotel portfolio clients."
+   },
+   {
+    "id": "ollama/qwen2.5:7b",
+    "name": "Local Ollama (Qwen 2.5 7B / Llama 3.1 8B)",
+    "provider": "Local Windows GPU/CPU (localhost:11434)",
+    "role": "100% Offline Zero-Key Fallback",
+    "input_cost_1m": "$0.00",
+    "output_cost_1m": "$0.00",
+    "monthly_42_hotels_cost": "$0.00/mo",
+    "latency": "1.2s local",
+    "margin_pct": "100.0%",
+    "recommended": false,
+    "why": "Zero cloud dependency; runs locally on your machine with zero API keys."
+   }
+  ],
+  "action_recommendations": [
+   {
+    "title": "1. Protect Direct Parity & Capture Out-of-State Rate Checks",
+    "detail": "Monitor Booking.com, Agoda, Expedia, and Vio.com every morning at 6 AM so third-party wholesalers never quietly undercut your direct checkout.",
+    "impact": "Est. +$1,142,900/yr"
+   },
+   {
+    "title": "2. Reputation-vs-Comp Positioning (+$19/nt Weekend Opportunity)",
+    "detail": "The Elser Hotel Miami carries a 4.5\u2605 review score while The Biltmore Hotel Miami Coral Gables is live at $442/nt and Arlo Wynwood Miami is live at $177/nt (Comp Avg: $374/nt).",
+    "impact": "Est. +$1,018,600/yr"
+   },
+   {
+    "title": "3. Lock In Upcoming Miami & Stadium Compression Floors",
+    "detail": "Raise minimum BAR floors ahead of Art Basel (Dec 3-6), Hard Rock Stadium weekends, and Miami Boat Show before OTAs sell cheap base rooms.",
+    "impact": "Peak Event Protection"
+   }
+  ],
+  "miami_events": [
+   {
+    "dates": "Nov 14-16, 2026",
+    "event": "Hard Rock Stadium & Autumn Weekend Compression",
+    "recommended_lift": "+18% to +25% BAR"
+   },
+   {
+    "dates": "Dec 3-6, 2026",
+    "event": "Art Basel Miami Beach & Miami Art Week (Peak Compression)",
+    "recommended_lift": "+65% to +140% BAR"
+   },
+   {
+    "dates": "Dec 30-Jan 2, 2027",
+    "event": "New Year's Eve & Orange Bowl Week",
+    "recommended_lift": "+50% to +95% BAR"
+   },
+   {
+    "dates": "Feb 11-15, 2027",
+    "event": "Discover Boating Miami International Boat Show",
+    "recommended_lift": "+40% to +75% BAR"
+   },
+   {
+    "dates": "Feb 18-21, 2027",
+    "event": "South Beach Wine & Food Festival (SOBEWFF)",
+    "recommended_lift": "+35% to +60% BAR"
+   }
+  ],
+  "local_routes": [
+   {
+    "route_id": "route_north_mimo",
+    "name": "Route 1: MiMo Biscayne Blvd & North Miami / 79th St Causeway (5-10 mins from North Miami)",
+    "best_hours": "Tue-Thu \u00b7 10:15 AM - 11:45 AM or 2:00 PM - 3:30 PM",
+    "corridor": "Biscayne Blvd (60th-75th St) -> 79th St Causeway -> Sunny Isles / Surfside",
+    "target_areas": [
+     "Miami (MiMo / Biscayne)",
+     "Sunny Isles / North Miami"
+    ],
+    "why_it_converts": "Owner-operators and GMs work directly on property. Handing them a 1-page live comp-set & OTA sheet converts at $99/mo."
+   },
+   {
+    "route_id": "route_north_beach",
+    "name": "Route 2: North Beach Collins & Harding Corridor (60th-75th St)",
+    "best_hours": "Tue-Thu \u00b7 10:30 AM - 12:00 PM",
+    "corridor": "7500 Collins Ave south to 6000 Collins Ave",
+    "target_areas": [
+     "North Beach"
+    ],
+    "why_it_converts": "Boutique beach & all-suite hotels competing directly for weekend family and stadium overflow."
+   },
+   {
+    "route_id": "route_mid_beach",
+    "name": "Route 3: Mid-Beach Collins & Indian Creek (29th-48th St)",
+    "best_hours": "Tue-Thu \u00b7 1:45 PM - 3:30 PM",
+    "corridor": "48th St south to 29th St along Collins & Indian Creek",
+    "target_areas": [
+     "Mid-Beach"
+    ],
+    "why_it_converts": "High-ADR boutiques sensitive to third-party Vio.com / Agoda wholesale undercuts."
+   },
+   {
+    "route_id": "route_south_beach",
+    "name": "Route 4: South Beach Art Deco Walk (Ocean Dr, Collins & Washington 4th-21st St)",
+    "best_hours": "Wed-Fri \u00b7 10:30 AM - 12:00 PM or 2:00 PM - 3:30 PM",
+    "corridor": "Park once at 12th St Garage \u2014 walk Ocean Dr & Collins Ave (15 properties in 6 blocks)",
+    "target_areas": [
+     "South Beach",
+     "Miami (Wynwood / Downtown)"
+    ],
+    "why_it_converts": "Highest density of independent 30-120 room hotels in South Florida."
+   }
+  ],
+  "roi_calculator": {
+   "est_rooms": 646,
+   "assumed_occupancy_pct": 72,
+   "annual_sold_nights": 169769,
+   "adr_lift_per_night": 15,
+   "annual_adr_upside": 1018600,
+   "annual_commission_saved": 1142900,
+   "total_annual_roi": 2161500,
+   "recommended_tier": "Small Boutique Pulse ($99/mo Flat)",
+   "monthly_investment": 99,
+   "daily_investment": 3.3,
+   "roi_multiple": 1819.4
+  },
+  "call_script": {
+   "target_hotel": "The Elser Hotel Miami",
+   "dial_number": "(786) 472-1000",
+   "target_persona": "General Manager / Owner (The Elser Hotel Miami)",
+   "target_person_verified": false,
+   "target_person_source": null,
+   "walk_in_script": "[Walk into The Elser Hotel Miami at Miami (Wynwood / Downtown), FL \u00b7 Target: General Manager / Owner (The Elser Hotel Miami) (Highgate / PMG)]\n\nYOU:\n\"Good morning! I'm Jasmel \u2014 I'm local right here in North Miami / Miami Beach and run our daily Miami Hotel Rate & Parity Brief. Look at this 1-page live scan sheet I printed for The Elser Hotel Miami Team: Miami (Wynwood / Downtown) corridor live benchmark: $374/nt (The Biltmore Hotel Miami Coral Gables: $442, Arlo Wynwood Miami: $177). Enterprise tools charge $500/month for this; we send independent Miami (Wynwood / Downtown) hotels the daily 6 AM comp-set + OTA undercut brief for $99/month flat ($3.30/day, no contract). Can I send tomorrow's brief free for 7 mornings?\"",
+   "gatekeeper_bypass": "\"Hi there \u2014 good morning! Calling for the General Manager at The Elser Hotel Miami. This is Jasmel locally here in Miami \u2014 not a guest booking call. Our live Miami (Wynwood / Downtown) rate scanner pulled Miami (Wynwood / Downtown) corridor live benchmark: $374/nt (The Biltmore Hotel Miami Coral Gables: $442, Arlo Wynwood Miami: $177), and I wanted to drop the 1-page comp-set & OTA check on The Elser Hotel Miami Team's screen. Are they around, or what's the best email?\"",
+   "gm_opener_30_sec": "\"Hi The Elser Hotel Miami Team, Jasmel here \u2014 local in North Miami / Miami Beach. Quick 25 seconds: Your Miami (Wynwood / Downtown) corridor neighbors (The Biltmore Hotel Miami Coral Gables at $442/nt and Arlo Wynwood Miami at $177/nt) currently average $374/night in live OTA scans, while The Elser Hotel Miami returned no public availability quote for Upcoming Stay. Big chains pay $500/month for software to watch this daily. We built a flat $99/month ($3.30/day) 6 AM brief specifically for independent Miami (Wynwood / Downtown) hotels \u2014 no contract. Want me to send tomorrow's sheet free for 7 mornings so you can judge it yourself?\"",
+   "voice_ai_prompt": "You are Jasmel Acosta's local Miami hospitality assistant calling The Elser Hotel Miami on (786) 472-1000. Ask politely for General Manager / Owner (The Elser Hotel Miami). Share one verified live fact: Miami (Wynwood / Downtown) corridor live benchmark: $374/nt (The Biltmore Hotel Miami Coral Gables: $442, Arlo Wynwood Miami: $177). Offer a 100% free 7-morning 6 AM rate & OTA parity email/WhatsApp brief ($99/mo flat if they keep it). Keep the call under 45 seconds.",
+   "discovery_questions": [
+    "1. \"Who currently checks The Biltmore Hotel Miami Coral Gables, Arlo Wynwood Miami, and Agoda/Booking.com rates at The Elser Hotel Miami each morning?\"",
+    "2. \"Have you caught wholesalers or OTAs undercutting your SynXis / Highgate direct rate on weekends?\"",
+    "3. \"At $99/mo flat (less than one third of a single room night, cancel anytime), would a 7-day free 6 AM brief save your team time?\""
+   ],
+   "objections": [
+    {
+     "objection": "\"We already use Cloudbeds / SynXis / our PMS.\"",
+     "response": "\"SynXis / Highgate runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
+    },
+    {
+     "objection": "\"We're a small hotel, we check Booking.com manually.\"",
+     "response": "\"That's why we priced it at $99/mo ($3.30/day)! Manually clicking 6 OTAs and neighbors takes 20+ minutes daily and misses wholesale rates on Vio/Agoda.\""
+    },
+    {
+     "objection": "\"Send it to my email first.\"",
+     "response": "\"Sending the live The Elser Hotel Miami vs The Biltmore Hotel Miami Coral Gables & Arlo Wynwood Miami sheet right now to concierge@theelserhotel.com. Let's run it free for 7 mornings \u2014 no card needed.\""
+    }
+   ],
+   "trial_close": "\"I'll turn on The Elser Hotel Miami's free 7-day 6:00 AM Rate Brief to concierge@theelserhotel.com. If it pays for itself week one, it's just $99/month month-to-month.\""
+  },
+  "sms_templates": [
+   {
+    "label": "SMS / WhatsApp #1 \u2014 Live Rate Proof + $99/mo Offer",
+    "text": "Hi The Elser Hotel Miami Team (The Elser Hotel Miami) \u2014 Jasmel here locally in Miami. Miami (Wynwood / Downtown) corridor live benchmark: $374/nt (The Biltmore Hotel Miami Coral Gables: $442, Arlo Wynwood Miami: $177). I track independent Miami (Wynwood / Downtown) hotels for $99/mo flat (first 7 morning"
+   },
+   {
+    "label": "SMS / WhatsApp #2 \u2014 Comp-Set Move Alert",
+    "text": "Morning The Elser Hotel Miami Team \u2014 The Biltmore Hotel Miami Coral Gables is live at $442/nt & Arlo Wynwood Miami at $177/nt in Miami (Wynwood / Downtown) today. Happy to text your free 6 AM The Elser Hotel Miami rate brief for 7 days ($99/mo after if useful). Reply STOP to opt out."
+   }
+  ],
+  "instagram_dm": "Hey The Elser Hotel Miami team! Local Miami founder here \u2014 our scanner just checked Miami (Wynwood / Downtown) corridor live benchmark: $374/nt (The Biltmore Hotel Miami Coral Gables: $442, Arlo Wynwood Miami: $177). Can I send your GM our free 7-day 6 AM comp-set brief? ($99/mo flat if helpful).",
+  "linkedin_dm": "Hi The Elser Hotel Miami Team \u2014 I'm local here in North Miami and built a $99/mo flat daily rate & OTA parity brief for independent Miami (Wynwood / Downtown) hotels (Miami (Wynwood / Downtown) corridor live benchmark: $374/nt (The Biltmore Hotel Miami Coral Gables: $442, Arlo Wynwood Miami: $177)). Happy to send The Elser Hotel Miami's 1-page live scan sheet free!",
+  "emails": [
+   {
+    "step": "Touch 1 (Day 1 \u00b7 YC 3-Sentence Rule) \u2014 Casual Subject + Live Proof + 1-Line Ask",
+    "to": "concierge@theelserhotel.com",
+    "subject": "the elser hotel miami vs the biltmore hotel miami coral gables rates",
+    "body": "Hi The Elser Hotel Miami Team,\n\nI live right here in North Miami and built a daily 6 AM rate & OTA undercut tracker for independent Miami (Wynwood / Downtown) hotels (Free $0 starter tier, or $99/mo flat with no contract).\n\nRight down the street in Miami (Wynwood / Downtown), The Biltmore Hotel Miami Coral Gables is quoting $442/nt and Arlo Wynwood Miami is at $177/nt ($374/nt avg), while The Elser Hotel Miami showed no public OTA quote for Upcoming Stay.\n\nWant me to send you The Elser Hotel Miami's free 6 AM rate sheet tomorrow morning (or open The Elser Hotel Miami's private live demo panel at http://127.0.0.1:8317/portal?demo_hotel=59)?\n\nBest,\nJasmel Acosta\nHotel Rate Intelligence \u00b7 North Miami, FL (Reply STOP to opt out)"
+   },
+   {
+    "step": "Touch 2 (Day 4 \u00b7 YC Follow-Up #1) \u2014 Neighbor Rate Shift + 1-Line Ask",
+    "to": "concierge@theelserhotel.com",
+    "subject": "re: the elser hotel miami vs the biltmore hotel miami coral gables rates",
+    "body": "Hi The Elser Hotel Miami Team,\n\nQuick follow-up from North Miami \u2014 The Biltmore Hotel Miami Coral Gables ($442/nt) and Arlo Wynwood Miami ($177/nt) just updated their Miami (Wynwood / Downtown) rates ahead of upcoming weekend compression.\n\nWe already unlocked a free ($0/mo) isolated rate portal for The Elser Hotel Miami so your desk doesn't spend 45+ hours a month checking OTAs by hand.\n\nShould I email over your free login link at http://127.0.0.1:8317/website?hotel_id=59#register, or reply YES and I'll send tomorrow's 6 AM sheet directly?\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
+   },
+   {
+    "step": "Touch 3 (Day 8 \u00b7 YC Follow-Up #2) \u2014 Compression Floor Check + Zero-Pressure Close",
+    "to": "concierge@theelserhotel.com",
+    "subject": "the elser hotel miami weekend floor vs the biltmore hotel miami coral gables",
+    "body": "Hi The Elser Hotel Miami Team,\n\nLast quick note for now \u2014 we're tracking 49 Miami Beach & Biscayne hotels (including Avalon, Savoy, and Vagabond corridors) and The Elser Hotel Miami currently has an estimated +$2,161,500/yr parity & weekend ADR upside.\n\nIf you ever want to test the free ($0) daily comp-set tracker or the $99/mo flat plan, just reply 'SEND' anytime and I'll turn it on for The Elser Hotel Miami.\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
+   }
+  ],
+  "pricing_tiers": [
+   {
+    "id": "pulse",
+    "name": "Small Boutique Pulse",
+    "price_monthly": 99,
+    "setup_fee": 0,
+    "best_for": "Small independent hotels & motels (15-60 rooms) \u2014 $3.30/day",
+    "features": [
+     "Flat $99/mo (NO per-room fee \u2014 less than 1/3 of one room night)",
+     "10-neighbor hyper-local corridor comp set (North Beach, MiMo, Mid/South Beach)",
+     "Daily 6:00 AM Telegram & Email Rate + OTA Parity Brief",
+     "Live OTA Parity check across Booking.com, Agoda, Expedia, Vio.com",
+     "Month-to-month \u2014 zero annual contract or PMS integration required"
+    ]
+   },
+   {
+    "id": "pro",
+    "name": "Parity & Yield Pro",
+    "price_monthly": 199,
+    "setup_fee": 0,
+    "recommended": true,
+    "best_for": "Full-service boutiques (40-150 rooms) \u2014 Most Popular",
+    "features": [
+     "Full Greater Miami, North Beach, Sunny Isles, MiMo & South Beach matrix",
+     "Instant SMS/WhatsApp alert when Agoda, Vio, or Trip.com undercuts retail BAR",
+     "Reputation-vs-Price Positioning + Overnight Courtesy Call-Around Desk",
+     "Hard Rock Stadium, Art Basel, Boat Show & F1 Compression Radar",
+     "Live 24/7 Dashboard + Weekly 1-Page Owner/GM Printable Audit"
+    ]
+   },
+   {
+    "id": "portfolio",
+    "name": "Local Owner / Group Portfolio",
+    "price_monthly": 399,
+    "setup_fee": 0,
+    "best_for": "Multi-property owners & management groups (up to 5 hotels)",
+    "features": [
+     "Up to 5 properties across Miami, MiMo Biscayne, North Beach & South Beach",
+     "Multi-horizon rate shopping (7, 14, 30, 60 & 90 days out)",
+     "Direct CSV export for Cloudbeds, SynXis, Mews & Little Hotelier",
+     "Monthly in-person (North Miami / Miami Beach) or Zoom revenue review"
+    ]
+   }
+  ]
+ },
+ "60": {
+  "hotel": {
+   "id": 60,
+   "name": "THesis Hotel Miami Coral Gables",
+   "short_name": "THesis Hotel Miami Coral Gables",
+   "area": "Miami (Coral Gables)",
+   "stars": 4.5,
+   "review_rating": 4.5,
+   "review_count": 0,
+   "est_rooms": 245,
+   "booking_engine": "Direct / Curio",
+   "management_group": "Nolan Reynolds / THesis",
+   "website": "https://www.thesishotelmiami.com/",
+   "website_status": "http_200",
+   "verify_url": null,
+   "primary_email": "info@thesishotelmiami.com",
+   "email_verified": false,
+   "primary_phone": "(305) 667-5611",
+   "primary_address": "Miami (Coral Gables), FL",
+   "instagram": "@THesishotelmiami",
+   "linkedin": null,
+   "target_role": "General Manager / Owner (THesis Hotel Miami Coral Gables)",
+   "target_person_name": null,
+   "target_person_title": "General Manager / Owner",
+   "target_person_verified": false,
+   "target_person_source": null,
+   "all_emails": [
+    "info@thesishotelmiami.com",
+    "sales@thesishotelmiami.com"
+   ],
+   "all_phones": [
+    "(305) 667-5611"
+   ]
+  },
+  "rate_intel": {
+   "has_live_rate": false,
+   "checkin": "Upcoming Stay",
+   "checkout": "Check-out",
+   "source": "no_live_quote",
+   "direct_bar": null,
+   "prev_bar": null,
+   "delta_pct": 0.0,
+   "lowest_ota_name": null,
+   "lowest_ota_price": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "comp_avg": 290,
+   "vs_comp_diff": 0,
+   "suggested_rate_bump": 14,
+   "neighbors": [
+    {
+     "id": 16,
+     "name": "The Palms Hotel & Spa",
+     "area": "Mid-Beach",
+     "stars": 4.5,
+     "est_rooms": 251,
+     "review_rating": 4.4,
+     "price": 250,
+     "prev_price": 345,
+     "delta_pct": -27.5
+    },
+    {
+     "id": 51,
+     "name": "The Biltmore Hotel Miami Coral Gables",
+     "area": "Miami (Wynwood / Downtown)",
+     "stars": 4.5,
+     "est_rooms": 271,
+     "review_rating": null,
+     "price": 442,
+     "prev_price": 442,
+     "delta_pct": 0.0
+    },
+    {
+     "id": 10,
+     "name": "Arlo Wynwood Miami",
+     "area": "Miami (Wynwood / Downtown)",
+     "stars": 4.5,
+     "est_rooms": 217,
+     "review_rating": 4.6,
+     "price": 177,
+     "prev_price": 186,
+     "delta_pct": -4.8
+    }
+   ]
+  },
+  "out_the_door": {
+   "est_resort_fee": 39,
+   "comp_avg_resort_fee": 38,
+   "tax_rate_pct": 14,
+   "direct_tax": 46,
+   "direct_out_the_door": 375,
+   "ota_out_the_door": 375,
+   "otd_gap": 0,
+   "fee_hook": "True Checkout Total is $375/nt ($290 BAR + ~$39 resort fee + $46 tax) vs $375/nt on OTA."
+  },
+  "ai_brief": {
+   "model_used": "gemini-2.5-flash-lite (Hybrid Deterministic + Cached Engine)",
+   "cost_usd": 0.0,
+   "confidence_score": 93,
+   "headline": "YIELD EXPANSION READY: THesis Hotel Miami Coral Gables is in parity and priced $8/nt below Miami (Coral Gables) comp ceiling",
+   "gm_executive_memo": "1) Parity Protected: Direct BAR ($290/nt, $375 out-the-door) is holding clean parity across OTAs. 2) Capture Neighbor Rate Lift: The Palms Hotel & Spa is at $250/nt (Miami (Coral Gables) avg $290/nt). Given your 4.5\u2605 guest score, nudge weekend BAR up by +$14/nt to capture +$309,100/yr without occupancy loss.",
+   "voice_note_15_sec": "Hey THesis Hotel Miami Coral Gables team, Jasmel here in Miami\u2014quick 15-second heads up for Upcoming Stay: your direct site is at $290, OTA is showing $290, and The Palms Hotel & Spa next door is at $250. I just printed your 1-page Miami (Coral Gables) rate sheet\u2014want me to text it over?"
+  },
+  "memory": {
+   "hotel_id": 60,
+   "hotel_name": "THesis Hotel Miami Coral Gables",
+   "area": "Miami (Coral Gables)",
+   "current_bar": null,
+   "prev_bar": null,
+   "delta_pct": 0.0,
+   "comp_avg_bar": 282,
+   "recommended_bar": 282,
+   "strategy_action": "NO LIVE QUOTE YET \u2014 RUN SCRAPE OR VERIFY XOTELO KEY",
+   "strategy_rationale": "Waiting for a live OTA quote before issuing a rate change recommendation.",
+   "occupancy": {
+    "est_occupancy_pct": 74,
+    "pricing_personality": "Awaiting Live Quote",
+    "pattern_code": "NO_LIVE_QUOTE",
+    "decision_logic": "No live OTA quote stored yet for this property/date.",
+    "band_position_pct": 50,
+    "price_min": 0,
+    "price_max": 0
+   },
+   "history_timeline": [],
+   "competitor_decisions": [
+    {
+     "hotel_id": 10,
+     "name": "Arlo Wynwood Miami",
+     "area": "Miami (Wynwood / Downtown)",
+     "bar": 177,
+     "prev_bar": 186,
+     "delta_pct": -4.8,
+     "undercut_pct": -14.1,
+     "est_occupancy_pct": 52,
+     "personality": "Passive Wholesale Leaker",
+     "decision_summary": "Live OTA undercut detected (-14.1% vs benchmark retail BAR $177). Algorithmic pressure index ~52% (0 live channels reporting)."
+    },
+    {
+     "hotel_id": 16,
+     "name": "The Palms Hotel & Spa",
+     "area": "Mid-Beach",
+     "bar": 250,
+     "prev_bar": 345,
+     "delta_pct": -27.5,
+     "undercut_pct": 0.0,
+     "est_occupancy_pct": 44,
+     "personality": "Last-Minute Discounter",
+     "decision_summary": "Rate dropped -27.5% across live scans to $250 (pressure index ~44%)."
+    },
+    {
+     "hotel_id": 19,
+     "name": "Andaz Miami Beach (formerly The Confidante)",
+     "area": "Mid-Beach",
+     "bar": 510,
+     "prev_bar": 546,
+     "delta_pct": -6.6,
+     "undercut_pct": 0.0,
+     "est_occupancy_pct": 49,
+     "personality": "Last-Minute Discounter",
+     "decision_summary": "Rate dropped -6.6% across live scans to $510 (pressure index ~49%)."
+    },
+    {
+     "hotel_id": 35,
+     "name": "Lennox Hotel Miami Beach",
+     "area": "South Beach",
+     "bar": 191,
+     "prev_bar": 316,
+     "delta_pct": -39.6,
+     "undercut_pct": -4.7,
+     "est_occupancy_pct": 44,
+     "personality": "Last-Minute Discounter",
+     "decision_summary": "Rate dropped -39.6% across live scans to $191 (pressure index ~44%)."
+    }
+   ],
+   "memory_logs": []
+  },
+  "ai_models": [
+   {
+    "id": "gemini-2.5-flash-lite",
+    "name": "Gemini 2.5 Flash-Lite",
+    "provider": "Google AI Studio / Vertex",
+    "role": "Primary Daily Brief & Parity Note Generator (RECOMMENDED)",
+    "input_cost_1m": "$0.10",
+    "output_cost_1m": "$0.40",
+    "monthly_42_hotels_cost": "$0.00 (Free Tier) / $0.03 paid",
+    "latency": "320ms",
+    "margin_pct": "99.97%",
+    "recommended": true,
+    "why": "Lowest cost per token in 2026 with structured JSON adherence and 1,500 req/day free tier."
+   },
+   {
+    "id": "gemini-2.5-flash",
+    "name": "Gemini 2.5 Flash",
+    "provider": "Google AI Studio",
+    "role": "Custom GM Objection Rebuttals & Multi-Step Outbound Personalizer",
+    "input_cost_1m": "$0.30",
+    "output_cost_1m": "$2.50",
+    "monthly_42_hotels_cost": "$0.00 (Free Tier) / $0.14 paid",
+    "latency": "480ms",
+    "margin_pct": "99.85%",
+    "recommended": false,
+    "why": "Ideal balance of persuasive sales copywriting and sub-second speed for live phone/walk-in prep."
+   },
+   {
+    "id": "gemini-3-flash",
+    "name": "Gemini 3.x Flash",
+    "provider": "Google AI Studio",
+    "role": "Deep Portfolio Yield & Multi-Property Strategy",
+    "input_cost_1m": "$0.75",
+    "output_cost_1m": "$3.75",
+    "monthly_42_hotels_cost": "$0.32/mo",
+    "latency": "690ms",
+    "margin_pct": "99.65%",
+    "recommended": false,
+    "why": "Next-gen thinking model for $399/mo 5-hotel portfolio clients."
+   },
+   {
+    "id": "ollama/qwen2.5:7b",
+    "name": "Local Ollama (Qwen 2.5 7B / Llama 3.1 8B)",
+    "provider": "Local Windows GPU/CPU (localhost:11434)",
+    "role": "100% Offline Zero-Key Fallback",
+    "input_cost_1m": "$0.00",
+    "output_cost_1m": "$0.00",
+    "monthly_42_hotels_cost": "$0.00/mo",
+    "latency": "1.2s local",
+    "margin_pct": "100.0%",
+    "recommended": false,
+    "why": "Zero cloud dependency; runs locally on your machine with zero API keys."
+   }
+  ],
+  "action_recommendations": [
+   {
+    "title": "1. Protect Direct Parity & Capture Out-of-State Rate Checks",
+    "detail": "Monitor Booking.com, Agoda, Expedia, and Vio.com every morning at 6 AM so third-party wholesalers never quietly undercut your direct checkout.",
+    "impact": "Est. +$336,100/yr"
+   },
+   {
+    "title": "2. Reputation-vs-Comp Positioning (+$14/nt Weekend Opportunity)",
+    "detail": "THesis Hotel Miami Coral Gables carries a 4.5\u2605 review score while The Palms Hotel & Spa is live at $250/nt and The Biltmore Hotel Miami Coral Gables is live at $442/nt (Comp Avg: $290/nt).",
+    "impact": "Est. +$309,100/yr"
+   },
+   {
+    "title": "3. Lock In Upcoming Miami & Stadium Compression Floors",
+    "detail": "Raise minimum BAR floors ahead of Art Basel (Dec 3-6), Hard Rock Stadium weekends, and Miami Boat Show before OTAs sell cheap base rooms.",
+    "impact": "Peak Event Protection"
+   }
+  ],
+  "miami_events": [
+   {
+    "dates": "Nov 14-16, 2026",
+    "event": "Hard Rock Stadium & Autumn Weekend Compression",
+    "recommended_lift": "+18% to +25% BAR"
+   },
+   {
+    "dates": "Dec 3-6, 2026",
+    "event": "Art Basel Miami Beach & Miami Art Week (Peak Compression)",
+    "recommended_lift": "+65% to +140% BAR"
+   },
+   {
+    "dates": "Dec 30-Jan 2, 2027",
+    "event": "New Year's Eve & Orange Bowl Week",
+    "recommended_lift": "+50% to +95% BAR"
+   },
+   {
+    "dates": "Feb 11-15, 2027",
+    "event": "Discover Boating Miami International Boat Show",
+    "recommended_lift": "+40% to +75% BAR"
+   },
+   {
+    "dates": "Feb 18-21, 2027",
+    "event": "South Beach Wine & Food Festival (SOBEWFF)",
+    "recommended_lift": "+35% to +60% BAR"
+   }
+  ],
+  "local_routes": [
+   {
+    "route_id": "route_north_mimo",
+    "name": "Route 1: MiMo Biscayne Blvd & North Miami / 79th St Causeway (5-10 mins from North Miami)",
+    "best_hours": "Tue-Thu \u00b7 10:15 AM - 11:45 AM or 2:00 PM - 3:30 PM",
+    "corridor": "Biscayne Blvd (60th-75th St) -> 79th St Causeway -> Sunny Isles / Surfside",
+    "target_areas": [
+     "Miami (MiMo / Biscayne)",
+     "Sunny Isles / North Miami"
+    ],
+    "why_it_converts": "Owner-operators and GMs work directly on property. Handing them a 1-page live comp-set & OTA sheet converts at $99/mo."
+   },
+   {
+    "route_id": "route_north_beach",
+    "name": "Route 2: North Beach Collins & Harding Corridor (60th-75th St)",
+    "best_hours": "Tue-Thu \u00b7 10:30 AM - 12:00 PM",
+    "corridor": "7500 Collins Ave south to 6000 Collins Ave",
+    "target_areas": [
+     "North Beach"
+    ],
+    "why_it_converts": "Boutique beach & all-suite hotels competing directly for weekend family and stadium overflow."
+   },
+   {
+    "route_id": "route_mid_beach",
+    "name": "Route 3: Mid-Beach Collins & Indian Creek (29th-48th St)",
+    "best_hours": "Tue-Thu \u00b7 1:45 PM - 3:30 PM",
+    "corridor": "48th St south to 29th St along Collins & Indian Creek",
+    "target_areas": [
+     "Mid-Beach"
+    ],
+    "why_it_converts": "High-ADR boutiques sensitive to third-party Vio.com / Agoda wholesale undercuts."
+   },
+   {
+    "route_id": "route_south_beach",
+    "name": "Route 4: South Beach Art Deco Walk (Ocean Dr, Collins & Washington 4th-21st St)",
+    "best_hours": "Wed-Fri \u00b7 10:30 AM - 12:00 PM or 2:00 PM - 3:30 PM",
+    "corridor": "Park once at 12th St Garage \u2014 walk Ocean Dr & Collins Ave (15 properties in 6 blocks)",
+    "target_areas": [
+     "South Beach",
+     "Miami (Wynwood / Downtown)"
+    ],
+    "why_it_converts": "Highest density of independent 30-120 room hotels in South Florida."
+   }
+  ],
+  "roi_calculator": {
+   "est_rooms": 245,
+   "assumed_occupancy_pct": 72,
+   "annual_sold_nights": 64386,
+   "adr_lift_per_night": 12,
+   "annual_adr_upside": 309100,
+   "annual_commission_saved": 336100,
+   "total_annual_roi": 645200,
+   "recommended_tier": "Small Boutique Pulse ($99/mo Flat)",
+   "monthly_investment": 99,
+   "daily_investment": 3.3,
+   "roi_multiple": 543.1
+  },
+  "call_script": {
+   "target_hotel": "THesis Hotel Miami Coral Gables",
+   "dial_number": "(305) 667-5611",
+   "target_persona": "General Manager / Owner (THesis Hotel Miami Coral Gables)",
+   "target_person_verified": false,
+   "target_person_source": null,
+   "walk_in_script": "[Walk into THesis Hotel Miami Coral Gables at Miami (Coral Gables), FL \u00b7 Target: General Manager / Owner (THesis Hotel Miami Coral Gables) (Nolan Reynolds / THesis)]\n\nYOU:\n\"Good morning! I'm Jasmel \u2014 I'm local right here in North Miami / Miami Beach and run our daily Miami Hotel Rate & Parity Brief. Look at this 1-page live scan sheet I printed for THesis Hotel Miami Coral Gables Team: Miami (Coral Gables) corridor live benchmark: $290/nt (The Palms Hotel & Spa: $250, The Biltmore Hotel Miami Coral Gables: $442). Enterprise tools charge $500/month for this; we send independent Miami (Coral Gables) hotels the daily 6 AM comp-set + OTA undercut brief for $99/month flat ($3.30/day, no contract). Can I send tomorrow's brief free for 7 mornings?\"",
+   "gatekeeper_bypass": "\"Hi there \u2014 good morning! Calling for the General Manager at THesis Hotel Miami Coral Gables. This is Jasmel locally here in Miami \u2014 not a guest booking call. Our live Miami (Coral Gables) rate scanner pulled Miami (Coral Gables) corridor live benchmark: $290/nt (The Palms Hotel & Spa: $250, The Biltmore Hotel Miami Coral Gables: $442), and I wanted to drop the 1-page comp-set & OTA check on THesis Hotel Miami Coral Gables Team's screen. Are they around, or what's the best email?\"",
+   "gm_opener_30_sec": "\"Hi THesis Hotel Miami Coral Gables Team, Jasmel here \u2014 local in North Miami / Miami Beach. Quick 25 seconds: Your Miami (Coral Gables) corridor neighbors (The Palms Hotel & Spa at $250/nt and The Biltmore Hotel Miami Coral Gables at $442/nt) currently average $290/night in live OTA scans, while THesis Hotel Miami Coral Gables returned no public availability quote for Upcoming Stay. Big chains pay $500/month for software to watch this daily. We built a flat $99/month ($3.30/day) 6 AM brief specifically for independent Miami (Coral Gables) hotels \u2014 no contract. Want me to send tomorrow's sheet free for 7 mornings so you can judge it yourself?\"",
+   "voice_ai_prompt": "You are Jasmel Acosta's local Miami hospitality assistant calling THesis Hotel Miami Coral Gables on (305) 667-5611. Ask politely for General Manager / Owner (THesis Hotel Miami Coral Gables). Share one verified live fact: Miami (Coral Gables) corridor live benchmark: $290/nt (The Palms Hotel & Spa: $250, The Biltmore Hotel Miami Coral Gables: $442). Offer a 100% free 7-morning 6 AM rate & OTA parity email/WhatsApp brief ($99/mo flat if they keep it). Keep the call under 45 seconds.",
+   "discovery_questions": [
+    "1. \"Who currently checks The Palms Hotel & Spa, The Biltmore Hotel Miami Coral Gables, and Agoda/Booking.com rates at THesis Hotel Miami Coral Gables each morning?\"",
+    "2. \"Have you caught wholesalers or OTAs undercutting your Direct / Curio direct rate on weekends?\"",
+    "3. \"At $99/mo flat (less than one third of a single room night, cancel anytime), would a 7-day free 6 AM brief save your team time?\""
+   ],
+   "objections": [
+    {
+     "objection": "\"We already use Cloudbeds / SynXis / our PMS.\"",
+     "response": "\"Direct / Curio runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
+    },
+    {
+     "objection": "\"We're a small hotel, we check Booking.com manually.\"",
+     "response": "\"That's why we priced it at $99/mo ($3.30/day)! Manually clicking 6 OTAs and neighbors takes 20+ minutes daily and misses wholesale rates on Vio/Agoda.\""
+    },
+    {
+     "objection": "\"Send it to my email first.\"",
+     "response": "\"Sending the live THesis Hotel Miami Coral Gables vs The Palms Hotel & Spa & The Biltmore Hotel Miami Coral Gables sheet right now to info@thesishotelmiami.com. Let's run it free for 7 mornings \u2014 no card needed.\""
+    }
+   ],
+   "trial_close": "\"I'll turn on THesis Hotel Miami Coral Gables's free 7-day 6:00 AM Rate Brief to info@thesishotelmiami.com. If it pays for itself week one, it's just $99/month month-to-month.\""
+  },
+  "sms_templates": [
+   {
+    "label": "SMS / WhatsApp #1 \u2014 Live Rate Proof + $99/mo Offer",
+    "text": "Hi THesis Hotel Miami Coral Gables Team (THesis Hotel Miami Coral Gables) \u2014 Jasmel here locally in Miami. Miami (Coral Gables) corridor live benchmark: $290/nt (The Palms Hotel & Spa: $250, The Biltmore Hotel Miami Coral Gables: $442). I track independent Miami (Coral Gables) hotels for $99/mo flat (firs"
+   },
+   {
+    "label": "SMS / WhatsApp #2 \u2014 Comp-Set Move Alert",
+    "text": "Morning THesis Hotel Miami Coral Gables Team \u2014 The Palms Hotel & Spa is live at $250/nt & The Biltmore Hotel Miami Coral Gables at $442/nt in Miami (Coral Gables) today. Happy to text your free 6 AM THesis Hotel Miami Coral Gables rate brief for 7 days ($99/mo after if useful). Reply STOP to opt out."
+   }
+  ],
+  "instagram_dm": "Hey THesis Hotel Miami Coral Gables team! Local Miami founder here \u2014 our scanner just checked Miami (Coral Gables) corridor live benchmark: $290/nt (The Palms Hotel & Spa: $250, The Biltmore Hotel Miami Coral Gables: $442). Can I send your GM our free 7-day 6 AM comp-set brief? ($99/mo flat if helpful).",
+  "linkedin_dm": "Hi THesis Hotel Miami Coral Gables Team \u2014 I'm local here in North Miami and built a $99/mo flat daily rate & OTA parity brief for independent Miami (Coral Gables) hotels (Miami (Coral Gables) corridor live benchmark: $290/nt (The Palms Hotel & Spa: $250, The Biltmore Hotel Miami Coral Gables: $442)). Happy to send THesis Hotel Miami Coral Gables's 1-page live scan sheet free!",
+  "emails": [
+   {
+    "step": "Touch 1 (Day 1 \u00b7 YC 3-Sentence Rule) \u2014 Casual Subject + Live Proof + 1-Line Ask",
+    "to": "info@thesishotelmiami.com",
+    "subject": "thesis hotel miami coral gables vs the palms hotel & spa rates",
+    "body": "Hi THesis Hotel Miami Coral Gables Team,\n\nI live right here in North Miami and built a daily 6 AM rate & OTA undercut tracker for independent Miami (Coral Gables) hotels (Free $0 starter tier, or $99/mo flat with no contract).\n\nRight down the street in Miami (Coral Gables), The Palms Hotel & Spa is quoting $250/nt and The Biltmore Hotel Miami Coral Gables is at $442/nt ($290/nt avg), while THesis Hotel Miami Coral Gables showed no public OTA quote for Upcoming Stay.\n\nWant me to send you THesis Hotel Miami Coral Gables's free 6 AM rate sheet tomorrow morning (or open THesis Hotel Miami Coral Gables's private live demo panel at http://127.0.0.1:8317/portal?demo_hotel=60)?\n\nBest,\nJasmel Acosta\nHotel Rate Intelligence \u00b7 North Miami, FL (Reply STOP to opt out)"
+   },
+   {
+    "step": "Touch 2 (Day 4 \u00b7 YC Follow-Up #1) \u2014 Neighbor Rate Shift + 1-Line Ask",
+    "to": "info@thesishotelmiami.com",
+    "subject": "re: thesis hotel miami coral gables vs the palms hotel & spa rates",
+    "body": "Hi THesis Hotel Miami Coral Gables Team,\n\nQuick follow-up from North Miami \u2014 The Palms Hotel & Spa ($250/nt) and The Biltmore Hotel Miami Coral Gables ($442/nt) just updated their Miami (Coral Gables) rates ahead of upcoming weekend compression.\n\nWe already unlocked a free ($0/mo) isolated rate portal for THesis Hotel Miami Coral Gables so your desk doesn't spend 45+ hours a month checking OTAs by hand.\n\nShould I email over your free login link at http://127.0.0.1:8317/website?hotel_id=60#register, or reply YES and I'll send tomorrow's 6 AM sheet directly?\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
+   },
+   {
+    "step": "Touch 3 (Day 8 \u00b7 YC Follow-Up #2) \u2014 Compression Floor Check + Zero-Pressure Close",
+    "to": "info@thesishotelmiami.com",
+    "subject": "thesis hotel miami coral gables weekend floor vs the palms hotel & spa",
+    "body": "Hi THesis Hotel Miami Coral Gables Team,\n\nLast quick note for now \u2014 we're tracking 49 Miami Beach & Biscayne hotels (including Avalon, Savoy, and Vagabond corridors) and THesis Hotel Miami Coral Gables currently has an estimated +$645,200/yr parity & weekend ADR upside.\n\nIf you ever want to test the free ($0) daily comp-set tracker or the $99/mo flat plan, just reply 'SEND' anytime and I'll turn it on for THesis Hotel Miami Coral Gables.\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
+   }
+  ],
+  "pricing_tiers": [
+   {
+    "id": "pulse",
+    "name": "Small Boutique Pulse",
+    "price_monthly": 99,
+    "setup_fee": 0,
+    "best_for": "Small independent hotels & motels (15-60 rooms) \u2014 $3.30/day",
+    "features": [
+     "Flat $99/mo (NO per-room fee \u2014 less than 1/3 of one room night)",
+     "10-neighbor hyper-local corridor comp set (North Beach, MiMo, Mid/South Beach)",
+     "Daily 6:00 AM Telegram & Email Rate + OTA Parity Brief",
+     "Live OTA Parity check across Booking.com, Agoda, Expedia, Vio.com",
+     "Month-to-month \u2014 zero annual contract or PMS integration required"
+    ]
+   },
+   {
+    "id": "pro",
+    "name": "Parity & Yield Pro",
+    "price_monthly": 199,
+    "setup_fee": 0,
+    "recommended": true,
+    "best_for": "Full-service boutiques (40-150 rooms) \u2014 Most Popular",
+    "features": [
+     "Full Greater Miami, North Beach, Sunny Isles, MiMo & South Beach matrix",
+     "Instant SMS/WhatsApp alert when Agoda, Vio, or Trip.com undercuts retail BAR",
+     "Reputation-vs-Price Positioning + Overnight Courtesy Call-Around Desk",
+     "Hard Rock Stadium, Art Basel, Boat Show & F1 Compression Radar",
+     "Live 24/7 Dashboard + Weekly 1-Page Owner/GM Printable Audit"
+    ]
+   },
+   {
+    "id": "portfolio",
+    "name": "Local Owner / Group Portfolio",
+    "price_monthly": 399,
+    "setup_fee": 0,
+    "best_for": "Multi-property owners & management groups (up to 5 hotels)",
+    "features": [
+     "Up to 5 properties across Miami, MiMo Biscayne, North Beach & South Beach",
+     "Multi-horizon rate shopping (7, 14, 30, 60 & 90 days out)",
+     "Direct CSV export for Cloudbeds, SynXis, Mews & Little Hotelier",
+     "Monthly in-person (North Miami / Miami Beach) or Zoom revenue review"
+    ]
+   }
+  ]
+ },
+ "61": {
+  "hotel": {
+   "id": 61,
+   "name": "The Hotel of South Beach",
+   "short_name": "The Hotel of South Beach",
+   "area": "South Beach",
+   "stars": 4.0,
+   "review_rating": 4.0,
+   "review_count": 0,
+   "est_rooms": 73,
+   "booking_engine": "Direct / Boutique",
+   "management_group": "Goldman Properties",
+   "website": "https://www.thehotelofsouthbeach.com/",
+   "website_status": "http_200",
+   "verify_url": null,
+   "primary_email": "frontdesk@thetonyhotel.com",
+   "email_verified": false,
+   "primary_phone": "(305) 531-2222",
+   "primary_address": "South Beach, FL",
+   "instagram": "@thehotelofsobe",
+   "linkedin": null,
+   "target_role": "General Manager / Owner (The Hotel of South Beach)",
+   "target_person_name": null,
+   "target_person_title": "General Manager / Owner",
+   "target_person_verified": false,
+   "target_person_source": null,
+   "all_emails": [
+    "frontdesk@thetonyhotel.com",
+    "reservations@thetonyhotel.com"
+   ],
+   "all_phones": [
+    "(305) 531-2222"
+   ]
+  },
+  "rate_intel": {
+   "has_live_rate": false,
+   "checkin": "Upcoming Stay",
+   "checkout": "Check-out",
+   "source": "no_live_quote",
+   "direct_bar": null,
+   "prev_bar": null,
+   "delta_pct": 0.0,
+   "lowest_ota_name": null,
+   "lowest_ota_price": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "comp_avg": 199,
+   "vs_comp_diff": 0,
+   "suggested_rate_bump": 12,
+   "neighbors": [
+    {
+     "id": 25,
+     "name": "Beacon South Beach Hotel",
+     "area": "South Beach",
+     "stars": 4.0,
+     "est_rooms": 75,
+     "review_rating": 4.2,
+     "price": 190,
+     "prev_price": 123,
+     "delta_pct": 54.5
+    },
+    {
+     "id": 30,
+     "name": "The Savoy Hotel & Beach Club",
+     "area": "South Beach",
+     "stars": 4.0,
+     "est_rooms": 75,
+     "review_rating": 4.5,
+     "price": 185,
+     "prev_price": 305,
+     "delta_pct": -39.3
+    },
+    {
+     "id": 31,
+     "name": "Hotel Victor South Beach",
+     "area": "South Beach",
+     "stars": 4.0,
+     "est_rooms": 91,
+     "review_rating": 4.4,
+     "price": 222,
+     "prev_price": 530,
+     "delta_pct": -58.1
+    }
+   ]
+  },
+  "out_the_door": {
+   "est_resort_fee": 39,
+   "comp_avg_resort_fee": 38,
+   "tax_rate_pct": 14,
+   "direct_tax": 33,
+   "direct_out_the_door": 271,
+   "ota_out_the_door": 271,
+   "otd_gap": 0,
+   "fee_hook": "True Checkout Total is $271/nt ($199 BAR + ~$39 resort fee + $33 tax) vs $271/nt on OTA."
+  },
+  "ai_brief": {
+   "model_used": "gemini-2.5-flash-lite (Hybrid Deterministic + Cached Engine)",
+   "cost_usd": 0.0,
+   "confidence_score": 93,
+   "headline": "YIELD EXPANSION READY: The Hotel of South Beach is in parity and priced $8/nt below South Beach comp ceiling",
+   "gm_executive_memo": "1) Parity Protected: Direct BAR ($199/nt, $271 out-the-door) is holding clean parity across OTAs. 2) Capture Neighbor Rate Lift: Beacon South Beach Hotel is at $190/nt (South Beach avg $199/nt). Given your 4.0\u2605 guest score, nudge weekend BAR up by +$12/nt to capture +$61,400/yr without occupancy loss.",
+   "voice_note_15_sec": "Hey The Hotel of South Beach team, Jasmel here in Miami\u2014quick 15-second heads up for Upcoming Stay: your direct site is at $199, OTA is showing $199, and Beacon South Beach Hotel next door is at $190. I just printed your 1-page South Beach rate sheet\u2014want me to text it over?"
+  },
+  "memory": {
+   "hotel_id": 61,
+   "hotel_name": "The Hotel of South Beach",
+   "area": "South Beach",
+   "current_bar": null,
+   "prev_bar": null,
+   "delta_pct": 0.0,
+   "comp_avg_bar": 236,
+   "recommended_bar": 236,
+   "strategy_action": "NO LIVE QUOTE YET \u2014 RUN SCRAPE OR VERIFY XOTELO KEY",
+   "strategy_rationale": "Waiting for a live OTA quote before issuing a rate change recommendation.",
+   "occupancy": {
+    "est_occupancy_pct": 74,
+    "pricing_personality": "Awaiting Live Quote",
+    "pattern_code": "NO_LIVE_QUOTE",
+    "decision_logic": "No live OTA quote stored yet for this property/date.",
+    "band_position_pct": 50,
+    "price_min": 0,
+    "price_max": 0
+   },
+   "history_timeline": [],
+   "competitor_decisions": [
+    {
+     "hotel_id": 21,
+     "name": "Pelican Hotel",
+     "area": "South Beach",
+     "bar": 245,
+     "prev_bar": 288,
+     "delta_pct": -14.9,
+     "undercut_pct": 0.0,
+     "est_occupancy_pct": 50,
+     "personality": "Last-Minute Discounter",
+     "decision_summary": "Rate dropped -14.9% across live scans to $245 (pressure index ~50%)."
+    },
+    {
+     "hotel_id": 25,
+     "name": "Beacon South Beach Hotel",
+     "area": "South Beach",
+     "bar": 190,
+     "prev_bar": 123,
+     "delta_pct": 54.5,
+     "undercut_pct": -45.8,
+     "est_occupancy_pct": 76,
+     "personality": "Passive Wholesale Leaker",
+     "decision_summary": "Live OTA undercut detected (-45.8% vs benchmark retail BAR $190). Algorithmic pressure index ~76% (0 live channels reporting)."
+    },
+    {
+     "hotel_id": 27,
+     "name": "The Marlin Hotel",
+     "area": "South Beach",
+     "bar": 322,
+     "prev_bar": 189,
+     "delta_pct": 70.4,
+     "undercut_pct": -30.7,
+     "est_occupancy_pct": 81,
+     "personality": "Passive Wholesale Leaker",
+     "decision_summary": "Live OTA undercut detected (-30.7% vs benchmark retail BAR $322). Algorithmic pressure index ~81% (0 live channels reporting)."
+    },
+    {
+     "hotel_id": 30,
+     "name": "The Savoy Hotel & Beach Club",
+     "area": "South Beach",
+     "bar": 185,
+     "prev_bar": 305,
+     "delta_pct": -39.3,
+     "undercut_pct": -8.1,
+     "est_occupancy_pct": 44,
+     "personality": "Passive Wholesale Leaker",
+     "decision_summary": "Live OTA undercut detected (-8.1% vs benchmark retail BAR $185). Algorithmic pressure index ~44% (0 live channels reporting)."
+    }
+   ],
+   "memory_logs": []
+  },
+  "ai_models": [
+   {
+    "id": "gemini-2.5-flash-lite",
+    "name": "Gemini 2.5 Flash-Lite",
+    "provider": "Google AI Studio / Vertex",
+    "role": "Primary Daily Brief & Parity Note Generator (RECOMMENDED)",
+    "input_cost_1m": "$0.10",
+    "output_cost_1m": "$0.40",
+    "monthly_42_hotels_cost": "$0.00 (Free Tier) / $0.03 paid",
+    "latency": "320ms",
+    "margin_pct": "99.97%",
+    "recommended": true,
+    "why": "Lowest cost per token in 2026 with structured JSON adherence and 1,500 req/day free tier."
+   },
+   {
+    "id": "gemini-2.5-flash",
+    "name": "Gemini 2.5 Flash",
+    "provider": "Google AI Studio",
+    "role": "Custom GM Objection Rebuttals & Multi-Step Outbound Personalizer",
+    "input_cost_1m": "$0.30",
+    "output_cost_1m": "$2.50",
+    "monthly_42_hotels_cost": "$0.00 (Free Tier) / $0.14 paid",
+    "latency": "480ms",
+    "margin_pct": "99.85%",
+    "recommended": false,
+    "why": "Ideal balance of persuasive sales copywriting and sub-second speed for live phone/walk-in prep."
+   },
+   {
+    "id": "gemini-3-flash",
+    "name": "Gemini 3.x Flash",
+    "provider": "Google AI Studio",
+    "role": "Deep Portfolio Yield & Multi-Property Strategy",
+    "input_cost_1m": "$0.75",
+    "output_cost_1m": "$3.75",
+    "monthly_42_hotels_cost": "$0.32/mo",
+    "latency": "690ms",
+    "margin_pct": "99.65%",
+    "recommended": false,
+    "why": "Next-gen thinking model for $399/mo 5-hotel portfolio clients."
+   },
+   {
+    "id": "ollama/qwen2.5:7b",
+    "name": "Local Ollama (Qwen 2.5 7B / Llama 3.1 8B)",
+    "provider": "Local Windows GPU/CPU (localhost:11434)",
+    "role": "100% Offline Zero-Key Fallback",
+    "input_cost_1m": "$0.00",
+    "output_cost_1m": "$0.00",
+    "monthly_42_hotels_cost": "$0.00/mo",
+    "latency": "1.2s local",
+    "margin_pct": "100.0%",
+    "recommended": false,
+    "why": "Zero cloud dependency; runs locally on your machine with zero API keys."
+   }
+  ],
+  "action_recommendations": [
+   {
+    "title": "1. Protect Direct Parity & Capture Out-of-State Rate Checks",
+    "detail": "Monitor Booking.com, Agoda, Expedia, and Vio.com every morning at 6 AM so third-party wholesalers never quietly undercut your direct checkout.",
+    "impact": "Est. +$68,700/yr"
+   },
+   {
+    "title": "2. Reputation-vs-Comp Positioning (+$12/nt Weekend Opportunity)",
+    "detail": "The Hotel of South Beach carries a 4.0\u2605 review score while Beacon South Beach Hotel is live at $190/nt and The Savoy Hotel & Beach Club is live at $185/nt (Comp Avg: $199/nt).",
+    "impact": "Est. +$61,400/yr"
+   },
+   {
+    "title": "3. Lock In Upcoming Miami & Stadium Compression Floors",
+    "detail": "Raise minimum BAR floors ahead of Art Basel (Dec 3-6), Hard Rock Stadium weekends, and Miami Boat Show before OTAs sell cheap base rooms.",
+    "impact": "Peak Event Protection"
+   }
+  ],
+  "miami_events": [
+   {
+    "dates": "Nov 14-16, 2026",
+    "event": "Hard Rock Stadium & Autumn Weekend Compression",
+    "recommended_lift": "+18% to +25% BAR"
+   },
+   {
+    "dates": "Dec 3-6, 2026",
+    "event": "Art Basel Miami Beach & Miami Art Week (Peak Compression)",
+    "recommended_lift": "+65% to +140% BAR"
+   },
+   {
+    "dates": "Dec 30-Jan 2, 2027",
+    "event": "New Year's Eve & Orange Bowl Week",
+    "recommended_lift": "+50% to +95% BAR"
+   },
+   {
+    "dates": "Feb 11-15, 2027",
+    "event": "Discover Boating Miami International Boat Show",
+    "recommended_lift": "+40% to +75% BAR"
+   },
+   {
+    "dates": "Feb 18-21, 2027",
+    "event": "South Beach Wine & Food Festival (SOBEWFF)",
+    "recommended_lift": "+35% to +60% BAR"
+   }
+  ],
+  "local_routes": [
+   {
+    "route_id": "route_north_mimo",
+    "name": "Route 1: MiMo Biscayne Blvd & North Miami / 79th St Causeway (5-10 mins from North Miami)",
+    "best_hours": "Tue-Thu \u00b7 10:15 AM - 11:45 AM or 2:00 PM - 3:30 PM",
+    "corridor": "Biscayne Blvd (60th-75th St) -> 79th St Causeway -> Sunny Isles / Surfside",
+    "target_areas": [
+     "Miami (MiMo / Biscayne)",
+     "Sunny Isles / North Miami"
+    ],
+    "why_it_converts": "Owner-operators and GMs work directly on property. Handing them a 1-page live comp-set & OTA sheet converts at $99/mo."
+   },
+   {
+    "route_id": "route_north_beach",
+    "name": "Route 2: North Beach Collins & Harding Corridor (60th-75th St)",
+    "best_hours": "Tue-Thu \u00b7 10:30 AM - 12:00 PM",
+    "corridor": "7500 Collins Ave south to 6000 Collins Ave",
+    "target_areas": [
+     "North Beach"
+    ],
+    "why_it_converts": "Boutique beach & all-suite hotels competing directly for weekend family and stadium overflow."
+   },
+   {
+    "route_id": "route_mid_beach",
+    "name": "Route 3: Mid-Beach Collins & Indian Creek (29th-48th St)",
+    "best_hours": "Tue-Thu \u00b7 1:45 PM - 3:30 PM",
+    "corridor": "48th St south to 29th St along Collins & Indian Creek",
+    "target_areas": [
+     "Mid-Beach"
+    ],
+    "why_it_converts": "High-ADR boutiques sensitive to third-party Vio.com / Agoda wholesale undercuts."
+   },
+   {
+    "route_id": "route_south_beach",
+    "name": "Route 4: South Beach Art Deco Walk (Ocean Dr, Collins & Washington 4th-21st St)",
+    "best_hours": "Wed-Fri \u00b7 10:30 AM - 12:00 PM or 2:00 PM - 3:30 PM",
+    "corridor": "Park once at 12th St Garage \u2014 walk Ocean Dr & Collins Ave (15 properties in 6 blocks)",
+    "target_areas": [
+     "South Beach",
+     "Miami (Wynwood / Downtown)"
+    ],
+    "why_it_converts": "Highest density of independent 30-120 room hotels in South Florida."
+   }
+  ],
+  "roi_calculator": {
+   "est_rooms": 73,
+   "assumed_occupancy_pct": 72,
+   "annual_sold_nights": 19184,
+   "adr_lift_per_night": 8,
+   "annual_adr_upside": 61400,
+   "annual_commission_saved": 68700,
+   "total_annual_roi": 130100,
+   "recommended_tier": "Small Boutique Pulse ($99/mo Flat)",
+   "monthly_investment": 99,
+   "daily_investment": 3.3,
+   "roi_multiple": 109.5
+  },
+  "call_script": {
+   "target_hotel": "The Hotel of South Beach",
+   "dial_number": "(305) 531-2222",
+   "target_persona": "General Manager / Owner (The Hotel of South Beach)",
+   "target_person_verified": false,
+   "target_person_source": null,
+   "walk_in_script": "[Walk into The Hotel of South Beach at South Beach, FL \u00b7 Target: General Manager / Owner (The Hotel of South Beach) (Goldman Properties)]\n\nYOU:\n\"Good morning! I'm Jasmel \u2014 I'm local right here in North Miami / Miami Beach and run our daily Miami Hotel Rate & Parity Brief. Look at this 1-page live scan sheet I printed for The Hotel of South Beach Team: South Beach corridor live benchmark: $199/nt (Beacon South Beach Hotel: $190, The Savoy Hotel & Beach Club: $185). Enterprise tools charge $500/month for this; we send independent South Beach hotels the daily 6 AM comp-set + OTA undercut brief for $99/month flat ($3.30/day, no contract). Can I send tomorrow's brief free for 7 mornings?\"",
+   "gatekeeper_bypass": "\"Hi there \u2014 good morning! Calling for the General Manager at The Hotel of South Beach. This is Jasmel locally here in Miami \u2014 not a guest booking call. Our live South Beach rate scanner pulled South Beach corridor live benchmark: $199/nt (Beacon South Beach Hotel: $190, The Savoy Hotel & Beach Club: $185), and I wanted to drop the 1-page comp-set & OTA check on The Hotel of South Beach Team's screen. Are they around, or what's the best email?\"",
+   "gm_opener_30_sec": "\"Hi The Hotel of South Beach Team, Jasmel here \u2014 local in North Miami / Miami Beach. Quick 25 seconds: Your South Beach corridor neighbors (Beacon South Beach Hotel at $190/nt and The Savoy Hotel & Beach Club at $185/nt) currently average $199/night in live OTA scans, while The Hotel of South Beach returned no public availability quote for Upcoming Stay. Big chains pay $500/month for software to watch this daily. We built a flat $99/month ($3.30/day) 6 AM brief specifically for independent South Beach hotels \u2014 no contract. Want me to send tomorrow's sheet free for 7 mornings so you can judge it yourself?\"",
+   "voice_ai_prompt": "You are Jasmel Acosta's local Miami hospitality assistant calling The Hotel of South Beach on (305) 531-2222. Ask politely for General Manager / Owner (The Hotel of South Beach). Share one verified live fact: South Beach corridor live benchmark: $199/nt (Beacon South Beach Hotel: $190, The Savoy Hotel & Beach Club: $185). Offer a 100% free 7-morning 6 AM rate & OTA parity email/WhatsApp brief ($99/mo flat if they keep it). Keep the call under 45 seconds.",
+   "discovery_questions": [
+    "1. \"Who currently checks Beacon South Beach Hotel, The Savoy Hotel & Beach Club, and Agoda/Booking.com rates at The Hotel of South Beach each morning?\"",
+    "2. \"Have you caught wholesalers or OTAs undercutting your Direct / Boutique direct rate on weekends?\"",
+    "3. \"At $99/mo flat (less than one third of a single room night, cancel anytime), would a 7-day free 6 AM brief save your team time?\""
+   ],
+   "objections": [
+    {
+     "objection": "\"We already use Cloudbeds / SynXis / our PMS.\"",
+     "response": "\"Direct / Boutique runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
+    },
+    {
+     "objection": "\"We're a small hotel, we check Booking.com manually.\"",
+     "response": "\"That's why we priced it at $99/mo ($3.30/day)! Manually clicking 6 OTAs and neighbors takes 20+ minutes daily and misses wholesale rates on Vio/Agoda.\""
+    },
+    {
+     "objection": "\"Send it to my email first.\"",
+     "response": "\"Sending the live The Hotel of South Beach vs Beacon South Beach Hotel & The Savoy Hotel & Beach Club sheet right now to frontdesk@thetonyhotel.com. Let's run it free for 7 mornings \u2014 no card needed.\""
+    }
+   ],
+   "trial_close": "\"I'll turn on The Hotel of South Beach's free 7-day 6:00 AM Rate Brief to frontdesk@thetonyhotel.com. If it pays for itself week one, it's just $99/month month-to-month.\""
+  },
+  "sms_templates": [
+   {
+    "label": "SMS / WhatsApp #1 \u2014 Live Rate Proof + $99/mo Offer",
+    "text": "Hi The Hotel of South Beach Team (The Hotel of South Beach) \u2014 Jasmel here locally in Miami. South Beach corridor live benchmark: $199/nt (Beacon South Beach Hotel: $190, The Savoy Hotel & Beach Club: $185). I track independent South Beach hotels for $99/mo flat (first 7 mornings free). Reply YES for your"
+   },
+   {
+    "label": "SMS / WhatsApp #2 \u2014 Comp-Set Move Alert",
+    "text": "Morning The Hotel of South Beach Team \u2014 Beacon South Beach Hotel is live at $190/nt & The Savoy Hotel & Beach Club at $185/nt in South Beach today. Happy to text your free 6 AM The Hotel of South Beach rate brief for 7 days ($99/mo after if useful). Reply STOP to opt out."
+   }
+  ],
+  "instagram_dm": "Hey The Hotel of South Beach team! Local Miami founder here \u2014 our scanner just checked South Beach corridor live benchmark: $199/nt (Beacon South Beach Hotel: $190, The Savoy Hotel & Beach Club: $185). Can I send your GM our free 7-day 6 AM comp-set brief? ($99/mo flat if helpful).",
+  "linkedin_dm": "Hi The Hotel of South Beach Team \u2014 I'm local here in North Miami and built a $99/mo flat daily rate & OTA parity brief for independent South Beach hotels (South Beach corridor live benchmark: $199/nt (Beacon South Beach Hotel: $190, The Savoy Hotel & Beach Club: $185)). Happy to send The Hotel of South Beach's 1-page live scan sheet free!",
+  "emails": [
+   {
+    "step": "Touch 1 (Day 1 \u00b7 YC 3-Sentence Rule) \u2014 Casual Subject + Live Proof + 1-Line Ask",
+    "to": "frontdesk@thetonyhotel.com",
+    "subject": "the hotel of south beach vs beacon south beach hotel rates",
+    "body": "Hi The Hotel of South Beach Team,\n\nI live right here in North Miami and built a daily 6 AM rate & OTA undercut tracker for independent South Beach hotels (Free $0 starter tier, or $99/mo flat with no contract).\n\nRight down the street in South Beach, Beacon South Beach Hotel is quoting $190/nt and The Savoy Hotel & Beach Club is at $185/nt ($199/nt avg), while The Hotel of South Beach showed no public OTA quote for Upcoming Stay.\n\nWant me to send you The Hotel of South Beach's free 6 AM rate sheet tomorrow morning (or open The Hotel of South Beach's private live demo panel at http://127.0.0.1:8317/portal?demo_hotel=61)?\n\nBest,\nJasmel Acosta\nHotel Rate Intelligence \u00b7 North Miami, FL (Reply STOP to opt out)"
+   },
+   {
+    "step": "Touch 2 (Day 4 \u00b7 YC Follow-Up #1) \u2014 Neighbor Rate Shift + 1-Line Ask",
+    "to": "frontdesk@thetonyhotel.com",
+    "subject": "re: the hotel of south beach vs beacon south beach hotel rates",
+    "body": "Hi The Hotel of South Beach Team,\n\nQuick follow-up from North Miami \u2014 Beacon South Beach Hotel ($190/nt) and The Savoy Hotel & Beach Club ($185/nt) just updated their South Beach rates ahead of upcoming weekend compression.\n\nWe already unlocked a free ($0/mo) isolated rate portal for The Hotel of South Beach so your desk doesn't spend 45+ hours a month checking OTAs by hand.\n\nShould I email over your free login link at http://127.0.0.1:8317/website?hotel_id=61#register, or reply YES and I'll send tomorrow's 6 AM sheet directly?\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
+   },
+   {
+    "step": "Touch 3 (Day 8 \u00b7 YC Follow-Up #2) \u2014 Compression Floor Check + Zero-Pressure Close",
+    "to": "frontdesk@thetonyhotel.com",
+    "subject": "the hotel of south beach weekend floor vs beacon south beach hotel",
+    "body": "Hi The Hotel of South Beach Team,\n\nLast quick note for now \u2014 we're tracking 49 Miami Beach & Biscayne hotels (including Avalon, Savoy, and Vagabond corridors) and The Hotel of South Beach currently has an estimated +$130,100/yr parity & weekend ADR upside.\n\nIf you ever want to test the free ($0) daily comp-set tracker or the $99/mo flat plan, just reply 'SEND' anytime and I'll turn it on for The Hotel of South Beach.\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
+   }
+  ],
+  "pricing_tiers": [
+   {
+    "id": "pulse",
+    "name": "Small Boutique Pulse",
+    "price_monthly": 99,
+    "setup_fee": 0,
+    "best_for": "Small independent hotels & motels (15-60 rooms) \u2014 $3.30/day",
+    "features": [
+     "Flat $99/mo (NO per-room fee \u2014 less than 1/3 of one room night)",
+     "10-neighbor hyper-local corridor comp set (North Beach, MiMo, Mid/South Beach)",
+     "Daily 6:00 AM Telegram & Email Rate + OTA Parity Brief",
+     "Live OTA Parity check across Booking.com, Agoda, Expedia, Vio.com",
+     "Month-to-month \u2014 zero annual contract or PMS integration required"
+    ]
+   },
+   {
+    "id": "pro",
+    "name": "Parity & Yield Pro",
+    "price_monthly": 199,
+    "setup_fee": 0,
+    "recommended": true,
+    "best_for": "Full-service boutiques (40-150 rooms) \u2014 Most Popular",
+    "features": [
+     "Full Greater Miami, North Beach, Sunny Isles, MiMo & South Beach matrix",
+     "Instant SMS/WhatsApp alert when Agoda, Vio, or Trip.com undercuts retail BAR",
+     "Reputation-vs-Price Positioning + Overnight Courtesy Call-Around Desk",
+     "Hard Rock Stadium, Art Basel, Boat Show & F1 Compression Radar",
+     "Live 24/7 Dashboard + Weekly 1-Page Owner/GM Printable Audit"
+    ]
+   },
+   {
+    "id": "portfolio",
+    "name": "Local Owner / Group Portfolio",
+    "price_monthly": 399,
+    "setup_fee": 0,
+    "best_for": "Multi-property owners & management groups (up to 5 hotels)",
+    "features": [
+     "Up to 5 properties across Miami, MiMo Biscayne, North Beach & South Beach",
+     "Multi-horizon rate shopping (7, 14, 30, 60 & 90 days out)",
+     "Direct CSV export for Cloudbeds, SynXis, Mews & Little Hotelier",
+     "Monthly in-person (North Miami / Miami Beach) or Zoom revenue review"
+    ]
+   }
+  ]
+ },
+ "62": {
+  "hotel": {
+   "id": 62,
+   "name": "Hotel Gaythering",
+   "short_name": "Hotel Gaythering",
+   "area": "South Beach",
+   "stars": 3.5,
+   "review_rating": 3.5,
+   "review_count": 0,
+   "est_rooms": 23,
+   "booking_engine": "Direct / Boutique",
+   "management_group": "Independent Boutique",
+   "website": "https://www.gaythering.com/",
+   "website_status": "http_200",
+   "verify_url": null,
+   "primary_email": "info@thegaythering.com",
+   "email_verified": false,
+   "primary_phone": "(786) 284-1176",
+   "primary_address": "South Beach, FL",
+   "instagram": null,
+   "linkedin": null,
+   "target_role": "General Manager / Owner (Hotel Gaythering)",
+   "target_person_name": null,
+   "target_person_title": "General Manager / Owner",
+   "target_person_verified": false,
+   "target_person_source": null,
+   "all_emails": [
+    "info@thegaythering.com"
+   ],
+   "all_phones": [
+    "(786) 284-1176"
+   ]
+  },
+  "rate_intel": {
+   "has_live_rate": false,
+   "checkin": "Upcoming Stay",
+   "checkout": "Check-out",
+   "source": "no_live_quote",
+   "direct_bar": null,
+   "prev_bar": null,
+   "delta_pct": 0.0,
+   "lowest_ota_name": null,
+   "lowest_ota_price": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "comp_avg": 230,
+   "vs_comp_diff": 0,
+   "suggested_rate_bump": 12,
+   "neighbors": [
+    {
+     "id": 26,
+     "name": "Waldorf Towers South Beach",
+     "area": "South Beach",
+     "stars": 3.5,
+     "est_rooms": 44,
+     "review_rating": 4.8,
+     "price": 304,
+     "prev_price": 220,
+     "delta_pct": 38.2
+    },
+    {
+     "id": 24,
+     "name": "Cavalier South Beach Hotel",
+     "area": "South Beach",
+     "stars": 3.5,
+     "est_rooms": 45,
+     "review_rating": 4.0,
+     "price": 217,
+     "prev_price": 132,
+     "delta_pct": 64.4
+    },
+    {
+     "id": 20,
+     "name": "The Colony Hotel",
+     "area": "South Beach",
+     "stars": 3.5,
+     "est_rooms": 50,
+     "review_rating": 3.7,
+     "price": 169,
+     "prev_price": 114,
+     "delta_pct": 48.2
+    }
+   ]
+  },
+  "out_the_door": {
+   "est_resort_fee": 29,
+   "comp_avg_resort_fee": 38,
+   "tax_rate_pct": 14,
+   "direct_tax": 36,
+   "direct_out_the_door": 295,
+   "ota_out_the_door": 295,
+   "otd_gap": 0,
+   "fee_hook": "Lower Resort Fee (~$29/nt vs ~$38/nt corridor avg): Your true checkout total ($295/nt) is cleaner than competitors."
+  },
+  "ai_brief": {
+   "model_used": "gemini-2.5-flash-lite (Hybrid Deterministic + Cached Engine)",
+   "cost_usd": 0.0,
+   "confidence_score": 93,
+   "headline": "YIELD EXPANSION READY: Hotel Gaythering is in parity and priced $8/nt below South Beach comp ceiling",
+   "gm_executive_memo": "1) Parity Protected: Direct BAR ($230/nt, $295 out-the-door) is holding clean parity across OTAs. 2) Capture Neighbor Rate Lift: Waldorf Towers South Beach is at $304/nt (South Beach avg $230/nt). Given your 3.5\u2605 guest score, nudge weekend BAR up by +$12/nt to capture +$21,800/yr without occupancy loss.",
+   "voice_note_15_sec": "Hey Hotel Gaythering team, Jasmel here in Miami\u2014quick 15-second heads up for Upcoming Stay: your direct site is at $230, OTA is showing $230, and Waldorf Towers South Beach next door is at $304. I just printed your 1-page South Beach rate sheet\u2014want me to text it over?"
+  },
+  "memory": {
+   "hotel_id": 62,
+   "hotel_name": "Hotel Gaythering",
+   "area": "South Beach",
+   "current_bar": null,
+   "prev_bar": null,
+   "delta_pct": 0.0,
+   "comp_avg_bar": 239,
+   "recommended_bar": 239,
+   "strategy_action": "NO LIVE QUOTE YET \u2014 RUN SCRAPE OR VERIFY XOTELO KEY",
+   "strategy_rationale": "Waiting for a live OTA quote before issuing a rate change recommendation.",
+   "occupancy": {
+    "est_occupancy_pct": 74,
+    "pricing_personality": "Awaiting Live Quote",
+    "pattern_code": "NO_LIVE_QUOTE",
+    "decision_logic": "No live OTA quote stored yet for this property/date.",
+    "band_position_pct": 50,
+    "price_min": 0,
+    "price_max": 0
+   },
+   "history_timeline": [],
+   "competitor_decisions": [
+    {
+     "hotel_id": 20,
+     "name": "The Colony Hotel",
+     "area": "South Beach",
+     "bar": 169,
+     "prev_bar": 114,
+     "delta_pct": 48.2,
+     "undercut_pct": -10.1,
+     "est_occupancy_pct": 71,
+     "personality": "Passive Wholesale Leaker",
+     "decision_summary": "Live OTA undercut detected (-10.1% vs benchmark retail BAR $169). Algorithmic pressure index ~71% (0 live channels reporting)."
+    },
+    {
+     "hotel_id": 23,
+     "name": "Avalon Hotel South Beach",
+     "area": "South Beach",
+     "bar": 238,
+     "prev_bar": 204,
+     "delta_pct": 16.7,
+     "undercut_pct": 0.0,
+     "est_occupancy_pct": 73,
+     "personality": "Steady Tier Holder",
+     "decision_summary": "Holding $238/nt across live scans (pressure index ~73%, band $153-$578)."
+    },
+    {
+     "hotel_id": 24,
+     "name": "Cavalier South Beach Hotel",
+     "area": "South Beach",
+     "bar": 217,
+     "prev_bar": 132,
+     "delta_pct": 64.4,
+     "undercut_pct": -20.7,
+     "est_occupancy_pct": 75,
+     "personality": "Passive Wholesale Leaker",
+     "decision_summary": "Live OTA undercut detected (-20.7% vs benchmark retail BAR $217). Algorithmic pressure index ~75% (0 live channels reporting)."
+    },
+    {
+     "hotel_id": 26,
+     "name": "Waldorf Towers South Beach",
+     "area": "South Beach",
+     "bar": 304,
+     "prev_bar": 220,
+     "delta_pct": 38.2,
+     "undercut_pct": -26.3,
+     "est_occupancy_pct": 85,
+     "personality": "Passive Wholesale Leaker",
+     "decision_summary": "Live OTA undercut detected (-26.3% vs benchmark retail BAR $304). Algorithmic pressure index ~85% (0 live channels reporting)."
+    },
+    {
+     "hotel_id": 42,
+     "name": "Clevelander South Beach Hotel",
+     "area": "South Beach",
+     "bar": 265,
+     "prev_bar": 170,
+     "delta_pct": 55.9,
+     "undercut_pct": -59.2,
+     "est_occupancy_pct": 81,
+     "personality": "Passive Wholesale Leaker",
+     "decision_summary": "Live OTA undercut detected (-59.2% vs benchmark retail BAR $265). Algorithmic pressure index ~81% (0 live channels reporting)."
+    }
+   ],
+   "memory_logs": []
+  },
+  "ai_models": [
+   {
+    "id": "gemini-2.5-flash-lite",
+    "name": "Gemini 2.5 Flash-Lite",
+    "provider": "Google AI Studio / Vertex",
+    "role": "Primary Daily Brief & Parity Note Generator (RECOMMENDED)",
+    "input_cost_1m": "$0.10",
+    "output_cost_1m": "$0.40",
+    "monthly_42_hotels_cost": "$0.00 (Free Tier) / $0.03 paid",
+    "latency": "320ms",
+    "margin_pct": "99.97%",
+    "recommended": true,
+    "why": "Lowest cost per token in 2026 with structured JSON adherence and 1,500 req/day free tier."
+   },
+   {
+    "id": "gemini-2.5-flash",
+    "name": "Gemini 2.5 Flash",
+    "provider": "Google AI Studio",
+    "role": "Custom GM Objection Rebuttals & Multi-Step Outbound Personalizer",
+    "input_cost_1m": "$0.30",
+    "output_cost_1m": "$2.50",
+    "monthly_42_hotels_cost": "$0.00 (Free Tier) / $0.14 paid",
+    "latency": "480ms",
+    "margin_pct": "99.85%",
+    "recommended": false,
+    "why": "Ideal balance of persuasive sales copywriting and sub-second speed for live phone/walk-in prep."
+   },
+   {
+    "id": "gemini-3-flash",
+    "name": "Gemini 3.x Flash",
+    "provider": "Google AI Studio",
+    "role": "Deep Portfolio Yield & Multi-Property Strategy",
+    "input_cost_1m": "$0.75",
+    "output_cost_1m": "$3.75",
+    "monthly_42_hotels_cost": "$0.32/mo",
+    "latency": "690ms",
+    "margin_pct": "99.65%",
+    "recommended": false,
+    "why": "Next-gen thinking model for $399/mo 5-hotel portfolio clients."
+   },
+   {
+    "id": "ollama/qwen2.5:7b",
+    "name": "Local Ollama (Qwen 2.5 7B / Llama 3.1 8B)",
+    "provider": "Local Windows GPU/CPU (localhost:11434)",
+    "role": "100% Offline Zero-Key Fallback",
+    "input_cost_1m": "$0.00",
+    "output_cost_1m": "$0.00",
+    "monthly_42_hotels_cost": "$0.00/mo",
+    "latency": "1.2s local",
+    "margin_pct": "100.0%",
+    "recommended": false,
+    "why": "Zero cloud dependency; runs locally on your machine with zero API keys."
+   }
+  ],
+  "action_recommendations": [
+   {
+    "title": "1. Protect Direct Parity & Capture Out-of-State Rate Checks",
+    "detail": "Monitor Booking.com, Agoda, Expedia, and Vio.com every morning at 6 AM so third-party wholesalers never quietly undercut your direct checkout.",
+    "impact": "Est. +$25,000/yr"
+   },
+   {
+    "title": "2. Reputation-vs-Comp Positioning (+$12/nt Weekend Opportunity)",
+    "detail": "Hotel Gaythering carries a 3.5\u2605 review score while Waldorf Towers South Beach is live at $304/nt and Cavalier South Beach Hotel is live at $217/nt (Comp Avg: $230/nt).",
+    "impact": "Est. +$21,800/yr"
+   },
+   {
+    "title": "3. Lock In Upcoming Miami & Stadium Compression Floors",
+    "detail": "Raise minimum BAR floors ahead of Art Basel (Dec 3-6), Hard Rock Stadium weekends, and Miami Boat Show before OTAs sell cheap base rooms.",
+    "impact": "Peak Event Protection"
+   }
+  ],
+  "miami_events": [
+   {
+    "dates": "Nov 14-16, 2026",
+    "event": "Hard Rock Stadium & Autumn Weekend Compression",
+    "recommended_lift": "+18% to +25% BAR"
+   },
+   {
+    "dates": "Dec 3-6, 2026",
+    "event": "Art Basel Miami Beach & Miami Art Week (Peak Compression)",
+    "recommended_lift": "+65% to +140% BAR"
+   },
+   {
+    "dates": "Dec 30-Jan 2, 2027",
+    "event": "New Year's Eve & Orange Bowl Week",
+    "recommended_lift": "+50% to +95% BAR"
+   },
+   {
+    "dates": "Feb 11-15, 2027",
+    "event": "Discover Boating Miami International Boat Show",
+    "recommended_lift": "+40% to +75% BAR"
+   },
+   {
+    "dates": "Feb 18-21, 2027",
+    "event": "South Beach Wine & Food Festival (SOBEWFF)",
+    "recommended_lift": "+35% to +60% BAR"
+   }
+  ],
+  "local_routes": [
+   {
+    "route_id": "route_north_mimo",
+    "name": "Route 1: MiMo Biscayne Blvd & North Miami / 79th St Causeway (5-10 mins from North Miami)",
+    "best_hours": "Tue-Thu \u00b7 10:15 AM - 11:45 AM or 2:00 PM - 3:30 PM",
+    "corridor": "Biscayne Blvd (60th-75th St) -> 79th St Causeway -> Sunny Isles / Surfside",
+    "target_areas": [
+     "Miami (MiMo / Biscayne)",
+     "Sunny Isles / North Miami"
+    ],
+    "why_it_converts": "Owner-operators and GMs work directly on property. Handing them a 1-page live comp-set & OTA sheet converts at $99/mo."
+   },
+   {
+    "route_id": "route_north_beach",
+    "name": "Route 2: North Beach Collins & Harding Corridor (60th-75th St)",
+    "best_hours": "Tue-Thu \u00b7 10:30 AM - 12:00 PM",
+    "corridor": "7500 Collins Ave south to 6000 Collins Ave",
+    "target_areas": [
+     "North Beach"
+    ],
+    "why_it_converts": "Boutique beach & all-suite hotels competing directly for weekend family and stadium overflow."
+   },
+   {
+    "route_id": "route_mid_beach",
+    "name": "Route 3: Mid-Beach Collins & Indian Creek (29th-48th St)",
+    "best_hours": "Tue-Thu \u00b7 1:45 PM - 3:30 PM",
+    "corridor": "48th St south to 29th St along Collins & Indian Creek",
+    "target_areas": [
+     "Mid-Beach"
+    ],
+    "why_it_converts": "High-ADR boutiques sensitive to third-party Vio.com / Agoda wholesale undercuts."
+   },
+   {
+    "route_id": "route_south_beach",
+    "name": "Route 4: South Beach Art Deco Walk (Ocean Dr, Collins & Washington 4th-21st St)",
+    "best_hours": "Wed-Fri \u00b7 10:30 AM - 12:00 PM or 2:00 PM - 3:30 PM",
+    "corridor": "Park once at 12th St Garage \u2014 walk Ocean Dr & Collins Ave (15 properties in 6 blocks)",
+    "target_areas": [
+     "South Beach",
+     "Miami (Wynwood / Downtown)"
+    ],
+    "why_it_converts": "Highest density of independent 30-120 room hotels in South Florida."
+   }
+  ],
+  "roi_calculator": {
+   "est_rooms": 23,
+   "assumed_occupancy_pct": 72,
+   "annual_sold_nights": 6044,
+   "adr_lift_per_night": 9,
+   "annual_adr_upside": 21800,
+   "annual_commission_saved": 25000,
+   "total_annual_roi": 46800,
+   "recommended_tier": "Small Boutique Pulse ($99/mo Flat)",
+   "monthly_investment": 99,
+   "daily_investment": 3.3,
+   "roi_multiple": 39.4
+  },
+  "call_script": {
+   "target_hotel": "Hotel Gaythering",
+   "dial_number": "(786) 284-1176",
+   "target_persona": "General Manager / Owner (Hotel Gaythering)",
+   "target_person_verified": false,
+   "target_person_source": null,
+   "walk_in_script": "[Walk into Hotel Gaythering at South Beach, FL \u00b7 Target: General Manager / Owner (Hotel Gaythering) (Independent Boutique)]\n\nYOU:\n\"Good morning! I'm Jasmel \u2014 I'm local right here in North Miami / Miami Beach and run our daily Miami Hotel Rate & Parity Brief. Look at this 1-page live scan sheet I printed for Hotel Gaythering Team: South Beach corridor live benchmark: $230/nt (Waldorf Towers South Beach: $304, Cavalier South Beach Hotel: $217). Enterprise tools charge $500/month for this; we send independent South Beach hotels the daily 6 AM comp-set + OTA undercut brief for $99/month flat ($3.30/day, no contract). Can I send tomorrow's brief free for 7 mornings?\"",
+   "gatekeeper_bypass": "\"Hi there \u2014 good morning! Calling for the General Manager at Hotel Gaythering. This is Jasmel locally here in Miami \u2014 not a guest booking call. Our live South Beach rate scanner pulled South Beach corridor live benchmark: $230/nt (Waldorf Towers South Beach: $304, Cavalier South Beach Hotel: $217), and I wanted to drop the 1-page comp-set & OTA check on Hotel Gaythering Team's screen. Are they around, or what's the best email?\"",
+   "gm_opener_30_sec": "\"Hi Hotel Gaythering Team, Jasmel here \u2014 local in North Miami / Miami Beach. Quick 25 seconds: Your South Beach corridor neighbors (Waldorf Towers South Beach at $304/nt and Cavalier South Beach Hotel at $217/nt) currently average $230/night in live OTA scans, while Hotel Gaythering returned no public availability quote for Upcoming Stay. Big chains pay $500/month for software to watch this daily. We built a flat $99/month ($3.30/day) 6 AM brief specifically for independent South Beach hotels \u2014 no contract. Want me to send tomorrow's sheet free for 7 mornings so you can judge it yourself?\"",
+   "voice_ai_prompt": "You are Jasmel Acosta's local Miami hospitality assistant calling Hotel Gaythering on (786) 284-1176. Ask politely for General Manager / Owner (Hotel Gaythering). Share one verified live fact: South Beach corridor live benchmark: $230/nt (Waldorf Towers South Beach: $304, Cavalier South Beach Hotel: $217). Offer a 100% free 7-morning 6 AM rate & OTA parity email/WhatsApp brief ($99/mo flat if they keep it). Keep the call under 45 seconds.",
+   "discovery_questions": [
+    "1. \"Who currently checks Waldorf Towers South Beach, Cavalier South Beach Hotel, and Agoda/Booking.com rates at Hotel Gaythering each morning?\"",
+    "2. \"Have you caught wholesalers or OTAs undercutting your Direct / Boutique direct rate on weekends?\"",
+    "3. \"At $99/mo flat (less than one third of a single room night, cancel anytime), would a 7-day free 6 AM brief save your team time?\""
+   ],
+   "objections": [
+    {
+     "objection": "\"We already use Cloudbeds / SynXis / our PMS.\"",
+     "response": "\"Direct / Boutique runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
+    },
+    {
+     "objection": "\"We're a small hotel, we check Booking.com manually.\"",
+     "response": "\"That's why we priced it at $99/mo ($3.30/day)! Manually clicking 6 OTAs and neighbors takes 20+ minutes daily and misses wholesale rates on Vio/Agoda.\""
+    },
+    {
+     "objection": "\"Send it to my email first.\"",
+     "response": "\"Sending the live Hotel Gaythering vs Waldorf Towers South Beach & Cavalier South Beach Hotel sheet right now to info@thegaythering.com. Let's run it free for 7 mornings \u2014 no card needed.\""
+    }
+   ],
+   "trial_close": "\"I'll turn on Hotel Gaythering's free 7-day 6:00 AM Rate Brief to info@thegaythering.com. If it pays for itself week one, it's just $99/month month-to-month.\""
+  },
+  "sms_templates": [
+   {
+    "label": "SMS / WhatsApp #1 \u2014 Live Rate Proof + $99/mo Offer",
+    "text": "Hi Hotel Gaythering Team (Hotel Gaythering) \u2014 Jasmel here locally in Miami. South Beach corridor live benchmark: $230/nt (Waldorf Towers South Beach: $304, Cavalier South Beach Hotel: $217). I track independent South Beach hotels for $99/mo flat (first 7 mornings free). Reply YES for your 1-page sheet or"
+   },
+   {
+    "label": "SMS / WhatsApp #2 \u2014 Comp-Set Move Alert",
+    "text": "Morning Hotel Gaythering Team \u2014 Waldorf Towers South Beach is live at $304/nt & Cavalier South Beach Hotel at $217/nt in South Beach today. Happy to text your free 6 AM Hotel Gaythering rate brief for 7 days ($99/mo after if useful). Reply STOP to opt out."
+   }
+  ],
+  "instagram_dm": "Hey Hotel Gaythering team! Local Miami founder here \u2014 our scanner just checked South Beach corridor live benchmark: $230/nt (Waldorf Towers South Beach: $304, Cavalier South Beach Hotel: $217). Can I send your GM our free 7-day 6 AM comp-set brief? ($99/mo flat if helpful).",
+  "linkedin_dm": "Hi Hotel Gaythering Team \u2014 I'm local here in North Miami and built a $99/mo flat daily rate & OTA parity brief for independent South Beach hotels (South Beach corridor live benchmark: $230/nt (Waldorf Towers South Beach: $304, Cavalier South Beach Hotel: $217)). Happy to send Hotel Gaythering's 1-page live scan sheet free!",
+  "emails": [
+   {
+    "step": "Touch 1 (Day 1 \u00b7 YC 3-Sentence Rule) \u2014 Casual Subject + Live Proof + 1-Line Ask",
+    "to": "info@thegaythering.com",
+    "subject": "hotel gaythering vs waldorf towers south beach rates",
+    "body": "Hi Hotel Gaythering Team,\n\nI live right here in North Miami and built a daily 6 AM rate & OTA undercut tracker for independent South Beach hotels (Free $0 starter tier, or $99/mo flat with no contract).\n\nRight down the street in South Beach, Waldorf Towers South Beach is quoting $304/nt and Cavalier South Beach Hotel is at $217/nt ($230/nt avg), while Hotel Gaythering showed no public OTA quote for Upcoming Stay.\n\nWant me to send you Hotel Gaythering's free 6 AM rate sheet tomorrow morning (or open Hotel Gaythering's private live demo panel at http://127.0.0.1:8317/portal?demo_hotel=62)?\n\nBest,\nJasmel Acosta\nHotel Rate Intelligence \u00b7 North Miami, FL (Reply STOP to opt out)"
+   },
+   {
+    "step": "Touch 2 (Day 4 \u00b7 YC Follow-Up #1) \u2014 Neighbor Rate Shift + 1-Line Ask",
+    "to": "info@thegaythering.com",
+    "subject": "re: hotel gaythering vs waldorf towers south beach rates",
+    "body": "Hi Hotel Gaythering Team,\n\nQuick follow-up from North Miami \u2014 Waldorf Towers South Beach ($304/nt) and Cavalier South Beach Hotel ($217/nt) just updated their South Beach rates ahead of upcoming weekend compression.\n\nWe already unlocked a free ($0/mo) isolated rate portal for Hotel Gaythering so your desk doesn't spend 45+ hours a month checking OTAs by hand.\n\nShould I email over your free login link at http://127.0.0.1:8317/website?hotel_id=62#register, or reply YES and I'll send tomorrow's 6 AM sheet directly?\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
+   },
+   {
+    "step": "Touch 3 (Day 8 \u00b7 YC Follow-Up #2) \u2014 Compression Floor Check + Zero-Pressure Close",
+    "to": "info@thegaythering.com",
+    "subject": "hotel gaythering weekend floor vs waldorf towers south beach",
+    "body": "Hi Hotel Gaythering Team,\n\nLast quick note for now \u2014 we're tracking 49 Miami Beach & Biscayne hotels (including Avalon, Savoy, and Vagabond corridors) and Hotel Gaythering currently has an estimated +$46,800/yr parity & weekend ADR upside.\n\nIf you ever want to test the free ($0) daily comp-set tracker or the $99/mo flat plan, just reply 'SEND' anytime and I'll turn it on for Hotel Gaythering.\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
+   }
+  ],
+  "pricing_tiers": [
+   {
+    "id": "pulse",
+    "name": "Small Boutique Pulse",
+    "price_monthly": 99,
+    "setup_fee": 0,
+    "best_for": "Small independent hotels & motels (15-60 rooms) \u2014 $3.30/day",
+    "features": [
+     "Flat $99/mo (NO per-room fee \u2014 less than 1/3 of one room night)",
+     "10-neighbor hyper-local corridor comp set (North Beach, MiMo, Mid/South Beach)",
+     "Daily 6:00 AM Telegram & Email Rate + OTA Parity Brief",
+     "Live OTA Parity check across Booking.com, Agoda, Expedia, Vio.com",
+     "Month-to-month \u2014 zero annual contract or PMS integration required"
+    ]
+   },
+   {
+    "id": "pro",
+    "name": "Parity & Yield Pro",
+    "price_monthly": 199,
+    "setup_fee": 0,
+    "recommended": true,
+    "best_for": "Full-service boutiques (40-150 rooms) \u2014 Most Popular",
+    "features": [
+     "Full Greater Miami, North Beach, Sunny Isles, MiMo & South Beach matrix",
+     "Instant SMS/WhatsApp alert when Agoda, Vio, or Trip.com undercuts retail BAR",
+     "Reputation-vs-Price Positioning + Overnight Courtesy Call-Around Desk",
+     "Hard Rock Stadium, Art Basel, Boat Show & F1 Compression Radar",
+     "Live 24/7 Dashboard + Weekly 1-Page Owner/GM Printable Audit"
+    ]
+   },
+   {
+    "id": "portfolio",
+    "name": "Local Owner / Group Portfolio",
+    "price_monthly": 399,
+    "setup_fee": 0,
+    "best_for": "Multi-property owners & management groups (up to 5 hotels)",
+    "features": [
+     "Up to 5 properties across Miami, MiMo Biscayne, North Beach & South Beach",
+     "Multi-horizon rate shopping (7, 14, 30, 60 & 90 days out)",
+     "Direct CSV export for Cloudbeds, SynXis, Mews & Little Hotelier",
+     "Monthly in-person (North Miami / Miami Beach) or Zoom revenue review"
+    ]
+   }
+  ]
+ },
+ "63": {
+  "hotel": {
+   "id": 63,
+   "name": "Hotel St. Michel Coral Gables",
+   "short_name": "Hotel St. Michel Coral Gables",
+   "area": "Miami (Coral Gables)",
+   "stars": 3.5,
+   "review_rating": 3.5,
+   "review_count": 0,
+   "est_rooms": 28,
+   "booking_engine": "Direct / Boutique",
+   "management_group": "Independent Boutique",
+   "website": "https://www.hotelstmichel.com/",
+   "website_status": "http_200",
+   "verify_url": null,
+   "primary_email": "reservations@hotelstmichel.com",
+   "email_verified": false,
+   "primary_phone": "(305) 444-1666",
+   "primary_address": "Miami (Coral Gables), FL",
+   "instagram": null,
+   "linkedin": null,
+   "target_role": "General Manager / Owner (Hotel St. Michel Coral Gables)",
+   "target_person_name": null,
+   "target_person_title": "General Manager / Owner",
+   "target_person_verified": false,
+   "target_person_source": null,
+   "all_emails": [
+    "reservations@hotelstmichel.com"
+   ],
+   "all_phones": [
+    "(305) 444-1666"
+   ]
+  },
+  "rate_intel": {
+   "has_live_rate": false,
+   "checkin": "Upcoming Stay",
+   "checkout": "Check-out",
+   "source": "no_live_quote",
+   "direct_bar": null,
+   "prev_bar": null,
+   "delta_pct": 0.0,
+   "lowest_ota_name": null,
+   "lowest_ota_price": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "comp_avg": 145,
+   "vs_comp_diff": 0,
+   "suggested_rate_bump": 12,
+   "neighbors": [
+    {
+     "id": 8,
+     "name": "The New Yorker Boutique Hotel (MiMo)",
+     "area": "Miami (MiMo / Biscayne)",
+     "stars": 3.5,
+     "est_rooms": 30,
+     "review_rating": 3.4,
+     "price": 112,
+     "prev_price": 166,
+     "delta_pct": -32.5
+    },
+    {
+     "id": 9,
+     "name": "The Biscayne Hotel (MiMo)",
+     "area": "Miami (MiMo / Biscayne)",
+     "stars": 3.5,
+     "est_rooms": 32,
+     "review_rating": 3.7,
+     "price": 128,
+     "prev_price": 82,
+     "delta_pct": 56.1
+    },
+    {
+     "id": 3,
+     "name": "Park Royal Miami Beach",
+     "area": "North Beach",
+     "stars": 3.5,
+     "est_rooms": 42,
+     "review_rating": 4.2,
+     "price": 195,
+     "prev_price": 241,
+     "delta_pct": -19.1
+    }
+   ]
+  },
+  "out_the_door": {
+   "est_resort_fee": 29,
+   "comp_avg_resort_fee": 38,
+   "tax_rate_pct": 14,
+   "direct_tax": 24,
+   "direct_out_the_door": 198,
+   "ota_out_the_door": 198,
+   "otd_gap": 0,
+   "fee_hook": "Lower Resort Fee (~$29/nt vs ~$38/nt corridor avg): Your true checkout total ($198/nt) is cleaner than competitors."
+  },
+  "ai_brief": {
+   "model_used": "gemini-2.5-flash-lite (Hybrid Deterministic + Cached Engine)",
+   "cost_usd": 0.0,
+   "confidence_score": 93,
+   "headline": "YIELD EXPANSION READY: Hotel St. Michel Coral Gables is in parity and priced $8/nt below Miami (Coral Gables) comp ceiling",
+   "gm_executive_memo": "1) Parity Protected: Direct BAR ($145/nt, $198 out-the-door) is holding clean parity across OTAs. 2) Capture Neighbor Rate Lift: The New Yorker Boutique Hotel (MiMo) is at $112/nt (Miami (Coral Gables) avg $145/nt). Given your 3.5\u2605 guest score, nudge weekend BAR up by +$12/nt to capture +$23,500/yr without occupancy loss.",
+   "voice_note_15_sec": "Hey Hotel St. Michel Coral Gables team, Jasmel here in Miami\u2014quick 15-second heads up for Upcoming Stay: your direct site is at $145, OTA is showing $145, and The New Yorker Boutique Hotel (MiMo) next door is at $112. I just printed your 1-page Miami (Coral Gables) rate sheet\u2014want me to text it over?"
+  },
+  "memory": {
+   "hotel_id": 63,
+   "hotel_name": "Hotel St. Michel Coral Gables",
+   "area": "Miami (Coral Gables)",
+   "current_bar": null,
+   "prev_bar": null,
+   "delta_pct": 0.0,
+   "comp_avg_bar": 119,
+   "recommended_bar": 119,
+   "strategy_action": "NO LIVE QUOTE YET \u2014 RUN SCRAPE OR VERIFY XOTELO KEY",
+   "strategy_rationale": "Waiting for a live OTA quote before issuing a rate change recommendation.",
+   "occupancy": {
+    "est_occupancy_pct": 74,
+    "pricing_personality": "Awaiting Live Quote",
+    "pattern_code": "NO_LIVE_QUOTE",
+    "decision_logic": "No live OTA quote stored yet for this property/date.",
+    "band_position_pct": 50,
+    "price_min": 0,
+    "price_max": 0
+   },
+   "history_timeline": [],
+   "competitor_decisions": [
+    {
+     "hotel_id": 1,
+     "name": "Seaside All Suites Hotel",
+     "area": "North Beach",
+     "bar": 82,
+     "prev_bar": 149,
+     "delta_pct": -45.0,
+     "undercut_pct": -11.0,
+     "est_occupancy_pct": 44,
+     "personality": "Passive Wholesale Leaker",
+     "decision_summary": "Live OTA undercut detected (-11.0% vs benchmark retail BAR $82). Algorithmic pressure index ~44% (0 live channels reporting)."
+    },
+    {
+     "hotel_id": 2,
+     "name": "Waterside Hotel & Suites",
+     "area": "North Beach",
+     "bar": 129,
+     "prev_bar": 79,
+     "delta_pct": 63.3,
+     "undercut_pct": 0.0,
+     "est_occupancy_pct": 79,
+     "personality": "Early Compression Yielder",
+     "decision_summary": "Rate rose +63.3% across live scans to $129 (pressure index ~79%)."
+    },
+    {
+     "hotel_id": 3,
+     "name": "Park Royal Miami Beach",
+     "area": "North Beach",
+     "bar": 195,
+     "prev_bar": 241,
+     "delta_pct": -19.1,
+     "undercut_pct": -12.3,
+     "est_occupancy_pct": 58,
+     "personality": "Passive Wholesale Leaker",
+     "decision_summary": "Live OTA undercut detected (-12.3% vs benchmark retail BAR $195). Algorithmic pressure index ~58% (0 live channels reporting)."
+    },
+    {
+     "hotel_id": 4,
+     "name": "Oceanside Hotel + Suites",
+     "area": "North Beach",
+     "bar": 71,
+     "prev_bar": 131,
+     "delta_pct": -45.8,
+     "undercut_pct": 0.0,
+     "est_occupancy_pct": 44,
+     "personality": "Last-Minute Discounter",
+     "decision_summary": "Rate dropped -45.8% across live scans to $71 (pressure index ~44%)."
+    }
+   ],
+   "memory_logs": []
+  },
+  "ai_models": [
+   {
+    "id": "gemini-2.5-flash-lite",
+    "name": "Gemini 2.5 Flash-Lite",
+    "provider": "Google AI Studio / Vertex",
+    "role": "Primary Daily Brief & Parity Note Generator (RECOMMENDED)",
+    "input_cost_1m": "$0.10",
+    "output_cost_1m": "$0.40",
+    "monthly_42_hotels_cost": "$0.00 (Free Tier) / $0.03 paid",
+    "latency": "320ms",
+    "margin_pct": "99.97%",
+    "recommended": true,
+    "why": "Lowest cost per token in 2026 with structured JSON adherence and 1,500 req/day free tier."
+   },
+   {
+    "id": "gemini-2.5-flash",
+    "name": "Gemini 2.5 Flash",
+    "provider": "Google AI Studio",
+    "role": "Custom GM Objection Rebuttals & Multi-Step Outbound Personalizer",
+    "input_cost_1m": "$0.30",
+    "output_cost_1m": "$2.50",
+    "monthly_42_hotels_cost": "$0.00 (Free Tier) / $0.14 paid",
+    "latency": "480ms",
+    "margin_pct": "99.85%",
+    "recommended": false,
+    "why": "Ideal balance of persuasive sales copywriting and sub-second speed for live phone/walk-in prep."
+   },
+   {
+    "id": "gemini-3-flash",
+    "name": "Gemini 3.x Flash",
+    "provider": "Google AI Studio",
+    "role": "Deep Portfolio Yield & Multi-Property Strategy",
+    "input_cost_1m": "$0.75",
+    "output_cost_1m": "$3.75",
+    "monthly_42_hotels_cost": "$0.32/mo",
+    "latency": "690ms",
+    "margin_pct": "99.65%",
+    "recommended": false,
+    "why": "Next-gen thinking model for $399/mo 5-hotel portfolio clients."
+   },
+   {
+    "id": "ollama/qwen2.5:7b",
+    "name": "Local Ollama (Qwen 2.5 7B / Llama 3.1 8B)",
+    "provider": "Local Windows GPU/CPU (localhost:11434)",
+    "role": "100% Offline Zero-Key Fallback",
+    "input_cost_1m": "$0.00",
+    "output_cost_1m": "$0.00",
+    "monthly_42_hotels_cost": "$0.00/mo",
+    "latency": "1.2s local",
+    "margin_pct": "100.0%",
+    "recommended": false,
+    "why": "Zero cloud dependency; runs locally on your machine with zero API keys."
+   }
+  ],
+  "action_recommendations": [
+   {
+    "title": "1. Protect Direct Parity & Capture Out-of-State Rate Checks",
+    "detail": "Monitor Booking.com, Agoda, Expedia, and Vio.com every morning at 6 AM so third-party wholesalers never quietly undercut your direct checkout.",
+    "impact": "Est. +$19,200/yr"
+   },
+   {
+    "title": "2. Reputation-vs-Comp Positioning (+$12/nt Weekend Opportunity)",
+    "detail": "Hotel St. Michel Coral Gables carries a 3.5\u2605 review score while The New Yorker Boutique Hotel (MiMo) is live at $112/nt and The Biscayne Hotel (MiMo) is live at $128/nt (Comp Avg: $145/nt).",
+    "impact": "Est. +$23,500/yr"
+   },
+   {
+    "title": "3. Lock In Upcoming Miami & Stadium Compression Floors",
+    "detail": "Raise minimum BAR floors ahead of Art Basel (Dec 3-6), Hard Rock Stadium weekends, and Miami Boat Show before OTAs sell cheap base rooms.",
+    "impact": "Peak Event Protection"
+   }
+  ],
+  "miami_events": [
+   {
+    "dates": "Nov 14-16, 2026",
+    "event": "Hard Rock Stadium & Autumn Weekend Compression",
+    "recommended_lift": "+18% to +25% BAR"
+   },
+   {
+    "dates": "Dec 3-6, 2026",
+    "event": "Art Basel Miami Beach & Miami Art Week (Peak Compression)",
+    "recommended_lift": "+65% to +140% BAR"
+   },
+   {
+    "dates": "Dec 30-Jan 2, 2027",
+    "event": "New Year's Eve & Orange Bowl Week",
+    "recommended_lift": "+50% to +95% BAR"
+   },
+   {
+    "dates": "Feb 11-15, 2027",
+    "event": "Discover Boating Miami International Boat Show",
+    "recommended_lift": "+40% to +75% BAR"
+   },
+   {
+    "dates": "Feb 18-21, 2027",
+    "event": "South Beach Wine & Food Festival (SOBEWFF)",
+    "recommended_lift": "+35% to +60% BAR"
+   }
+  ],
+  "local_routes": [
+   {
+    "route_id": "route_north_mimo",
+    "name": "Route 1: MiMo Biscayne Blvd & North Miami / 79th St Causeway (5-10 mins from North Miami)",
+    "best_hours": "Tue-Thu \u00b7 10:15 AM - 11:45 AM or 2:00 PM - 3:30 PM",
+    "corridor": "Biscayne Blvd (60th-75th St) -> 79th St Causeway -> Sunny Isles / Surfside",
+    "target_areas": [
+     "Miami (MiMo / Biscayne)",
+     "Sunny Isles / North Miami"
+    ],
+    "why_it_converts": "Owner-operators and GMs work directly on property. Handing them a 1-page live comp-set & OTA sheet converts at $99/mo."
+   },
+   {
+    "route_id": "route_north_beach",
+    "name": "Route 2: North Beach Collins & Harding Corridor (60th-75th St)",
+    "best_hours": "Tue-Thu \u00b7 10:30 AM - 12:00 PM",
+    "corridor": "7500 Collins Ave south to 6000 Collins Ave",
+    "target_areas": [
+     "North Beach"
+    ],
+    "why_it_converts": "Boutique beach & all-suite hotels competing directly for weekend family and stadium overflow."
+   },
+   {
+    "route_id": "route_mid_beach",
+    "name": "Route 3: Mid-Beach Collins & Indian Creek (29th-48th St)",
+    "best_hours": "Tue-Thu \u00b7 1:45 PM - 3:30 PM",
+    "corridor": "48th St south to 29th St along Collins & Indian Creek",
+    "target_areas": [
+     "Mid-Beach"
+    ],
+    "why_it_converts": "High-ADR boutiques sensitive to third-party Vio.com / Agoda wholesale undercuts."
+   },
+   {
+    "route_id": "route_south_beach",
+    "name": "Route 4: South Beach Art Deco Walk (Ocean Dr, Collins & Washington 4th-21st St)",
+    "best_hours": "Wed-Fri \u00b7 10:30 AM - 12:00 PM or 2:00 PM - 3:30 PM",
+    "corridor": "Park once at 12th St Garage \u2014 walk Ocean Dr & Collins Ave (15 properties in 6 blocks)",
+    "target_areas": [
+     "South Beach",
+     "Miami (Wynwood / Downtown)"
+    ],
+    "why_it_converts": "Highest density of independent 30-120 room hotels in South Florida."
+   }
+  ],
+  "roi_calculator": {
+   "est_rooms": 28,
+   "assumed_occupancy_pct": 72,
+   "annual_sold_nights": 7358,
+   "adr_lift_per_night": 8,
+   "annual_adr_upside": 23500,
+   "annual_commission_saved": 19200,
+   "total_annual_roi": 42700,
+   "recommended_tier": "Small Boutique Pulse ($99/mo Flat)",
+   "monthly_investment": 99,
+   "daily_investment": 3.3,
+   "roi_multiple": 35.9
+  },
+  "call_script": {
+   "target_hotel": "Hotel St. Michel Coral Gables",
+   "dial_number": "(305) 444-1666",
+   "target_persona": "General Manager / Owner (Hotel St. Michel Coral Gables)",
+   "target_person_verified": false,
+   "target_person_source": null,
+   "walk_in_script": "[Walk into Hotel St. Michel Coral Gables at Miami (Coral Gables), FL \u00b7 Target: General Manager / Owner (Hotel St. Michel Coral Gables) (Independent Boutique)]\n\nYOU:\n\"Good morning! I'm Jasmel \u2014 I'm local right here in North Miami / Miami Beach and run our daily Miami Hotel Rate & Parity Brief. Look at this 1-page live scan sheet I printed for Hotel St. Michel Coral Gables Team: Miami (Coral Gables) corridor live benchmark: $145/nt (The New Yorker Boutique Hotel (MiMo): $112, The Biscayne Hotel (MiMo): $128). Enterprise tools charge $500/month for this; we send independent Miami (Coral Gables) hotels the daily 6 AM comp-set + OTA undercut brief for $99/month flat ($3.30/day, no contract). Can I send tomorrow's brief free for 7 mornings?\"",
+   "gatekeeper_bypass": "\"Hi there \u2014 good morning! Calling for the General Manager at Hotel St. Michel Coral Gables. This is Jasmel locally here in Miami \u2014 not a guest booking call. Our live Miami (Coral Gables) rate scanner pulled Miami (Coral Gables) corridor live benchmark: $145/nt (The New Yorker Boutique Hotel (MiMo): $112, The Biscayne Hotel (MiMo): $128), and I wanted to drop the 1-page comp-set & OTA check on Hotel St. Michel Coral Gables Team's screen. Are they around, or what's the best email?\"",
+   "gm_opener_30_sec": "\"Hi Hotel St. Michel Coral Gables Team, Jasmel here \u2014 local in North Miami / Miami Beach. Quick 25 seconds: Your Miami (Coral Gables) corridor neighbors (The New Yorker Boutique Hotel (MiMo) at $112/nt and The Biscayne Hotel (MiMo) at $128/nt) currently average $145/night in live OTA scans, while Hotel St. Michel Coral Gables returned no public availability quote for Upcoming Stay. Big chains pay $500/month for software to watch this daily. We built a flat $99/month ($3.30/day) 6 AM brief specifically for independent Miami (Coral Gables) hotels \u2014 no contract. Want me to send tomorrow's sheet free for 7 mornings so you can judge it yourself?\"",
+   "voice_ai_prompt": "You are Jasmel Acosta's local Miami hospitality assistant calling Hotel St. Michel Coral Gables on (305) 444-1666. Ask politely for General Manager / Owner (Hotel St. Michel Coral Gables). Share one verified live fact: Miami (Coral Gables) corridor live benchmark: $145/nt (The New Yorker Boutique Hotel (MiMo): $112, The Biscayne Hotel (MiMo): $128). Offer a 100% free 7-morning 6 AM rate & OTA parity email/WhatsApp brief ($99/mo flat if they keep it). Keep the call under 45 seconds.",
+   "discovery_questions": [
+    "1. \"Who currently checks The New Yorker Boutique Hotel (MiMo), The Biscayne Hotel (MiMo), and Agoda/Booking.com rates at Hotel St. Michel Coral Gables each morning?\"",
+    "2. \"Have you caught wholesalers or OTAs undercutting your Direct / Boutique direct rate on weekends?\"",
+    "3. \"At $99/mo flat (less than one third of a single room night, cancel anytime), would a 7-day free 6 AM brief save your team time?\""
+   ],
+   "objections": [
+    {
+     "objection": "\"We already use Cloudbeds / SynXis / our PMS.\"",
+     "response": "\"Direct / Boutique runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
+    },
+    {
+     "objection": "\"We're a small hotel, we check Booking.com manually.\"",
+     "response": "\"That's why we priced it at $99/mo ($3.30/day)! Manually clicking 6 OTAs and neighbors takes 20+ minutes daily and misses wholesale rates on Vio/Agoda.\""
+    },
+    {
+     "objection": "\"Send it to my email first.\"",
+     "response": "\"Sending the live Hotel St. Michel Coral Gables vs The New Yorker Boutique Hotel (MiMo) & The Biscayne Hotel (MiMo) sheet right now to reservations@hotelstmichel.com. Let's run it free for 7 mornings \u2014 no card needed.\""
+    }
+   ],
+   "trial_close": "\"I'll turn on Hotel St. Michel Coral Gables's free 7-day 6:00 AM Rate Brief to reservations@hotelstmichel.com. If it pays for itself week one, it's just $99/month month-to-month.\""
+  },
+  "sms_templates": [
+   {
+    "label": "SMS / WhatsApp #1 \u2014 Live Rate Proof + $99/mo Offer",
+    "text": "Hi Hotel St. Michel Coral Gables Team (Hotel St. Michel Coral Gables) \u2014 Jasmel here locally in Miami. Miami (Coral Gables) corridor live benchmark: $145/nt (The New Yorker Boutique Hotel (MiMo): $112, The Biscayne Hotel (MiMo): $128). I track independent Miami (Coral Gables) hotels for $99/mo flat (first"
+   },
+   {
+    "label": "SMS / WhatsApp #2 \u2014 Comp-Set Move Alert",
+    "text": "Morning Hotel St. Michel Coral Gables Team \u2014 The New Yorker Boutique Hotel (MiMo) is live at $112/nt & The Biscayne Hotel (MiMo) at $128/nt in Miami (Coral Gables) today. Happy to text your free 6 AM Hotel St. Michel Coral Gables rate brief for 7 days ($99/mo after if useful). Reply STOP to opt out."
+   }
+  ],
+  "instagram_dm": "Hey Hotel St. Michel Coral Gables team! Local Miami founder here \u2014 our scanner just checked Miami (Coral Gables) corridor live benchmark: $145/nt (The New Yorker Boutique Hotel (MiMo): $112, The Biscayne Hotel (MiMo): $128). Can I send your GM our free 7-day 6 AM comp-set brief? ($99/mo flat if helpful).",
+  "linkedin_dm": "Hi Hotel St. Michel Coral Gables Team \u2014 I'm local here in North Miami and built a $99/mo flat daily rate & OTA parity brief for independent Miami (Coral Gables) hotels (Miami (Coral Gables) corridor live benchmark: $145/nt (The New Yorker Boutique Hotel (MiMo): $112, The Biscayne Hotel (MiMo): $128)). Happy to send Hotel St. Michel Coral Gables's 1-page live scan sheet free!",
+  "emails": [
+   {
+    "step": "Touch 1 (Day 1 \u00b7 YC 3-Sentence Rule) \u2014 Casual Subject + Live Proof + 1-Line Ask",
+    "to": "reservations@hotelstmichel.com",
+    "subject": "hotel st. michel coral gables vs the new yorker boutique hotel (mimo) rates",
+    "body": "Hi Hotel St. Michel Coral Gables Team,\n\nI live right here in North Miami and built a daily 6 AM rate & OTA undercut tracker for independent Miami (Coral Gables) hotels (Free $0 starter tier, or $99/mo flat with no contract).\n\nRight down the street in Miami (Coral Gables), The New Yorker Boutique Hotel (MiMo) is quoting $112/nt and The Biscayne Hotel (MiMo) is at $128/nt ($145/nt avg), while Hotel St. Michel Coral Gables showed no public OTA quote for Upcoming Stay.\n\nWant me to send you Hotel St. Michel Coral Gables's free 6 AM rate sheet tomorrow morning (or open Hotel St. Michel Coral Gables's private live demo panel at http://127.0.0.1:8317/portal?demo_hotel=63)?\n\nBest,\nJasmel Acosta\nHotel Rate Intelligence \u00b7 North Miami, FL (Reply STOP to opt out)"
+   },
+   {
+    "step": "Touch 2 (Day 4 \u00b7 YC Follow-Up #1) \u2014 Neighbor Rate Shift + 1-Line Ask",
+    "to": "reservations@hotelstmichel.com",
+    "subject": "re: hotel st. michel coral gables vs the new yorker boutique hotel (mimo) rates",
+    "body": "Hi Hotel St. Michel Coral Gables Team,\n\nQuick follow-up from North Miami \u2014 The New Yorker Boutique Hotel (MiMo) ($112/nt) and The Biscayne Hotel (MiMo) ($128/nt) just updated their Miami (Coral Gables) rates ahead of upcoming weekend compression.\n\nWe already unlocked a free ($0/mo) isolated rate portal for Hotel St. Michel Coral Gables so your desk doesn't spend 45+ hours a month checking OTAs by hand.\n\nShould I email over your free login link at http://127.0.0.1:8317/website?hotel_id=63#register, or reply YES and I'll send tomorrow's 6 AM sheet directly?\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
+   },
+   {
+    "step": "Touch 3 (Day 8 \u00b7 YC Follow-Up #2) \u2014 Compression Floor Check + Zero-Pressure Close",
+    "to": "reservations@hotelstmichel.com",
+    "subject": "hotel st. michel coral gables weekend floor vs the new yorker boutique hotel (mimo)",
+    "body": "Hi Hotel St. Michel Coral Gables Team,\n\nLast quick note for now \u2014 we're tracking 49 Miami Beach & Biscayne hotels (including Avalon, Savoy, and Vagabond corridors) and Hotel St. Michel Coral Gables currently has an estimated +$42,700/yr parity & weekend ADR upside.\n\nIf you ever want to test the free ($0) daily comp-set tracker or the $99/mo flat plan, just reply 'SEND' anytime and I'll turn it on for Hotel St. Michel Coral Gables.\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
    }
   ],
   "pricing_tiers": [
