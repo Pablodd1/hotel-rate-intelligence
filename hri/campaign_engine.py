@@ -473,14 +473,18 @@ def record_suppression(conn, email: str, reason: str, detail: str = "") -> dict:
             cur = conn.execute("DELETE FROM contacts WHERE kind='email' AND lower(value) LIKE ?", (f"%@{dom}",))
             if is_bounce_or_complaint:
                 conn.execute("UPDATE campaign_sends SET status='bounced_erased', delivery_status=? WHERE lower(email) LIKE ?", (reason, f"%@{dom}"))
+                conn.execute("UPDATE outreach_log SET status='bounced_erased', delivery_status=? WHERE channel='email' AND lower(recipient) LIKE ?", (reason, f"%@{dom}"))
             else:
                 conn.execute("UPDATE campaign_sends SET delivery_status=? WHERE lower(email) LIKE ? AND lower(email)=?", (reason, f"%@{dom}", em))
+                conn.execute("UPDATE outreach_log SET status='opted_out', delivery_status=? WHERE channel='email' AND lower(recipient) LIKE ?", (reason, f"%@{dom}"))
         else:
             cur = conn.execute("DELETE FROM contacts WHERE kind='email' AND lower(value)=?", (em,))
             if is_bounce_or_complaint:
                 conn.execute("UPDATE campaign_sends SET status='bounced_erased', delivery_status=? WHERE lower(email)=?", (reason, em))
+                conn.execute("UPDATE outreach_log SET status='bounced_erased', delivery_status=? WHERE channel='email' AND lower(recipient)=?", (reason, em))
             else:
                 conn.execute("UPDATE campaign_sends SET delivery_status=? WHERE lower(email)=?", (reason, em))
+                conn.execute("UPDATE outreach_log SET status='opted_out', delivery_status=? WHERE channel='email' AND lower(recipient)=?", (reason, em))
         erased = int(cur.rowcount or 0)
     conn.commit()
     return {"suppressed": em, "erased_from_contacts": erased, "affected_hotel_ids": affected_hids}
@@ -605,11 +609,15 @@ def _load_live_lead_proof(hotel_id: int) -> dict:
     return _LEAD_PROOF_CACHE.get(int(hotel_id or 0), {})
 
 
-def pre_send_gate(rendered: dict, to_email: str, step_num: int = 1) -> tuple[bool, str]:
+def pre_send_gate(rendered: dict, to_email: str, step_num: int = 1, conn=None) -> tuple[bool, str]:
     """Deterministic Sellbird-style pre-send quality, compliance, and deliverability gate."""
     em = (to_email or "").strip().lower()
     if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$", em):
         return False, "invalid recipient email format"
+    if is_noise_email(em):
+        return False, "blocked non-Miami or noise email pattern"
+    if conn is not None and dbmod.is_email_blocked(conn, em):
+        return False, "blocked by permanent suppression / do_not_contact registry"
     subj = (rendered.get("subject") or "").strip()
     text = rendered.get("text") or ""
     body_html = rendered.get("html") or ""
@@ -654,7 +662,21 @@ def erase_bounced_and_baseline(conn) -> dict:
                 "UPDATE campaign_sends SET status='bounced_erased', delivery_status=? WHERE lower(email)=? AND status!='bounced_erased'",
                 (r["reason"], em),
             )
+            conn.execute(
+                "UPDATE outreach_log SET status='bounced_erased', delivery_status=? WHERE channel='email' AND lower(recipient)=? AND status!='bounced_erased'",
+                (r["reason"], em),
+            )
             erased_sends += int(c2.rowcount or 0)
+        elif int(r["suppress_domain"] or 0) and dom:
+            conn.execute(
+                "UPDATE outreach_log SET status='opted_out', delivery_status=? WHERE channel='email' AND lower(recipient) LIKE ? AND status!='opted_out'",
+                (r["reason"], f"%@{dom}"),
+            )
+        else:
+            conn.execute(
+                "UPDATE outreach_log SET status='opted_out', delivery_status=? WHERE channel='email' AND lower(recipient)=? AND status!='opted_out'",
+                (r["reason"], em),
+            )
     conn.execute(
         "INSERT INTO email_events(resend_id, email, event_type, bounce_type, subject, raw_json, received_at) VALUES(?,?,?,?,?,?,?)",
         ("baseline", "", "kill_switch_baseline", "cleanup", "Post-bounce cleanup baseline", json.dumps({"suppressed_count": len(sup_rows), "erased_sends": erased_sends}), now),
@@ -900,30 +922,52 @@ def send_via_resend(rkey: str, to_email: str, rendered: dict, from_email: str = 
 
 
 def sync_cloud_optouts(conn, cfg: dict) -> list[dict]:
-    """Pull 1-click unsubscribes and webhook bounces saved in Cloud Postgres via /api/public/optout-feed."""
+    """Bidirectionally mirror Cloud Postgres hri_email_optouts <-> local email_suppressions."""
     rkey = _get_resend_key(cfg)
     feed_secret = (rkey or os.environ.get("HRI_AUTH_KEY") or "hri-miami-2026").encode("utf-8")
     sig = hmac.new(feed_secret, b"hri-optout-feed-v1", hashlib.sha256).hexdigest()[:24]
-    req = urllib.request.Request(
-        f"https://hotelrateintel.com/api/public/optout-feed?sig={sig}",
-        headers={"User-Agent": "HotelRateIntel/1.0"},
-    )
+    feed_url = f"https://hotelrateintel.com/api/public/optout-feed?sig={sig}"
+    req = urllib.request.Request(feed_url, headers={"User-Agent": "HotelRateIntel/1.0"})
+    cloud_emails: set[str] = set()
+    items = []
     try:
         with urllib.request.urlopen(req, timeout=10) as r:
             items = json.loads(r.read().decode("utf-8")).get("items") or []
     except Exception:
-        return []
+        items = []
     synced: list[dict] = []
     valid_reasons = {"hard_bounce", "soft_bounce", "spam_complaint_block", "unsubscribed", "replied", "manual_opt_out"}
     for it in items:
         em = (it.get("email") or "").strip().lower()
         if not em or "@" not in em:
             continue
+        cloud_emails.add(em)
         raw_reason = (it.get("reason") or "unsubscribed").strip().lower()
         reason = raw_reason if raw_reason in valid_reasons else "unsubscribed"
         detail = (it.get("detail") or "Synced from cloud opt-out feed").strip()
         s_res = record_suppression(conn, em, reason, detail)
         synced.append(s_res)
+
+    # Push any local permanent suppressions missing in Cloud Postgres up to Cloud master blocklist
+    local_missing = [
+        {"email": r["email"], "reason": r["reason"], "detail": r["detail"] or "Mirrored from local permanent blocklist"}
+        for r in conn.execute("SELECT email, reason, detail FROM email_suppressions").fetchall()
+        if (r["email"] or "").strip().lower()
+        and not (r["email"] or "").strip().lower().endswith("@example.com")
+        and (r["email"] or "").strip().lower() not in cloud_emails
+        and r["reason"] != "soft_bounce_warning"
+    ]
+    if local_missing:
+        try:
+            post_req = urllib.request.Request(
+                feed_url,
+                data=json.dumps({"items": local_missing}).encode("utf-8"),
+                headers={"Content-Type": "application/json", "User-Agent": "HotelRateIntel/1.0"},
+                method="POST",
+            )
+            urllib.request.urlopen(post_req, timeout=10).read()
+        except Exception:
+            pass
     return synced
 
 
@@ -1069,7 +1113,7 @@ def main():
             if args.test_to:
                 h = dict(conn.execute("SELECT * FROM hotels WHERE id=23").fetchone() or conn.execute("SELECT * FROM hotels LIMIT 1").fetchone())
                 rendered = render_step_email(args.step, h, args.test_to)
-                gate_ok, gate_reason = pre_send_gate(rendered, args.test_to, step_num=args.step)
+                gate_ok, gate_reason = pre_send_gate(rendered, args.test_to, step_num=args.step, conn=conn)
                 if not gate_ok:
                     print(json.dumps({"ok": False, "error": f"pre_send_gate blocked: {gate_reason}"}, indent=2))
                     return
@@ -1085,7 +1129,7 @@ def main():
                 print(f"DRY-RUN Step #{args.step} ({len(batch)} clean Miami hotels ready):")
                 for idx, b in enumerate(batch, start=1):
                     rendered = render_step_email(args.step, b["hotel"], b["email"])
-                    gate_ok, gate_reason = pre_send_gate(rendered, b["email"], step_num=args.step)
+                    gate_ok, gate_reason = pre_send_gate(rendered, b["email"], step_num=args.step, conn=conn)
                     gate_tag = "GATE_OK" if gate_ok else f"GATE_BLOCK:{gate_reason}"
                     print(f"  {idx:2d}. {b['hotel']['name'][:34]:34s} -> {b['email']:42s} | {gate_tag} | subj: {rendered['subject']}")
                 return
@@ -1106,7 +1150,7 @@ def main():
                     print(f"  [SKIP-MX] {em} suppressed")
                     continue
                 rendered = render_step_email(args.step, b["hotel"], em)
-                gate_ok, gate_reason = pre_send_gate(rendered, em, step_num=args.step)
+                gate_ok, gate_reason = pre_send_gate(rendered, em, step_num=args.step, conn=conn)
                 if not gate_ok:
                     print(f"  [SKIP-GATE] {em} blocked ({gate_reason})")
                     continue

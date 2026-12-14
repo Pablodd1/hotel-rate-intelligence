@@ -374,6 +374,22 @@ def app(environ, start_response):
             return _reply(start_response, "403 Forbidden", json.dumps({"ok": False, "error": "forbidden"}))
         try:
             from hri import cloud_store
+            if environ.get("REQUEST_METHOD") == "POST":
+                push_items = body.get("items") if isinstance(body.get("items"), list) else []
+                saved_cnt = 0
+                for pit in push_items[:1000]:
+                    if not isinstance(pit, dict):
+                        continue
+                    pem = (pit.get("email") or "").strip().lower()
+                    if not pem or pem.endswith("@example.com"):
+                        continue
+                    if cloud_store.record_email_optout(
+                        email=pem,
+                        reason=str(pit.get("reason") or "hard_bounce"),
+                        detail=str(pit.get("detail") or "Synced from local suppression registry"),
+                    ):
+                        saved_cnt += 1
+                return _reply(start_response, "200 OK", json.dumps({"ok": True, "saved": saved_cnt}))
             if environ.get("REQUEST_METHOD") == "DELETE":
                 test_em = ((params.get("email") or [""])[0] or "").strip().lower()
                 if not test_em.endswith("@example.com"):

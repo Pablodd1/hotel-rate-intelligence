@@ -66,7 +66,7 @@ def run_wave(dry_run: bool = False, max_daily: int = 60) -> dict:
                     continue
                 em = item["email"]
                 rendered = ce.render_step_email(step_num, hotel, em)
-                gate_ok, gate_reason = ce.pre_send_gate(rendered, em, step_num=step_num)
+                gate_ok, gate_reason = ce.pre_send_gate(rendered, em, step_num=step_num, conn=conn)
                 if not gate_ok:
                     preview_items.append({"step": step_num, "hotel": hotel["name"], "email": em, "status": f"gate_blocked:{gate_reason}"})
                     continue

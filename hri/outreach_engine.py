@@ -21,7 +21,7 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
 from . import db as dbmod
-from .campaign_engine import make_unsub_url
+from .campaign_engine import is_noise_email, make_unsub_url
 from .hotel_sites import verify_email_mx
 from .sales_engine import build_hotel_pitch
 
@@ -221,6 +221,9 @@ def _is_opted_out(conn, value: str) -> bool:
     if not value:
         return False
     norm = value.strip().lower()
+    if "@" in norm:
+        if is_noise_email(norm) or dbmod.is_email_blocked(conn, norm):
+            return True
     row = conn.execute("SELECT 1 FROM do_not_contact WHERE lower(value)=?", (norm,)).fetchone()
     if row:
         return True
@@ -356,6 +359,17 @@ def _http_form(url: str, form_data: dict, auth_basic: tuple, timeout: int = 15) 
 
 
 def _send_live_email(cfg: dict, to_email: str, subject: str, body_text: str, html_body: str = "") -> dict:
+    clean_to = (to_email or "").strip().lower()
+    if not clean_to or "@" not in clean_to or is_noise_email(clean_to):
+        return {"ok": False, "provider": "blocked", "msg_id": "", "error": "blocked_noise_or_invalid_email"}
+    db_path = cfg.get("database")
+    if db_path and os.path.exists(db_path):
+        _c = dbmod.open_db(db_path)
+        try:
+            if dbmod.is_email_blocked(_c, clean_to):
+                return {"ok": False, "provider": "blocked", "msg_id": "", "error": "blocked_by_permanent_suppression_registry"}
+        finally:
+            _c.close()
     out_cfg = cfg.get("outreach") or {}
     em_cfg = cfg.get("email_report") or {}
     phys_addr = out_cfg.get("physical_address") or "401 69th St, Miami Beach, FL 33141"
@@ -694,13 +708,16 @@ def send_or_queue_outreach(conn, cfg: dict, payload: dict) -> dict:
 
 
 def list_outreach_log(conn, limit: int = 60) -> list:
-    return [dict(r) for r in conn.execute("""
+    rows = [dict(r) for r in conn.execute("""
         SELECT o.*, h.name AS hotel_name, h.area
         FROM outreach_log o
         JOIN hotels h ON h.id = o.hotel_id
+        WHERE o.status != 'bounced_erased'
         ORDER BY o.created_at DESC, o.id DESC
         LIMIT ?
-    """, (limit,))]
+    """, (limit * 2,))]
+    clean = [r for r in rows if not _is_opted_out(conn, r.get("recipient") or "")]
+    return clean[:limit]
 
 
 def list_verified_leads(conn, price_monthly: int = 99) -> dict:

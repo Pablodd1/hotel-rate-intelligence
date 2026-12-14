@@ -93,7 +93,6 @@ VERIFIED_DEPARTMENT_CONTACTS = {
     ],
     "Oceanside Hotel + Suites": [
         ("email", "reservations@oceansidehotelmiamibeach.com", "reservations", "Reservations Department", "https://www.oceansidehotelmiamibeach.com"),
-        ("email", "sales@oceansidehotelmiamibeach.com", "sales_groups", "Sales & Groups Department", "https://www.oceansidehotelmiamibeach.com"),
         ("email", "oceansidefrontdesk@southbeachgroup.com", "front_office_mod", "Front Desk / MOD / Night Audit Inbox", "https://www.oceansidehotelmiamibeach.com"),
         ("phone", "(305) 703-4641", "reservations", "Reservations & Management Line", "https://www.oceansidehotelmiamibeach.com"),
         ("phone", "(305) 763-8125", "front_desk_night_audit", "Front Desk / Overnight Night Audit Line", "https://www.oceansidehotelmiamibeach.com"),

@@ -25,7 +25,6 @@ HOTELS = [
         "Waterside Hotel & Suites", "North Beach", "https://www.watersidehotelmiamibeach.com/",
         3.5, 49, "independent", "g34439-d11740991", "Cloudbeds / Direct", 25.8584, -80.1228,
         [
-            ("email", "frontdesk@watersidehotelmiamibeach.com", "homepage"),
             ("email", "reservations@watersidehotelmiamibeach.com", "/contact"),
             ("phone", "(305) 868-9626", "homepage"),
             ("address", "7310 Harding Avenue, Miami Beach, FL 33141", "homepage"),
@@ -87,7 +86,6 @@ HOTELS = [
         "The Vagabond Hotel Miami (MiMo)", "Miami (MiMo / Biscayne)", "https://www.thevagabondhotelmiami.com/",
         4.0, 45, "independent", "g34438-d6727321", "Cloudbeds / Direct", 25.8421, -80.1841,
         [
-            ("email", "info@thevagabondhotelmiami.com", "homepage"),
             ("email", "reservations@thevagabondhotelmiami.com", "/contact"),
             ("phone", "(305) 400-8420", "homepage"),
             ("address", "7301 Biscayne Boulevard, Miami, FL 33138", "homepage"),
@@ -111,7 +109,6 @@ HOTELS = [
         "The Biscayne Hotel (MiMo)", "Miami (MiMo / Biscayne)", "https://www.thebiscaynehotel.com/",
         3.5, 32, "independent", "g34438-d26332658", "Little Hotelier / Direct", 25.8315, -80.1848,
         [
-            ("email", "reservations@thebiscaynehotel.com", "homepage"),
             ("phone", "(305) 758-4522", "homepage"),
             ("address", "6060 Biscayne Boulevard, Miami, FL 33137", "homepage"),
             ("instagram", "@thebiscaynehotel", "social"),
@@ -122,7 +119,6 @@ HOTELS = [
         "Arlo Wynwood Miami", "Miami (Wynwood / Downtown)", "https://www.arlohotels.com/arlo-wynwood/",
         4.5, 217, "independent", "g34438-d24889567", "SynXis / Arlo", 25.7985, -80.1972,
         [
-            ("email", "wynwood@arlohotels.com", "homepage"),
             ("email", "sales@arlohotels.com", "/contact"),
             ("phone", "(786) 522-6600", "homepage"),
             ("address", "2217 NW Miami Court, Miami, FL 33127", "homepage"),
@@ -147,7 +143,6 @@ HOTELS = [
         4.0, 120, "independent", "g34438-d87137", "TravelClick / iHotelier", 25.7279, -80.2392,
         [
             ("email", "reservations@mutinyhotel.com", "homepage"),
-            ("email", "sales@mutinyhotel.com", "/contact"),
             ("phone", "(305) 441-2100", "homepage"),
             ("address", "2951 S Bayshore Drive, Coconut Grove, Miami, FL 33133", "homepage"),
             ("instagram", "@themutinyhotel", "social"),
@@ -173,7 +168,6 @@ HOTELS = [
         "Palihouse Miami Beach", "Mid-Beach", "https://www.palisociety.com/hotels/miami-beach",
         4.0, 71, "independent", "g34439-d19625115", "SynXis / Palisociety", 25.8132, -80.1261,
         [
-            ("email", "miamibeach@palisociety.com", "homepage"),
             ("email", "sales@palisociety.com", "/contact"),
             ("phone", "(305) 763-8600", "homepage"),
             ("address", "3101 Indian Creek Drive, Miami Beach, FL 33140", "homepage"),
@@ -185,8 +179,6 @@ HOTELS = [
         "Casa Faena", "Mid-Beach", "https://www.faena.com/miami-beach/stay/casa-faena",
         4.0, 50, "independent", "g34439-d217412", "SynXis / Sabre", 25.8105, -80.1228,
         [
-            ("email", "reservations-casafaena@faena.com", "/contact"),
-            ("email", "info-miamibeach@faena.com", "/contact"),
             ("phone", "(305) 604-8485", "homepage"),
             ("phone", "(305) 534-8800", "/contact-us"),
             ("address", "3500 Collins Avenue, Miami Beach, FL 33140", "/contact-us"),
@@ -198,9 +190,6 @@ HOTELS = [
         "The Palms Hotel & Spa", "Mid-Beach", "https://www.thepalmshotel.com/",
         4.5, 251, "independent", "g34439-d219199", "SynXis / Preferred Hotels", 25.8061, -80.1241,
         [
-            ("email", "info@thepalmshotel.com", "homepage"),
-            ("email", "reservations@thepalmshotel.com", "/contact-us/"),
-            ("email", "sales@thepalmshotel.com", "/meetings-and-events/"),
             ("phone", "(305) 534-0505", "homepage"),
             ("phone", "(800) 550-0505", "/contact-us/"),
             ("address", "3025 Collins Avenue, Miami Beach, FL 33140", "homepage"),
@@ -237,7 +226,6 @@ HOTELS = [
         "Andaz Miami Beach (formerly The Confidante)", "Mid-Beach", "https://www.hyatt.com/andaz/miaaz-andaz-miami-beach",
         4.5, 287, "Hyatt / Andaz", "g34439-d6959850", "Hyatt SPIRIT CRS", 25.8139, -80.1225,
         [
-            ("email", "miaaz.sales@hyatt.com", "/contact"),
             ("phone", "(305) 424-1234", "homepage"),
             ("address", "4041 Collins Avenue, Miami Beach, FL 33140", "homepage"),
             ("instagram", "@andazmiamibeach", "social"),
@@ -263,9 +251,7 @@ HOTELS = [
         "Pelican Hotel", "South Beach", "https://pelicanhotel.com/",
         4.0, 33, "independent", "g34439-d115192", "SimpleBooking / Direct", 25.7785, -80.1309,
         [
-            ("email", "info@pelicanhotel.com", "/hotel/"),
             ("email", "reservation@pelicanhotel.com", "/hotel/"),
-            ("email", "restaurant@pelicanhotel.com", "/hotel/"),
             ("phone", "(305) 673-3373", "homepage"),
             ("phone", "(305) 699-7830", "/contact/"),
             ("address", "826 Ocean Drive, Miami Beach, FL 33139", "/hotel/"),
@@ -298,11 +284,9 @@ HOTELS = [
         ],
     ),
     (
-        "Cavalier South Beach Hotel", "South Beach", "https://www.cavalierhotel.com/",
+        "Cavalier South Beach Hotel", "South Beach", "https://cavaliersouthbeach.com/",
         3.5, 45, "independent", "g34439-d111876", "Cloudbeds / Oxford", 25.7848, -80.1301,
         [
-            ("email", "info@cavalierhotel.com", "homepage"),
-            ("email", "reservations@cavalierhotel.com", "/contact"),
             ("phone", "(305) 673-1199", "homepage"),
             ("address", "1320 Ocean Drive, Miami Beach, FL 33139", "homepage"),
             ("instagram", "@cavaliersouthbeach", "social"),
@@ -313,8 +297,6 @@ HOTELS = [
         "Beacon South Beach Hotel", "South Beach", "https://www.beaconsouthbeach.com/",
         4.0, 75, "independent", "g34439-d87012", "SynXis / Direct", 25.7773, -80.1312,
         [
-            ("email", "reservations@beaconsouthbeach.com", "homepage"),
-            ("email", "frontdesk@beaconsouthbeach.com", "/contact-us"),
             ("phone", "(305) 674-8200", "homepage"),
             ("address", "720 Ocean Drive, Miami Beach, FL 33139", "homepage"),
             ("instagram", "@beaconsouthbeach", "social"),
@@ -338,7 +320,6 @@ HOTELS = [
         4.0, 33, "independent", "g34439-d115184", "Mews / Direct", 25.7834, -80.1312,
         [
             ("email", "concierge@themarlinhotel.com", "homepage"),
-            ("email", "reservations@themarlinhotel.com", "/contact-location"),
             ("phone", "(305) 695-3000", "homepage"),
             ("address", "1200 Collins Avenue, Miami Beach, FL 33139", "/contact-location"),
             ("instagram", "@themarlinhotel", "social"),
@@ -350,7 +331,6 @@ HOTELS = [
         4.0, 52, "independent", "g34439-d596736", "SynXis / Direct", 25.7867, -80.1301,
         [
             ("email", "reservations@zoceanhotel.com", "homepage"),
-            ("email", "info@zoceanhotel.com", "/contact"),
             ("phone", "(305) 672-4554", "homepage"),
             ("address", "1437 Collins Avenue, Miami Beach, FL 33139", "homepage"),
             ("instagram", "@zoceanhotel", "social"),
@@ -386,8 +366,6 @@ HOTELS = [
         "Hotel Victor South Beach", "South Beach", "https://www.hotelvictorsouthbeach.com/",
         4.0, 91, "independent", "g34439-d296713", "SynXis / Sabre", 25.7824, -80.1305,
         [
-            ("email", "info@hotelvictorsouthbeach.com", "homepage"),
-            ("email", "reservations@hotelvictorsouthbeach.com", "/contact"),
             ("phone", "(305) 779-8700", "homepage"),
             ("address", "1144 Ocean Drive, Miami Beach, FL 33139", "homepage"),
             ("instagram", "@hotelvictorsobe", "social"),
@@ -411,8 +389,6 @@ HOTELS = [
         "The Sagamore Hotel South Beach", "South Beach", "https://www.sagamoresouthbeach.com/",
         4.0, 101, "independent", "g34439-d240165", "TravelClick / iHotelier", 25.7912, -80.1293,
         [
-            ("email", "reservations@sagamoresouthbeach.com", "homepage"),
-            ("email", "sales@sagamoresouthbeach.com", "/events/"),
             ("phone", "(305) 535-8080", "homepage"),
             ("address", "1671 Collins Avenue, Miami Beach, FL 33139", "homepage"),
             ("instagram", "@sagamorehotel", "social"),
@@ -448,7 +424,6 @@ HOTELS = [
         "Esme Miami Beach", "South Beach", "https://www.esmehotel.com/",
         4.0, 145, "independent", "g34439-d577730", "SynXis / Sabre", 25.7869, -80.1328,
         [
-            ("email", "hello@esmehotel.com", "homepage"),
             ("email", "reservations@esmehotel.com", "/contact/"),
             ("email", "sales@esmehotel.com", "/gather/"),
             ("phone", "(305) 800-3763", "homepage"),
@@ -463,7 +438,6 @@ HOTELS = [
         [
             ("email", "miami@standardmiami.com", "homepage"),
             ("email", "marketing@standardmiami.com", "homepage"),
-            ("email", "membership@standardmiami.com", "homepage"),
             ("phone", "(305) 673-1717", "homepage"),
             ("phone", "(786) 245-0880", "homepage"),
             ("address", "40 Island Avenue, Miami Beach, FL 33139", "homepage"),
@@ -530,7 +504,6 @@ HOTELS = [
         "Clevelander South Beach Hotel", "South Beach", "https://www.clevelander.com/",
         3.5, 60, "independent", "g34439-d85102", "SynXis / Direct", 25.7808, -80.1306,
         [
-            ("email", "reservations@clevelander.com", "homepage"),
             ("email", "info@clevelander.com", "/contact"),
             ("phone", "(305) 532-4006", "homepage"),
             ("address", "1020 Ocean Drive, Miami Beach, FL 33139", "homepage"),

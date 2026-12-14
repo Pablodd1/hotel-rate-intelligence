@@ -179,9 +179,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-10.3% vs benchmark retail BAR $1112). Algorithmic pressure index ~71% (4 live channels reporting).",
-   "score": 46,
-   "tier": "warm",
-   "est_annual_upside": 3536000
+   "score": 30,
+   "tier": "watch",
+   "est_annual_upside": 826800
   },
   {
    "id": 19,
@@ -217,11 +217,27 @@
     },
     {
      "kind": "email",
-     "value": "miaaz.sales@hyatt.com",
-     "context": "/contact",
+     "value": "miaob-concierge@andaz.com",
+     "context": "verified_hyatt_andaz_search",
      "verified_status": "mx_verified",
      "person_title": null,
-     "source_url": null
+     "source_url": "https://www.hyatt.com/andaz/miaaz-andaz-miami-beach"
+    },
+    {
+     "kind": "email",
+     "value": "miaob-events1@andaz.com",
+     "context": "verified_hyatt_andaz_search",
+     "verified_status": "mx_verified",
+     "person_title": null,
+     "source_url": "https://www.hyatt.com/andaz/miaaz-andaz-miami-beach"
+    },
+    {
+     "kind": "email",
+     "value": "miaob-reservations@andaz.com",
+     "context": "verified_hyatt_andaz_search",
+     "verified_status": "mx_verified",
+     "person_title": null,
+     "source_url": "https://www.hyatt.com/andaz/miaaz-andaz-miami-beach"
     },
     {
      "kind": "instagram",
@@ -240,7 +256,7 @@
      "source_url": null
     }
    ],
-   "contact_count": 4,
+   "contact_count": 6,
    "price": 510.0,
    "prev_price": 546.0,
    "delta_pct": -6.6,
@@ -256,9 +272,9 @@
     }
    ],
    "decision_logic": "Rate dropped -6.6% across live scans to $510 (pressure index ~57%).",
-   "score": 55,
+   "score": 45,
    "tier": "warm",
-   "est_annual_upside": 1621700
+   "est_annual_upside": 826800
   },
   {
    "id": 10,
@@ -294,16 +310,24 @@
     },
     {
      "kind": "email",
-     "value": "sales@arlohotels.com",
-     "context": "/contact",
+     "value": "hello@arlohotels.com",
+     "context": "public_web_verified",
      "verified_status": "mx_verified",
      "person_title": null,
-     "source_url": null
+     "source_url": "https://www.arlohotels.com/"
     },
     {
      "kind": "email",
-     "value": "wynwood@arlohotels.com",
-     "context": "homepage",
+     "value": "reservations@arlohotels.com",
+     "context": "public_web_verified",
+     "verified_status": "mx_verified",
+     "person_title": null,
+     "source_url": "https://www.arlohotels.com/"
+    },
+    {
+     "kind": "email",
+     "value": "sales@arlohotels.com",
+     "context": "/contact",
      "verified_status": "mx_verified",
      "person_title": null,
      "source_url": null
@@ -365,7 +389,7 @@
      "source_url": "https://arlohotels.com/a-new-chapter-for-arlo-wynwood/"
     }
    ],
-   "contact_count": 10,
+   "contact_count": 11,
    "price": 177.0,
    "prev_price": 186.0,
    "delta_pct": -4.8,
@@ -399,9 +423,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-14.1% vs benchmark retail BAR $177). Algorithmic pressure index ~52% (4 live channels reporting).",
-   "score": 96,
+   "score": 80,
    "tier": "hot",
-   "est_annual_upside": 555200
+   "est_annual_upside": 815500
   },
   {
    "id": 23,
@@ -516,9 +540,9 @@
     }
    ],
    "decision_logic": "Rate rose +16.7% across live scans to $238 (pressure index ~81%).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 196100
+   "est_annual_upside": 214200
   },
   {
    "id": 25,
@@ -585,22 +609,6 @@
      "source_url": "https://www.beaconsouthbeach.com/"
     },
     {
-     "kind": "email",
-     "value": "frontdesk@beaconsouthbeach.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
-    },
-    {
-     "kind": "email",
-     "value": "reservations@beaconsouthbeach.com",
-     "context": "homepage",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
-    },
-    {
      "kind": "instagram",
      "value": "@beaconsouthbeach",
      "context": "social",
@@ -625,7 +633,7 @@
      "source_url": "https://www.beaconsouthbeach.com/"
     }
    ],
-   "contact_count": 10,
+   "contact_count": 8,
    "price": 190.0,
    "prev_price": 123.0,
    "delta_pct": 54.5,
@@ -647,9 +655,55 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-45.8% vs benchmark retail BAR $190). Algorithmic pressure index ~84% (2 live channels reporting).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 206000
+   "est_annual_upside": 281900
+  },
+  {
+   "id": 55,
+   "name": "Cadet Hotel",
+   "area": "South Beach",
+   "website": "https://cadethotel.com/",
+   "booking_url": null,
+   "stars": 4.0,
+   "est_rooms": 34,
+   "brand": "independent",
+   "latitude": 25.7921,
+   "longitude": -80.1319,
+   "xotelo_key": null,
+   "booking_engine": "Direct / Boutique",
+   "review_rating": null,
+   "review_count": null,
+   "price_min": null,
+   "price_max": null,
+   "deal_stage": "new",
+   "created": 1796999785.336142,
+   "est_occupancy_pct": 74,
+   "pricing_personality": "Awaiting Live Quote",
+   "management_group": "Independent Boutique",
+   "website_status": "http_200",
+   "contacts": [
+    {
+     "kind": "phone",
+     "value": "(305) 672-6688",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Hotel Direct Line (Phone-Only on Own Site)",
+     "source_url": "https://cadethotel.com/"
+    }
+   ],
+   "contact_count": 1,
+   "price": null,
+   "prev_price": null,
+   "delta_pct": 0.0,
+   "checkin": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "decision_logic": "No live OTA quote stored yet for this property/date.",
+   "score": 90,
+   "tier": "hot",
+   "est_annual_upside": 127800
   },
   {
    "id": 47,
@@ -752,9 +806,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-6.5% vs benchmark retail BAR $277). Algorithmic pressure index ~97% (3 live channels reporting).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 164200
+   "est_annual_upside": 154100
   },
   {
    "id": 50,
@@ -781,6 +835,14 @@
    "website_status": "http_200",
    "contacts": [
     {
+     "kind": "email",
+     "value": "info@carillonhotel.com",
+     "context": "general_reservations",
+     "verified_status": "mx_verified",
+     "person_title": "Resort Inquiries & Reservations",
+     "source_url": "https://www.carillonhotel.com"
+    },
+    {
      "kind": "instagram",
      "value": "@CarillonHotel",
      "context": "homepage",
@@ -789,15 +851,31 @@
      "source_url": "https://www.carillonhotel.com/en/"
     },
     {
+     "kind": "person",
+     "value": "Patrick Fernandes",
+     "context": "public_record_verified",
+     "verified_status": "public_record_verified",
+     "person_title": "Executive Managing Director",
+     "source_url": "https://www.carillonhotel.com"
+    },
+    {
+     "kind": "phone",
+     "value": "(305) 514-7000",
+     "context": "front_desk_night_audit",
+     "verified_status": "public_record_verified",
+     "person_title": "Main Resort / Front Desk Line",
+     "source_url": "https://www.carillonhotel.com"
+    },
+    {
      "kind": "phone",
      "value": "(866) 800-3858",
      "context": "homepage",
-     "verified_status": "http_verified",
-     "person_title": null,
-     "source_url": "https://www.carillonhotel.com/en/"
+     "verified_status": "public_record_verified",
+     "person_title": "Reservations Toll-Free",
+     "source_url": "https://www.carillonhotel.com"
     }
    ],
-   "contact_count": 2,
+   "contact_count": 5,
    "price": null,
    "prev_price": null,
    "delta_pct": 0.0,
@@ -843,22 +921,6 @@
      "source_url": null
     },
     {
-     "kind": "email",
-     "value": "info-miamibeach@faena.com",
-     "context": "/contact",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
-    },
-    {
-     "kind": "email",
-     "value": "reservations-casafaena@faena.com",
-     "context": "/contact",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
-    },
-    {
      "kind": "instagram",
      "value": "@casafaena",
      "context": "social",
@@ -883,7 +945,7 @@
      "source_url": null
     }
    ],
-   "contact_count": 6,
+   "contact_count": 4,
    "price": 258.0,
    "prev_price": 264.0,
    "delta_pct": -2.3,
@@ -905,15 +967,15 @@
     }
    ],
    "decision_logic": "Holding $258/nt across live scans (pressure index ~66%, band $209-$469).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 186500
+   "est_annual_upside": 187900
   },
   {
    "id": 24,
    "name": "Cavalier South Beach Hotel",
    "area": "South Beach",
-   "website": "https://www.cavalierhotel.com/",
+   "website": "https://cavaliersouthbeach.com/",
    "booking_url": null,
    "stars": 3.5,
    "est_rooms": 45,
@@ -921,7 +983,7 @@
    "latitude": 25.7848,
    "longitude": -80.1301,
    "xotelo_key": "g34439-d111876",
-   "booking_engine": "Marriott / CRS",
+   "booking_engine": "Direct / Boutique",
    "review_rating": 4.0,
    "review_count": 539,
    "price_min": 130.0,
@@ -930,7 +992,7 @@
    "created": 1793731050.3637524,
    "est_occupancy_pct": 75,
    "pricing_personality": "Passive Wholesale Leaker",
-   "management_group": null,
+   "management_group": "Cavalier South Beach",
    "website_status": "http_200",
    "contacts": [
     {
@@ -942,46 +1004,6 @@
      "source_url": null
     },
     {
-     "kind": "address",
-     "value": "4200 Atlantic Ave",
-     "context": "homepage",
-     "verified_status": "http_verified",
-     "person_title": null,
-     "source_url": "https://www.cavalierresortvb.com/the-historic-cavalier-hotel"
-    },
-    {
-     "kind": "email",
-     "value": "info@cavalierhotel.com",
-     "context": "homepage",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
-    },
-    {
-     "kind": "email",
-     "value": "marketing@cavalierresortvb.com",
-     "context": "/press-media",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.cavalierresortvb.com/press-media"
-    },
-    {
-     "kind": "email",
-     "value": "reservations@cavalierhotel.com",
-     "context": "/contact",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
-    },
-    {
-     "kind": "instagram",
-     "value": "@cavalierresortvb",
-     "context": "homepage",
-     "verified_status": "http_verified",
-     "person_title": null,
-     "source_url": "https://www.cavalierresortvb.com/the-historic-cavalier-hotel"
-    },
-    {
      "kind": "instagram",
      "value": "@cavaliersouthbeach",
      "context": "social",
@@ -991,38 +1013,22 @@
     },
     {
      "kind": "phone",
+     "value": "(305) 673-1012",
+     "context": "homepage",
+     "verified_status": "http_verified",
+     "person_title": "Reservations Direct Line (Phone-Only)",
+     "source_url": "https://cavaliersouthbeach.com/"
+    },
+    {
+     "kind": "phone",
      "value": "(305) 673-1199",
      "context": "homepage",
-     "verified_status": "scraped",
-     "person_title": null,
-     "source_url": null
-    },
-    {
-     "kind": "phone",
-     "value": "(757) 228-3100",
-     "context": "homepage",
-     "verified_status": "http_verified",
-     "person_title": null,
-     "source_url": "https://www.cavalierresortvb.com/the-historic-cavalier-hotel"
-    },
-    {
-     "kind": "phone",
-     "value": "(757) 425-8555",
-     "context": "homepage",
-     "verified_status": "http_verified",
-     "person_title": null,
-     "source_url": "https://www.cavalierresortvb.com/the-historic-cavalier-hotel"
-    },
-    {
-     "kind": "phone",
-     "value": "(757) 937-4200",
-     "context": "homepage",
-     "verified_status": "http_verified",
-     "person_title": null,
-     "source_url": "https://www.cavalierresortvb.com/the-historic-cavalier-hotel"
+     "verified_status": "public_record_verified",
+     "person_title": "Main Front Desk / Overnight Line",
+     "source_url": "https://www.cavaliersouthbeach.com"
     }
    ],
-   "contact_count": 11,
+   "contact_count": 4,
    "price": 217.0,
    "prev_price": 132.0,
    "delta_pct": 64.4,
@@ -1056,9 +1062,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-20.7% vs benchmark retail BAR $217). Algorithmic pressure index ~75% (4 live channels reporting).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 141100
+   "est_annual_upside": 169100
   },
   {
    "id": 13,
@@ -1199,9 +1205,9 @@
     }
    ],
    "decision_logic": "Rate dropped -71.7% across live scans to $242 (pressure index ~50%).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 349800
+   "est_annual_upside": 375800
   },
   {
    "id": 42,
@@ -1244,14 +1250,6 @@
      "source_url": null
     },
     {
-     "kind": "email",
-     "value": "reservations@clevelander.com",
-     "context": "homepage",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
-    },
-    {
      "kind": "instagram",
      "value": "@clevelandersobe",
      "context": "social",
@@ -1266,14 +1264,6 @@
      "verified_status": "public_record_verified",
      "person_title": "Senior Managing Director (Owner: Jesta Group)",
      "source_url": "https://therealdeal.com"
-    },
-    {
-     "kind": "phone",
-     "value": "(212) 769-5788",
-     "context": "homepage",
-     "verified_status": "http_verified",
-     "person_title": null,
-     "source_url": "https://www.clevelander.com/"
     },
     {
      "kind": "phone",
@@ -1308,7 +1298,7 @@
      "source_url": "https://www.clevelander.com/"
     }
    ],
-   "contact_count": 10,
+   "contact_count": 8,
    "price": 265.0,
    "prev_price": 170.0,
    "delta_pct": 55.9,
@@ -1336,9 +1326,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-59.2% vs benchmark retail BAR $265). Algorithmic pressure index ~85% (3 live channels reporting).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 229800
+   "est_annual_upside": 225500
   },
   {
    "id": 36,
@@ -1382,17 +1372,17 @@
     },
     {
      "kind": "email",
-     "value": "hello@esmehotel.com",
-     "context": "homepage",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
+     "value": "info@esmehotel.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "General Inquiries",
+     "source_url": "https://www.esmehotel.com/"
     },
     {
      "kind": "email",
      "value": "reservations@esmehotel.com",
      "context": "/contact/",
-     "verified_status": "mx_verified",
+     "verified_status": "resend_delivered_verified",
      "person_title": null,
      "source_url": null
     },
@@ -1449,9 +1439,9 @@
     }
    ],
    "decision_logic": "Rate dropped -18.6% across live scans to $149 (pressure index ~49%).",
-   "score": 90,
+   "score": 80,
    "tier": "hot",
-   "est_annual_upside": 312300
+   "est_annual_upside": 544900
   },
   {
    "id": 11,
@@ -1494,6 +1484,14 @@
      "source_url": "https://www.eurostarshotels.co.uk/eurostars-langford.html"
     },
     {
+     "kind": "email",
+     "value": "reservations@eurostarslangford.com",
+     "context": "reservations",
+     "verified_status": "mx_verified",
+     "person_title": "Reservations Department",
+     "source_url": "https://www.eurostarshotels.co.uk/eurostars-langford.html"
+    },
+    {
      "kind": "instagram",
      "value": "@eurostarshotels",
      "context": "homepage",
@@ -1521,32 +1519,8 @@
      "kind": "phone",
      "value": "(305) 420-2200",
      "context": "homepage",
-     "verified_status": "http_verified",
-     "person_title": null,
-     "source_url": "https://www.eurostarshotels.co.uk/eurostars-langford.html"
-    },
-    {
-     "kind": "phone",
-     "value": "+34913342196",
-     "context": "/contact.html",
-     "verified_status": "http_verified",
-     "person_title": null,
-     "source_url": "https://www.eurostarshotels.co.uk/contact.html"
-    },
-    {
-     "kind": "phone",
-     "value": "+34936169967",
-     "context": "/contact.html",
-     "verified_status": "http_verified",
-     "person_title": null,
-     "source_url": "https://www.eurostarshotels.co.uk/contact.html"
-    },
-    {
-     "kind": "phone",
-     "value": "+34936169996",
-     "context": "homepage",
-     "verified_status": "http_verified",
-     "person_title": null,
+     "verified_status": "public_record_verified",
+     "person_title": "Front Desk / Overnight Night Audit Line",
      "source_url": "https://www.eurostarshotels.co.uk/eurostars-langford.html"
     },
     {
@@ -1558,7 +1532,7 @@
      "source_url": "https://www.eurostarshotels.co.uk/eurostars-langford.html"
     }
    ],
-   "contact_count": 10,
+   "contact_count": 8,
    "price": 137.0,
    "prev_price": 209.0,
    "delta_pct": -34.4,
@@ -1592,9 +1566,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-9.5% vs benchmark retail BAR $137). Algorithmic pressure index ~44% (4 live channels reporting).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 249500
+   "est_annual_upside": 473500
   },
   {
    "id": 17,
@@ -1661,6 +1635,14 @@
      "source_url": "https://www.faena.com/miami-beach"
     },
     {
+     "kind": "person",
+     "value": "Said Haykal (GM), Nicholas Linaburg (Dir. Revenue) & Melody Miller (Res Mgr)",
+     "context": "public_record_verified",
+     "verified_status": "public_record_verified",
+     "person_title": "GM, Director of Revenue & Reservations Manager",
+     "source_url": "https://www.faena.com"
+    },
+    {
      "kind": "phone",
      "value": "(305) 534-8800",
      "context": "homepage",
@@ -1677,7 +1659,7 @@
      "source_url": "https://www.faena.com/miami-beach"
     }
    ],
-   "contact_count": 7,
+   "contact_count": 8,
    "price": 2190.0,
    "prev_price": 1680.0,
    "delta_pct": 30.4,
@@ -1711,9 +1693,9 @@
     }
    ],
    "decision_logic": "Rate rose +30.4% across live scans to $2190 (pressure index ~87%).",
-   "score": 75,
-   "tier": "hot",
-   "est_annual_upside": 5666100
+   "score": 65,
+   "tier": "warm",
+   "est_annual_upside": 672700
   },
   {
    "id": 6,
@@ -1864,9 +1846,79 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-20.3% vs benchmark retail BAR $251). Algorithmic pressure index ~62% (3 live channels reporting).",
-   "score": 86,
+   "score": 70,
    "tier": "hot",
-   "est_annual_upside": 798100
+   "est_annual_upside": 826800
+  },
+  {
+   "id": 54,
+   "name": "Hotel Croydon Miami Beach",
+   "area": "Mid-Beach",
+   "website": "https://www.hotelcroydonmiamibeach.com/",
+   "booking_url": null,
+   "stars": 4.0,
+   "est_rooms": 104,
+   "brand": "independent",
+   "latitude": 25.8115,
+   "longitude": -80.1232,
+   "xotelo_key": null,
+   "booking_engine": "Cloudbeds / SBG",
+   "review_rating": null,
+   "review_count": null,
+   "price_min": null,
+   "price_max": null,
+   "deal_stage": "new",
+   "created": 1796999784.8257868,
+   "est_occupancy_pct": 74,
+   "pricing_personality": "Awaiting Live Quote",
+   "management_group": "South Beach Group / Think Hospitality",
+   "website_status": "http_200",
+   "contacts": [
+    {
+     "kind": "email",
+     "value": "croydonsales@southbeachgroup.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Hotel Croydon Sales Desk (Own-Site Confirmed)",
+     "source_url": "https://www.hotelcroydonmiamibeach.com/"
+    },
+    {
+     "kind": "email",
+     "value": "reservations@hotelcroydonmiamibeach.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Reservations Department (Own-Site Confirmed)",
+     "source_url": "https://www.hotelcroydonmiamibeach.com/"
+    },
+    {
+     "kind": "phone",
+     "value": "(305) 703-4641",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Reservations & Inquiries Line",
+     "source_url": "https://www.hotelcroydonmiamibeach.com/"
+    },
+    {
+     "kind": "phone",
+     "value": "(305) 938-1145",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Front Desk / Overnight Line",
+     "source_url": "https://www.hotelcroydonmiamibeach.com/"
+    }
+   ],
+   "contact_count": 4,
+   "price": null,
+   "prev_price": null,
+   "delta_pct": 0.0,
+   "checkin": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "decision_logic": "No live OTA quote stored yet for this property/date.",
+   "score": 90,
+   "tier": "hot",
+   "est_annual_upside": 390800
   },
   {
    "id": 32,
@@ -1912,7 +1964,7 @@
      "kind": "email",
      "value": "frontdesk@greystonehotelmiami.com",
      "context": "homepage",
-     "verified_status": "mx_verified",
+     "verified_status": "resend_delivered_verified",
      "person_title": null,
      "source_url": "https://www.greystonehotel.com/"
     },
@@ -1933,6 +1985,22 @@
      "source_url": "https://www.hospitalitynet.org"
     },
     {
+     "kind": "person",
+     "value": "Drevon Randolph",
+     "context": "public_linkedin_web_search",
+     "verified_status": "public_record_verified",
+     "person_title": "Director of Operations & General Manager",
+     "source_url": "https://www.greystonehotel.com/"
+    },
+    {
+     "kind": "person",
+     "value": "Pawan Pinisetti",
+     "context": "public_linkedin_web_search",
+     "verified_status": "public_record_verified",
+     "person_title": "Managing Director",
+     "source_url": "https://www.greystonehotel.com/"
+    },
+    {
      "kind": "phone",
      "value": "(305) 847-4000",
      "context": "homepage",
@@ -1941,7 +2009,7 @@
      "source_url": "https://www.greystonehotel.com/"
     }
    ],
-   "contact_count": 6,
+   "contact_count": 8,
    "price": 257.0,
    "prev_price": 356.0,
    "delta_pct": -27.8,
@@ -1969,9 +2037,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-32.3% vs benchmark retail BAR $257). Algorithmic pressure index ~51% (3 live channels reporting).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 338000
+   "est_annual_upside": 342000
   },
   {
    "id": 31,
@@ -2007,19 +2075,27 @@
     },
     {
      "kind": "email",
-     "value": "info@hotelvictorsouthbeach.com",
-     "context": "homepage",
+     "value": "fd@hotelvictorsouthbeach.com",
+     "context": "front_office_mod",
      "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
+     "person_title": "Front Desk / MOD / Overnight Inbox",
+     "source_url": "https://www.hotelvictorsouthbeach.com"
     },
     {
      "kind": "email",
-     "value": "reservations@hotelvictorsouthbeach.com",
-     "context": "/contact",
+     "value": "reservations@victorhotels.com",
+     "context": "reservations",
      "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
+     "person_title": "Reservations Department",
+     "source_url": "https://www.hotelvictorsouthbeach.com"
+    },
+    {
+     "kind": "email",
+     "value": "sales@victorhotels.com",
+     "context": "sales_groups",
+     "verified_status": "mx_verified",
+     "person_title": "Group Sales Department",
+     "source_url": "https://www.hotelvictorsouthbeach.com"
     },
     {
      "kind": "instagram",
@@ -2070,7 +2146,7 @@
      "source_url": "https://hotelvictorsouthbeach.com/contact-us/"
     }
    ],
-   "contact_count": 9,
+   "contact_count": 10,
    "price": 222.0,
    "prev_price": 530.0,
    "delta_pct": -58.1,
@@ -2098,9 +2174,71 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-16.2% vs benchmark retail BAR $222). Algorithmic pressure index ~48% (3 live channels reporting).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 292000
+   "est_annual_upside": 342000
+  },
+  {
+   "id": 53,
+   "name": "Le Particulier Miami Beach",
+   "area": "North Beach",
+   "website": "https://www.leparticuliermiami.com/",
+   "booking_url": null,
+   "stars": 3.5,
+   "est_rooms": 53,
+   "brand": "independent",
+   "latitude": 25.8672,
+   "longitude": -80.1235,
+   "xotelo_key": null,
+   "booking_engine": "Direct / Waterford",
+   "review_rating": null,
+   "review_count": null,
+   "price_min": null,
+   "price_max": null,
+   "deal_stage": "new",
+   "created": 1796999784.1611848,
+   "est_occupancy_pct": 74,
+   "pricing_personality": "Awaiting Live Quote",
+   "management_group": "Waterford Hotel Group",
+   "website_status": "http_200",
+   "contacts": [
+    {
+     "kind": "email",
+     "value": "frontdesk810@waterfordhotelgroup.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Front Desk / MOD Inbox (Own-Site Confirmed)",
+     "source_url": "https://www.leparticuliermiami.com/"
+    },
+    {
+     "kind": "email",
+     "value": "reservations@leparticuliermiami.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Reservations Department (Own-Site /faq Confirmed)",
+     "source_url": "https://www.leparticuliermiami.com/faq"
+    },
+    {
+     "kind": "phone",
+     "value": "(786) 988-0877",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Hotel Direct Line (Own-Site Confirmed)",
+     "source_url": "https://www.leparticuliermiami.com/"
+    }
+   ],
+   "contact_count": 3,
+   "price": null,
+   "prev_price": null,
+   "delta_pct": 0.0,
+   "checkin": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "decision_logic": "No live OTA quote stored yet for this property/date.",
+   "score": 90,
+   "tier": "hot",
+   "est_annual_upside": 199200
   },
   {
    "id": 35,
@@ -2267,9 +2405,9 @@
     }
    ],
    "decision_logic": "Rate dropped -39.6% across live scans to $191 (pressure index ~48%).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 328500
+   "est_annual_upside": 447200
   },
   {
    "id": 45,
@@ -2304,15 +2442,55 @@
      "source_url": "https://www.marenasresortmiami.com/"
     },
     {
+     "kind": "email",
+     "value": "fdacosta@marenasresort.com",
+     "context": "sales_groups",
+     "verified_status": "mx_verified",
+     "person_title": "Sales & Marketing Manager",
+     "source_url": "https://www.marenasresortmiami.com"
+    },
+    {
+     "kind": "email",
+     "value": "marreservations@marenasresort.com",
+     "context": "reservations",
+     "verified_status": "mx_verified",
+     "person_title": "Reservations Department",
+     "source_url": "https://www.marenasresortmiami.com"
+    },
+    {
      "kind": "person",
      "value": "Ruben Sabater",
      "context": "public_record_verified",
      "verified_status": "public_record_verified",
      "person_title": "General Manager",
      "source_url": "https://www.hotelmanagement.net"
+    },
+    {
+     "kind": "phone",
+     "value": "(305) 503-6000",
+     "context": "front_desk_night_audit",
+     "verified_status": "public_record_verified",
+     "person_title": "Main Front Desk / Overnight Line",
+     "source_url": "https://www.marenasresortmiami.com"
+    },
+    {
+     "kind": "phone",
+     "value": "(305) 503-6051",
+     "context": "sales_groups",
+     "verified_status": "public_record_verified",
+     "person_title": "Sales & Marketing Manager Direct",
+     "source_url": "https://www.marenasresortmiami.com"
+    },
+    {
+     "kind": "phone",
+     "value": "(786) 279-4407",
+     "context": "reservations",
+     "verified_status": "public_record_verified",
+     "person_title": "Reservations Direct Line",
+     "source_url": "https://www.marenasresortmiami.com"
     }
    ],
-   "contact_count": 2,
+   "contact_count": 7,
    "price": null,
    "prev_price": null,
    "delta_pct": 0.0,
@@ -2346,7 +2524,7 @@
    "created": 1794682069.5760472,
    "est_occupancy_pct": 77,
    "pricing_personality": "Passive Wholesale Leaker",
-   "management_group": "LHCG / HEI Hotels",
+   "management_group": "Crescent Hotels & Resorts",
    "website_status": "http_200",
    "contacts": [
     {
@@ -2361,7 +2539,15 @@
      "kind": "email",
      "value": "info@mayfairhousemiami.com",
      "context": "homepage",
-     "verified_status": "mx_verified",
+     "verified_status": "resend_delivered_verified",
+     "person_title": null,
+     "source_url": "https://www.mayfairhousemiami.com/"
+    },
+    {
+     "kind": "email",
+     "value": "reservations@mayfairhousemiami.com",
+     "context": "public_web_verified",
+     "verified_status": "directory_mx_verified",
      "person_title": null,
      "source_url": "https://www.mayfairhousemiami.com/"
     },
@@ -2375,11 +2561,27 @@
     },
     {
      "kind": "person",
+     "value": "Adam Nemirow",
+     "context": "crm_audit_verified",
+     "verified_status": "public_record_verified",
+     "person_title": "SVP Revenue Strategy, Crescent Hotels & Resorts",
+     "source_url": "https://www.crescenthotels.com"
+    },
+    {
+     "kind": "person",
      "value": "Michael Stephens",
      "context": "public_record_verified",
      "verified_status": "public_record_verified",
      "person_title": "General Manager",
      "source_url": "https://www.hospitalitynet.org"
+    },
+    {
+     "kind": "person",
+     "value": "Rob Smith",
+     "context": "crm_audit_verified",
+     "verified_status": "public_record_verified",
+     "person_title": "CFO, Crescent Hotels & Resorts",
+     "source_url": "https://www.crescenthotels.com"
     },
     {
      "kind": "phone",
@@ -2398,7 +2600,7 @@
      "source_url": "https://www.mayfairhousemiami.com/gather/meetings/"
     }
    ],
-   "contact_count": 6,
+   "contact_count": 9,
    "price": 504.0,
    "prev_price": 381.0,
    "delta_pct": 32.3,
@@ -2432,9 +2634,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-6.9% vs benchmark retail BAR $504). Algorithmic pressure index ~77% (4 live channels reporting).",
-   "score": 96,
+   "score": 80,
    "tier": "hot",
-   "est_annual_upside": 1304000
+   "est_annual_upside": 672700
   },
   {
    "id": 18,
@@ -2486,31 +2688,7 @@
     },
     {
      "kind": "email",
-     "value": "mb.membership@editionhotels.com",
-     "context": "/miami-beach/contact/",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.editionhotels.com/miami-beach/contact/"
-    },
-    {
-     "kind": "email",
-     "value": "mbcareers@editionhotels.com",
-     "context": "/miami-beach/contact/",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.editionhotels.com/miami-beach/contact/"
-    },
-    {
-     "kind": "email",
      "value": "mbeditionsales@editionhotels.com",
-     "context": "/miami-beach/contact/",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.editionhotels.com/miami-beach/contact/"
-    },
-    {
-     "kind": "email",
-     "value": "mbs.customer.svc@marriott.com",
      "context": "/miami-beach/contact/",
      "verified_status": "mx_verified",
      "person_title": null,
@@ -2547,14 +2725,6 @@
      "verified_status": "mx_verified",
      "person_title": null,
      "source_url": null
-    },
-    {
-     "kind": "email",
-     "value": "themiamibeachedition@purplepr.com",
-     "context": "/miami-beach/contact/",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.editionhotels.com/miami-beach/contact/"
     },
     {
      "kind": "instagram",
@@ -2637,7 +2807,7 @@
      "source_url": "https://www.editionhotels.com/miami-beach/contact/"
     }
    ],
-   "contact_count": 22,
+   "contact_count": 18,
    "price": 794.0,
    "prev_price": 954.0,
    "delta_pct": -16.8,
@@ -2677,9 +2847,9 @@
     }
    ],
    "decision_logic": "Rate dropped -16.8% across live scans to $794 (pressure index ~46%).",
-   "score": 40,
+   "score": 30,
    "tier": "watch",
-   "est_annual_upside": 2524800
+   "est_annual_upside": 826800
   },
   {
    "id": 39,
@@ -2762,6 +2932,14 @@
      "source_url": "https://nationalhotel.com/"
     },
     {
+     "kind": "person",
+     "value": "Francine Dryja (Revenue Mgr) & Michael Knapp (DOS)",
+     "context": "public_record_verified",
+     "verified_status": "public_record_verified",
+     "person_title": "Revenue Manager & Director of Sales",
+     "source_url": "https://www.travelweekly.com"
+    },
+    {
      "kind": "phone",
      "value": "(305) 423-7246",
      "context": "/events-meetings/",
@@ -2778,7 +2956,7 @@
      "source_url": "https://nationalhotel.com/"
     }
    ],
-   "contact_count": 9,
+   "contact_count": 10,
    "price": 305.0,
    "prev_price": 396.0,
    "delta_pct": -23.0,
@@ -2812,9 +2990,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-17.0% vs benchmark retail BAR $305). Algorithmic pressure index ~46% (4 live channels reporting).",
-   "score": 96,
+   "score": 80,
    "tier": "hot",
-   "est_annual_upside": 670100
+   "est_annual_upside": 571200
   },
   {
    "id": 4,
@@ -2849,6 +3027,22 @@
      "source_url": null
     },
     {
+     "kind": "email",
+     "value": "oceansidefrontdesk@southbeachgroup.com",
+     "context": "front_office_mod",
+     "verified_status": "mx_verified",
+     "person_title": "Front Desk / MOD / Night Audit Inbox",
+     "source_url": "https://www.oceansidehotelmiamibeach.com"
+    },
+    {
+     "kind": "email",
+     "value": "reservations@oceansidehotelmiamibeach.com",
+     "context": "reservations",
+     "verified_status": "mx_verified",
+     "person_title": "Reservations Department",
+     "source_url": "https://www.oceansidehotelmiamibeach.com"
+    },
+    {
      "kind": "instagram",
      "value": "@oceansidehotel",
      "context": "social",
@@ -2866,6 +3060,22 @@
     },
     {
      "kind": "phone",
+     "value": "(305) 703-4641",
+     "context": "reservations",
+     "verified_status": "public_record_verified",
+     "person_title": "Reservations & Management Line",
+     "source_url": "https://www.oceansidehotelmiamibeach.com"
+    },
+    {
+     "kind": "phone",
+     "value": "(305) 763-8125",
+     "context": "front_desk_night_audit",
+     "verified_status": "public_record_verified",
+     "person_title": "Front Desk / Overnight Night Audit Line",
+     "source_url": "https://www.oceansidehotelmiamibeach.com"
+    },
+    {
+     "kind": "phone",
      "value": "(305) 763-8146",
      "context": "homepage",
      "verified_status": "scraped",
@@ -2873,7 +3083,7 @@
      "source_url": null
     }
    ],
-   "contact_count": 4,
+   "contact_count": 8,
    "price": 71.0,
    "prev_price": 131.0,
    "delta_pct": -45.8,
@@ -2907,9 +3117,9 @@
     }
    ],
    "decision_logic": "Rate dropped -45.8% across live scans to $71 (pressure index ~44%).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 102600
+   "est_annual_upside": 375800
   },
   {
    "id": 14,
@@ -2945,159 +3155,15 @@
     },
     {
      "kind": "email",
-     "value": "albuquerquesales@arrivehotels.com",
-     "context": "/contact-us",
+     "value": "development@palisociety.com",
+     "context": "auto_replenish:/management-and-design",
      "verified_status": "mx_verified",
      "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "austinsales@arrivehotels.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "bonjour@saintjamesfrenchdiner.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "events@palihotelsf.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "fisherloft@palihotelsf.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "h@palihotelseattle.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "hr@palisociety.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "info@hotellilibh.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "info@lpp8th.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "info@lppbrentwood.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "info@lpplaguna.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "info@lppocean.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "info@lppsthelena.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
+     "source_url": "https://www.palisociety.com/management-and-design"
     },
     {
      "kind": "email",
      "value": "info@pali-hotel.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "info@palihotelculvercity.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "info@palihotelhlwd.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "info@palihotelsd.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "info@palihotelseattle.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "info@palihotelsf.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "info@palihotelwestwoodvillage.com",
      "context": "/contact-us",
      "verified_status": "mx_verified",
      "person_title": null,
@@ -3113,119 +3179,7 @@
     },
     {
      "kind": "email",
-     "value": "info@palihousesb.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "info@palihousetampa.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "info@palihousewh.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
      "value": "info@palisociety.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "info@silverlakepi.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "marcopolo@silverlakepi.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "memphissales@arrivehotels.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "miamibeach@palisociety.com",
-     "context": "homepage",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
-    },
-    {
-     "kind": "email",
-     "value": "palmspringssales@arrivehotels.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "sales@hotellilibh.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "sales@lpp8th.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "sales@lppbrentwood.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "sales@lpplaguna.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "sales@lppocean.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "sales@lppsthelena.com",
      "context": "/contact-us",
      "verified_status": "mx_verified",
      "person_title": null,
@@ -3241,104 +3195,8 @@
     },
     {
      "kind": "email",
-     "value": "sales@palihotelculvercity.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "sales@palihotelhlwd.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "sales@palihotelsd.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "sales@palihotelseattle.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "sales@palihotelsf.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "sales@palihotelwestwoodvillage.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "sales@palihousesb.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "sales@palihousetampa.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "sales@palihousewh.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
      "value": "sales@palisociety.com",
      "context": "/contact",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "sales@silverlakepi.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "simonette@palihotelculvercity.com",
-     "context": "/contact-us",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "email",
-     "value": "wilmingtonsales@arrivehotels.com",
-     "context": "/contact-us",
      "verified_status": "mx_verified",
      "person_title": null,
      "source_url": "https://www.palisociety.com/contact-us"
@@ -3505,43 +3363,11 @@
     },
     {
      "kind": "phone",
-     "value": "(206) 596-0600",
-     "context": "/contact-us",
-     "verified_status": "http_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "phone",
      "value": "(305) 763-8600",
      "context": "homepage",
      "verified_status": "scraped",
      "person_title": null,
      "source_url": null
-    },
-    {
-     "kind": "phone",
-     "value": "(310) 281-4000",
-     "context": "/contact-us",
-     "verified_status": "http_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "phone",
-     "value": "(310) 340-1234",
-     "context": "/contact-us",
-     "verified_status": "http_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
-    },
-    {
-     "kind": "phone",
-     "value": "(310) 400-0080",
-     "context": "/contact-us",
-     "verified_status": "http_verified",
-     "person_title": null,
-     "source_url": "https://www.palisociety.com/contact-us"
     },
     {
      "kind": "phone",
@@ -3704,7 +3530,7 @@
      "source_url": "https://www.palisociety.com/contact-us"
     }
    ],
-   "contact_count": 96,
+   "contact_count": 48,
    "price": 270.0,
    "prev_price": 208.0,
    "delta_pct": 29.8,
@@ -3738,9 +3564,9 @@
     }
    ],
    "decision_logic": "Holding $270/nt across live scans (pressure index ~72%, band $203-$576).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 277100
+   "est_annual_upside": 266800
   },
   {
    "id": 5,
@@ -3781,22 +3607,6 @@
      "verified_status": "scraped",
      "person_title": null,
      "source_url": null
-    },
-    {
-     "kind": "email",
-     "value": "boats@palmtreeclubmiami.com",
-     "context": "homepage",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palmtreeclubmiami.com/"
-    },
-    {
-     "kind": "email",
-     "value": "dining@palmtreeclubmiami.com",
-     "context": "homepage",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.palmtreeclubmiami.com/"
     },
     {
      "kind": "email",
@@ -3887,7 +3697,7 @@
      "source_url": "https://www.palmtreeclubmiami.com/"
     }
    ],
-   "contact_count": 15,
+   "contact_count": 13,
    "price": 100.0,
    "prev_price": 178.0,
    "delta_pct": -43.8,
@@ -3915,9 +3725,9 @@
     }
    ],
    "decision_logic": "Rate dropped -43.8% across live scans to $100 (pressure index ~48%).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 170600
+   "est_annual_upside": 443400
   },
   {
    "id": 3,
@@ -3952,6 +3762,14 @@
      "source_url": null
     },
     {
+     "kind": "email",
+     "value": "ventas.paradise@accor.com",
+     "context": "reservations_sales",
+     "verified_status": "mx_verified",
+     "person_title": "Reservations / Sales Desk",
+     "source_url": "https://www.parkroyalmiamibeach.com"
+    },
+    {
      "kind": "instagram",
      "value": "@parkroyalhotels",
      "context": "social",
@@ -3966,9 +3784,17 @@
      "verified_status": "scraped",
      "person_title": null,
      "source_url": null
+    },
+    {
+     "kind": "phone",
+     "value": "(786) 864-2585",
+     "context": "front_desk_main",
+     "verified_status": "public_record_verified",
+     "person_title": "Main / Front Desk & Night Audit Line",
+     "source_url": "https://www.parkroyalmiamibeach.com"
     }
    ],
-   "contact_count": 3,
+   "contact_count": 5,
    "price": 195.0,
    "prev_price": 241.0,
    "delta_pct": -19.1,
@@ -4002,9 +3828,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-12.3% vs benchmark retail BAR $195). Algorithmic pressure index ~58% (4 live channels reporting).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 118400
+   "est_annual_upside": 157800
   },
   {
    "id": 21,
@@ -4048,23 +3874,7 @@
     },
     {
      "kind": "email",
-     "value": "info@pelicanhotel.com",
-     "context": "/hotel/",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://pelicanhotel.com/"
-    },
-    {
-     "kind": "email",
      "value": "reservation@pelicanhotel.com",
-     "context": "/hotel/",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://pelicanhotel.com/"
-    },
-    {
-     "kind": "email",
-     "value": "restaurant@pelicanhotel.com",
      "context": "/hotel/",
      "verified_status": "mx_verified",
      "person_title": null,
@@ -4104,6 +3914,14 @@
     },
     {
      "kind": "person",
+     "value": "Lupe Castillo",
+     "context": "public_linkedin_web_search",
+     "verified_status": "public_record_verified",
+     "person_title": "General Manager",
+     "source_url": "https://www.pelicanhotel.com/"
+    },
+    {
+     "kind": "person",
      "value": "Renzo Rosso",
      "context": "public_record_verified",
      "verified_status": "public_record_verified",
@@ -4127,7 +3945,7 @@
      "source_url": "https://pelicanhotel.com/hotel/#press"
     }
    ],
-   "contact_count": 12,
+   "contact_count": 11,
    "price": 245.0,
    "prev_price": 288.0,
    "delta_pct": -14.9,
@@ -4143,9 +3961,9 @@
     }
    ],
    "decision_logic": "Rate dropped -14.9% across live scans to $245 (pressure index ~58%).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 116900
+   "est_annual_upside": 124000
   },
   {
    "id": 1,
@@ -4190,14 +4008,6 @@
     {
      "kind": "email",
      "value": "bookings@southbeachgroup.com",
-     "context": "homepage",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.southbeachgroup.com/"
-    },
-    {
-     "kind": "email",
-     "value": "careers@southbeachgroup.com",
      "context": "homepage",
      "verified_status": "mx_verified",
      "person_title": null,
@@ -4252,7 +4062,7 @@
      "source_url": null
     }
    ],
-   "contact_count": 10,
+   "contact_count": 9,
    "price": 82.0,
    "prev_price": 149.0,
    "delta_pct": -45.0,
@@ -4286,9 +4096,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-11.0% vs benchmark retail BAR $82). Algorithmic pressure index ~44% (4 live channels reporting).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 53300
+   "est_annual_upside": 169100
   },
   {
    "id": 44,
@@ -4323,6 +4133,22 @@
      "source_url": "https://www.solemiami.com/"
     },
     {
+     "kind": "email",
+     "value": "bfoster@noblehousehotels.com",
+     "context": "marketing_pr",
+     "verified_status": "mx_verified",
+     "person_title": "Bill Foster \u2014 Regional Director of PR",
+     "source_url": "https://www.solemiami.com"
+    },
+    {
+     "kind": "email",
+     "value": "reservations@solemiami.com",
+     "context": "reservations",
+     "verified_status": "mx_verified",
+     "person_title": "Reservations Department",
+     "source_url": "https://www.solemiami.com"
+    },
+    {
      "kind": "instagram",
      "value": "@sole.miami",
      "context": "homepage",
@@ -4350,9 +4176,9 @@
      "kind": "phone",
      "value": "(786) 374-2211",
      "context": "homepage",
-     "verified_status": "http_verified",
-     "person_title": null,
-     "source_url": "https://www.solemiami.com/"
+     "verified_status": "public_record_verified",
+     "person_title": "Hotel Direct / Front Desk & Night Audit Line",
+     "source_url": "https://www.solemiami.com"
     },
     {
      "kind": "phone",
@@ -4390,12 +4216,12 @@
      "kind": "phone",
      "value": "(844) 223-5493",
      "context": "homepage",
-     "verified_status": "http_verified",
-     "person_title": null,
-     "source_url": "https://www.solemiami.com/"
+     "verified_status": "public_record_verified",
+     "person_title": "Reservations Desk",
+     "source_url": "https://www.solemiami.com"
     }
    ],
-   "contact_count": 10,
+   "contact_count": 12,
    "price": null,
    "prev_price": null,
    "delta_pct": 0.0,
@@ -4439,14 +4265,6 @@
      "verified_status": "mx_verified",
      "person_title": null,
      "source_url": "https://www.thealtairhotel.com/"
-    },
-    {
-     "kind": "email",
-     "value": "pr@thealtairhotel.com",
-     "context": "/contact/",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.thealtairhotel.com/contact/"
     },
     {
      "kind": "email",
@@ -4497,7 +4315,7 @@
      "source_url": "https://www.thealtairhotel.com/contact/"
     }
    ],
-   "contact_count": 8,
+   "contact_count": 7,
    "price": null,
    "prev_price": null,
    "delta_pct": 0.0,
@@ -4591,6 +4409,14 @@
      "source_url": "https://globenewswire.com"
     },
     {
+     "kind": "person",
+     "value": "Zachary Plutzik",
+     "context": "crm_audit_verified",
+     "verified_status": "public_record_verified",
+     "person_title": "Managing Director (Confirmed Current)",
+     "source_url": "https://www.thebetsyhotel.com/"
+    },
+    {
      "kind": "phone",
      "value": "(305) 531-6100",
      "context": "homepage",
@@ -4615,7 +4441,7 @@
      "source_url": "https://www.thebetsyhotel.com/"
     }
    ],
-   "contact_count": 10,
+   "contact_count": 11,
    "price": 478.0,
    "prev_price": 436.0,
    "delta_pct": 9.6,
@@ -4643,9 +4469,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-22.2% vs benchmark retail BAR $478). Algorithmic pressure index ~68% (3 live channels reporting).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 898200
+   "est_annual_upside": 488500
   },
   {
    "id": 51,
@@ -4692,24 +4518,24 @@
      "value": "general@biltmorehotel.com",
      "context": "/contact-miami-resort/",
      "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://biltmorehotel.com/contact-miami-resort/"
+     "person_title": "General Management & Inquiries",
+     "source_url": "https://www.biltmorehotel.com"
     },
     {
      "kind": "email",
-     "value": "info@biltmorehotel.com",
-     "context": "homepage",
+     "value": "mholden@biltmorehotel.com",
+     "context": "sales_groups",
      "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://biltmorehotel.com/"
+     "person_title": "Maureen Holden \u2014 Director of Marketing",
+     "source_url": "https://www.biltmorehotel.com"
     },
     {
      "kind": "email",
-     "value": "pr@biltmorehotel.com",
-     "context": "/contact-miami-resort/",
+     "value": "sales@biltmorehotel.com",
+     "context": "auto_replenish:/coral-gables-event-venues/corporate-events/",
      "verified_status": "mx_verified",
      "person_title": null,
-     "source_url": "https://biltmorehotel.com/contact-miami-resort/"
+     "source_url": "https://biltmorehotel.com/coral-gables-event-venues/corporate-events/"
     },
     {
      "kind": "instagram",
@@ -4726,6 +4552,14 @@
      "verified_status": "http_verified",
      "person_title": null,
      "source_url": "https://biltmorehotel.com/"
+    },
+    {
+     "kind": "person",
+     "value": "Lara Pavloff (Dir. of Revenue) & Job Gutierrez (Dir. of Rooms)",
+     "context": "public_record_verified",
+     "verified_status": "public_record_verified",
+     "person_title": "Director of Revenue & Director of Rooms",
+     "source_url": "https://www.biltmorehotel.com"
     },
     {
      "kind": "phone",
@@ -4760,7 +4594,7 @@
      "source_url": "https://biltmorehotel.com/about-miami-resort/"
     }
    ],
-   "contact_count": 11,
+   "contact_count": 12,
    "price": 442.0,
    "prev_price": 442.0,
    "delta_pct": 0.0,
@@ -4794,9 +4628,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-14.3% vs benchmark retail BAR $442). Algorithmic pressure index ~67% (4 live channels reporting).",
-   "score": 86,
+   "score": 70,
    "tier": "hot",
-   "est_annual_upside": 1405500
+   "est_annual_upside": 826800
   },
   {
    "id": 9,
@@ -4855,14 +4689,6 @@
      "source_url": "https://thebiscaynehotel.com/"
     },
     {
-     "kind": "email",
-     "value": "reservations@thebiscaynehotel.com",
-     "context": "homepage",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
-    },
-    {
      "kind": "instagram",
      "value": "@thebiscaynehotel",
      "context": "social",
@@ -4887,7 +4713,7 @@
      "source_url": null
     }
    ],
-   "contact_count": 8,
+   "contact_count": 7,
    "price": 128.0,
    "prev_price": 82.0,
    "delta_pct": 56.1,
@@ -4915,9 +4741,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-24.2% vs benchmark retail BAR $128). Algorithmic pressure index ~90% (3 live channels reporting).",
-   "score": 91,
+   "score": 75,
    "tier": "hot",
-   "est_annual_upside": 59200
+   "est_annual_upside": 120300
   },
   {
    "id": 20,
@@ -5046,9 +4872,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-10.1% vs benchmark retail BAR $169). Algorithmic pressure index ~79% (2 live channels reporting).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 122100
+   "est_annual_upside": 187900
   },
   {
    "id": 40,
@@ -5171,9 +4997,63 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-41.3% vs benchmark retail BAR $223). Algorithmic pressure index ~52% (5 live channels reporting).",
-   "score": 86,
+   "score": 70,
    "tier": "hot",
-   "est_annual_upside": 709100
+   "est_annual_upside": 826800
+  },
+  {
+   "id": 52,
+   "name": "The Julia Hotel",
+   "area": "South Beach",
+   "website": "https://www.thejuliahotel.com/",
+   "booking_url": null,
+   "stars": 4.0,
+   "est_rooms": 29,
+   "brand": "independent",
+   "latitude": 25.772,
+   "longitude": -80.1338,
+   "xotelo_key": null,
+   "booking_engine": "Direct / At Mine",
+   "review_rating": null,
+   "review_count": null,
+   "price_min": null,
+   "price_max": null,
+   "deal_stage": "new",
+   "created": 1796999783.7531915,
+   "est_occupancy_pct": 74,
+   "pricing_personality": "Awaiting Live Quote",
+   "management_group": "At Mine Hospitality",
+   "website_status": "http_200",
+   "contacts": [
+    {
+     "kind": "email",
+     "value": "reservations@atminehospitality.com",
+     "context": "own_site_confirmed",
+     "verified_status": "http_mx_verified",
+     "person_title": "Reservations Department (Own-Site Confirmed)",
+     "source_url": "https://www.thejuliahotel.com/"
+    },
+    {
+     "kind": "phone",
+     "value": "(305) 497-7553",
+     "context": "own_site_confirmed",
+     "verified_status": "http_verified",
+     "person_title": "Hotel Direct & Reservations Line",
+     "source_url": "https://www.thejuliahotel.com/"
+    }
+   ],
+   "contact_count": 2,
+   "price": null,
+   "prev_price": null,
+   "delta_pct": 0.0,
+   "checkin": null,
+   "parity_status": "NO_LIVE_QUOTE",
+   "undercut_pct": 0.0,
+   "ota_channels": [],
+   "decision_logic": "No live OTA quote stored yet for this property/date.",
+   "score": 90,
+   "tier": "hot",
+   "est_annual_upside": 109000
   },
   {
    "id": 27,
@@ -5224,14 +5104,6 @@
      "source_url": "https://www.themarlinhotel.com/"
     },
     {
-     "kind": "email",
-     "value": "reservations@themarlinhotel.com",
-     "context": "/contact-location",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
-    },
-    {
      "kind": "instagram",
      "value": "@themarlinhotel",
      "context": "social",
@@ -5256,7 +5128,7 @@
      "source_url": "https://www.themarlinhotel.com/"
     }
    ],
-   "contact_count": 7,
+   "contact_count": 6,
    "price": 322.0,
    "prev_price": 189.0,
    "delta_pct": 70.4,
@@ -5290,9 +5162,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-30.7% vs benchmark retail BAR $322). Algorithmic pressure index ~81% (4 live channels reporting).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 153600
+   "est_annual_upside": 124000
   },
   {
    "id": 12,
@@ -5335,14 +5207,6 @@
      "source_url": null
     },
     {
-     "kind": "email",
-     "value": "sales@mutinyhotel.com",
-     "context": "/contact",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
-    },
-    {
      "kind": "instagram",
      "value": "@mutinyhotel",
      "context": "homepage",
@@ -5375,7 +5239,7 @@
      "source_url": "https://www.providentresorts.com/the-mutiny-hotel-coconut-grove-miami/"
     }
    ],
-   "contact_count": 7,
+   "contact_count": 6,
    "price": 229.0,
    "prev_price": 229.0,
    "delta_pct": 0.0,
@@ -5403,9 +5267,9 @@
     }
    ],
    "decision_logic": "Holding $229/nt across live scans (pressure index ~64%, band $181-$436).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 397200
+   "est_annual_upside": 451000
   },
   {
    "id": 8,
@@ -5440,6 +5304,14 @@
      "source_url": null
     },
     {
+     "kind": "email",
+     "value": "frontdesk@thenewyorkermiami.com",
+     "context": "front_office_mod",
+     "verified_status": "mx_verified",
+     "person_title": "Front Desk / Reservations / Night Audit Inbox",
+     "source_url": "https://thenewyorkermiami.com"
+    },
+    {
      "kind": "instagram",
      "value": "@newyorkerhotelmiami",
      "context": "social",
@@ -5454,9 +5326,17 @@
      "verified_status": "scraped",
      "person_title": null,
      "source_url": null
+    },
+    {
+     "kind": "phone",
+     "value": "(786) 913-0680",
+     "context": "front_desk_night_audit",
+     "verified_status": "public_record_verified",
+     "person_title": "Main Front Desk / Overnight Line",
+     "source_url": "https://thenewyorkermiami.com"
     }
    ],
-   "contact_count": 3,
+   "contact_count": 5,
    "price": 112.0,
    "prev_price": 166.0,
    "delta_pct": -32.5,
@@ -5484,9 +5364,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-29.5% vs benchmark retail BAR $112). Algorithmic pressure index ~54% (3 live channels reporting).",
-   "score": 91,
+   "score": 75,
    "tier": "hot",
-   "est_annual_upside": 48600
+   "est_annual_upside": 112700
   },
   {
    "id": 16,
@@ -5525,46 +5405,6 @@
      "value": "3025 Collins Avenue, Miami Beach, FL 33140",
      "context": "homepage",
      "verified_status": "scraped",
-     "person_title": null,
-     "source_url": null
-    },
-    {
-     "kind": "email",
-     "value": "catering@thepalmshotel.com",
-     "context": "/event-venues-miami/meeting-venues-miami",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.thepalmshotel.com/event-venues-miami/meeting-venues-miami"
-    },
-    {
-     "kind": "email",
-     "value": "concierge@thepalmshotel.com",
-     "context": "homepage",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.thepalmshotel.com/"
-    },
-    {
-     "kind": "email",
-     "value": "info@thepalmshotel.com",
-     "context": "homepage",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.thepalmshotel.com/"
-    },
-    {
-     "kind": "email",
-     "value": "reservations@thepalmshotel.com",
-     "context": "/contact-us/",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
-    },
-    {
-     "kind": "email",
-     "value": "sales@thepalmshotel.com",
-     "context": "/meetings-and-events/",
-     "verified_status": "mx_verified",
      "person_title": null,
      "source_url": null
     },
@@ -5633,7 +5473,7 @@
      "source_url": "https://www.thepalmshotel.com/"
     }
    ],
-   "contact_count": 15,
+   "contact_count": 10,
    "price": 250.0,
    "prev_price": 345.0,
    "delta_pct": -27.5,
@@ -5661,9 +5501,9 @@
     }
    ],
    "decision_logic": "Rate dropped -27.5% across live scans to $250 (pressure index ~48%).",
-   "score": 80,
+   "score": 70,
    "tier": "hot",
-   "est_annual_upside": 795000
+   "est_annual_upside": 826800
   },
   {
    "id": 34,
@@ -5782,9 +5622,9 @@
     }
    ],
    "decision_logic": "Rate dropped -39.5% across live scans to $155 (pressure index ~48%).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 246400
+   "est_annual_upside": 413400
   },
   {
    "id": 33,
@@ -5827,22 +5667,6 @@
      "source_url": "https://www.sagamoresouthbeach.com/"
     },
     {
-     "kind": "email",
-     "value": "reservations@sagamoresouthbeach.com",
-     "context": "homepage",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
-    },
-    {
-     "kind": "email",
-     "value": "sales@sagamoresouthbeach.com",
-     "context": "/events/",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
-    },
-    {
      "kind": "instagram",
      "value": "@sagamorehotel",
      "context": "social",
@@ -5875,7 +5699,7 @@
      "source_url": "https://www.sagamoresouthbeach.com/"
     }
    ],
-   "contact_count": 8,
+   "contact_count": 6,
    "price": 259.0,
    "prev_price": 372.0,
    "delta_pct": -30.4,
@@ -5897,9 +5721,9 @@
     }
    ],
    "decision_logic": "Rate dropped -30.4% across live scans to $259 (pressure index ~53%).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 378100
+   "est_annual_upside": 379600
   },
   {
    "id": 30,
@@ -5946,8 +5770,16 @@
      "value": "reservations@savoymiami.com",
      "context": "homepage",
      "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.savoy-miami.com/"
+     "person_title": "Reservations Department",
+     "source_url": "https://www.savoy-miami.com"
+    },
+    {
+     "kind": "email",
+     "value": "sales@savoymiami.com",
+     "context": "sales_groups",
+     "verified_status": "mx_verified",
+     "person_title": "Group Sales Department",
+     "source_url": "https://www.savoy-miami.com"
     },
     {
      "kind": "instagram",
@@ -5966,7 +5798,7 @@
      "source_url": "https://www.savoy-miami.com/"
     }
    ],
-   "contact_count": 5,
+   "contact_count": 6,
    "price": 185.0,
    "prev_price": 305.0,
    "delta_pct": -39.3,
@@ -5994,9 +5826,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-8.1% vs benchmark retail BAR $185). Algorithmic pressure index ~48% (3 live channels reporting).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 200500
+   "est_annual_upside": 281900
   },
   {
    "id": 37,
@@ -6048,27 +5880,11 @@
     },
     {
      "kind": "email",
-     "value": "membership@standardmiami.com",
-     "context": "homepage",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.standardhotels.com/miami/properties/miami-beach"
-    },
-    {
-     "kind": "email",
      "value": "miami@standardmiami.com",
      "context": "homepage",
      "verified_status": "mx_verified",
      "person_title": null,
      "source_url": "https://www.standardhotels.com/miami/properties/miami-beach"
-    },
-    {
-     "kind": "email",
-     "value": "press@standardhotels.com",
-     "context": "/contacts/new",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": "https://www.standardhotels.com/contacts/new"
     },
     {
      "kind": "instagram",
@@ -6077,6 +5893,14 @@
      "verified_status": "http_verified",
      "person_title": null,
      "source_url": "https://www.standardhotels.com/miami/properties/miami-beach"
+    },
+    {
+     "kind": "person",
+     "value": "Winston Smith",
+     "context": "public_record_verified",
+     "verified_status": "public_record_verified",
+     "person_title": "General Manager",
+     "source_url": "https://www.standardhotels.com"
     },
     {
      "kind": "phone",
@@ -6095,7 +5919,7 @@
      "source_url": "https://www.standardhotels.com/miami/properties/miami-beach"
     }
    ],
-   "contact_count": 9,
+   "contact_count": 8,
    "price": 394.0,
    "prev_price": 664.0,
    "delta_pct": -40.7,
@@ -6123,9 +5947,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-21.1% vs benchmark retail BAR $394). Algorithmic pressure index ~48% (3 live channels reporting).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 569500
+   "est_annual_upside": 375800
   },
   {
    "id": 7,
@@ -6177,14 +6001,6 @@
     },
     {
      "kind": "email",
-     "value": "info@thevagabondhotelmiami.com",
-     "context": "homepage",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
-    },
-    {
-     "kind": "email",
      "value": "reservations@thevagabondhotelmiami.com",
      "context": "/contact",
      "verified_status": "mx_verified",
@@ -6216,7 +6032,7 @@
      "source_url": "https://www.thevagabondhotelmiami.com/"
     }
    ],
-   "contact_count": 8,
+   "contact_count": 7,
    "price": 169.0,
    "prev_price": 188.0,
    "delta_pct": -10.1,
@@ -6250,9 +6066,9 @@
     }
    ],
    "decision_logic": "Rate dropped -10.1% across live scans to $169 (pressure index ~46%).",
-   "score": 85,
+   "score": 75,
    "tier": "hot",
-   "est_annual_upside": 109900
+   "est_annual_upside": 169100
   },
   {
    "id": 48,
@@ -6278,6 +6094,22 @@
    "management_group": "Nakash Group / Victor Hotels",
    "website_status": "http_200",
    "contacts": [
+    {
+     "kind": "email",
+     "value": "frontdesk@vmmiamibeach.com",
+     "context": "front_office_mod",
+     "verified_status": "mx_verified",
+     "person_title": "Front Desk / MOD / Overnight Inbox",
+     "source_url": "https://vmmiamibeach.com"
+    },
+    {
+     "kind": "email",
+     "value": "reservations@victorhotels.com",
+     "context": "reservations",
+     "verified_status": "mx_verified",
+     "person_title": "Reservations Department (Victor Hotels)",
+     "source_url": "https://vmmiamibeach.com"
+    },
     {
      "kind": "instagram",
      "value": "@giannisatthevilla",
@@ -6306,9 +6138,9 @@
      "kind": "phone",
      "value": "(305) 908-1462",
      "context": "homepage",
-     "verified_status": "http_verified",
-     "person_title": null,
-     "source_url": "https://vmmiamibeach.com/"
+     "verified_status": "public_record_verified",
+     "person_title": "Reservations Direct Line",
+     "source_url": "https://vmmiamibeach.com"
     },
     {
      "kind": "phone",
@@ -6335,7 +6167,7 @@
      "source_url": "https://vmmiamibeach.com/events/"
     }
    ],
-   "contact_count": 7,
+   "contact_count": 9,
    "price": 801.0,
    "prev_price": 724.0,
    "delta_pct": 10.6,
@@ -6363,9 +6195,9 @@
     }
    ],
    "decision_logic": "Holding $801/nt across live scans (pressure index ~73%, band $681-$1347).",
-   "score": 90,
+   "score": 80,
    "tier": "hot",
-   "est_annual_upside": 289400
+   "est_annual_upside": 94000
   },
   {
    "id": 46,
@@ -6392,15 +6224,31 @@
    "website_status": "http_200",
    "contacts": [
     {
+     "kind": "email",
+     "value": "southbeach@umahouse.com",
+     "context": "front_office_reservations",
+     "verified_status": "mx_verified",
+     "person_title": "South Beach Front Desk & Reservations",
+     "source_url": "https://www.umahouse.com"
+    },
+    {
      "kind": "person",
      "value": "Quim Gener & Oriol Serra",
      "context": "public_record_verified",
      "verified_status": "public_record_verified",
      "person_title": "CEO Smart Rooms USA & CEO Yurbban",
      "source_url": "https://www.hospitalitynet.org"
+    },
+    {
+     "kind": "phone",
+     "value": "(305) 390-1184",
+     "context": "front_desk_night_audit",
+     "verified_status": "public_record_verified",
+     "person_title": "Front Desk / Reservations & Overnight Line",
+     "source_url": "https://www.umahouse.com"
     }
    ],
-   "contact_count": 1,
+   "contact_count": 3,
    "price": 133.0,
    "prev_price": 227.0,
    "delta_pct": -41.4,
@@ -6428,9 +6276,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-12.8% vs benchmark retail BAR $133). Algorithmic pressure index ~58% (3 live channels reporting).",
-   "score": 96,
+   "score": 80,
    "tier": "hot",
-   "est_annual_upside": 261400
+   "est_annual_upside": 511100
   },
   {
    "id": 26,
@@ -6465,6 +6313,14 @@
      "source_url": null
     },
     {
+     "kind": "email",
+     "value": "info@waldorftowersmiami.com",
+     "context": "general_reservations",
+     "verified_status": "mx_verified",
+     "person_title": "Hotel Inquiries & Reservations",
+     "source_url": "https://www.waldorftowersmiami.com"
+    },
+    {
      "kind": "instagram",
      "value": "@waldorftowers",
      "context": "social",
@@ -6479,9 +6335,17 @@
      "verified_status": "scraped",
      "person_title": null,
      "source_url": null
+    },
+    {
+     "kind": "phone",
+     "value": "(786) 446-8100",
+     "context": "front_desk_night_audit",
+     "verified_status": "public_record_verified",
+     "person_title": "Front Desk / Overnight Line",
+     "source_url": "https://www.waldorftowersmiami.com"
     }
    ],
-   "contact_count": 3,
+   "contact_count": 5,
    "price": 304.0,
    "prev_price": 220.0,
    "delta_pct": 38.2,
@@ -6509,9 +6373,9 @@
     }
    ],
    "decision_logic": "Live OTA undercut detected (-26.3% vs benchmark retail BAR $304). Algorithmic pressure index ~89% (3 live channels reporting).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 193300
+   "est_annual_upside": 165400
   },
   {
    "id": 2,
@@ -6542,14 +6406,6 @@
      "value": "7310 Harding Avenue, Miami Beach, FL 33141",
      "context": "homepage",
      "verified_status": "scraped",
-     "person_title": null,
-     "source_url": null
-    },
-    {
-     "kind": "email",
-     "value": "frontdesk@watersidehotelmiamibeach.com",
-     "context": "homepage",
-     "verified_status": "mx_verified",
      "person_title": null,
      "source_url": null
     },
@@ -6626,7 +6482,7 @@
      "source_url": null
     }
    ],
-   "contact_count": 11,
+   "contact_count": 10,
    "price": 129.0,
    "prev_price": 79.0,
    "delta_pct": 63.3,
@@ -6666,9 +6522,9 @@
     }
    ],
    "decision_logic": "Rate rose +63.3% across live scans to $129 (pressure index ~79%).",
-   "score": 100,
+   "score": 90,
    "tier": "hot",
-   "est_annual_upside": 91400
+   "est_annual_upside": 184100
   },
   {
    "id": 28,
@@ -6704,14 +6560,6 @@
     },
     {
      "kind": "email",
-     "value": "info@zoceanhotel.com",
-     "context": "/contact",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
-    },
-    {
-     "kind": "email",
      "value": "reservations@zoceanhotel.com",
      "context": "homepage",
      "verified_status": "mx_verified",
@@ -6735,7 +6583,7 @@
      "source_url": null
     }
    ],
-   "contact_count": 5,
+   "contact_count": 4,
    "price": null,
    "prev_price": null,
    "delta_pct": 0.0,

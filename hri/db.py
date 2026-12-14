@@ -316,10 +316,70 @@ def open_db(path):
           sent_at REAL NOT NULL,
           UNIQUE(email, step_number)
         );
+        CREATE TRIGGER IF NOT EXISTS trg_block_suppressed_email_insert
+        BEFORE INSERT ON contacts
+        WHEN NEW.kind = 'email' AND (
+          EXISTS (SELECT 1 FROM do_not_contact WHERE lower(value) = lower(trim(NEW.value)))
+          OR EXISTS (
+            SELECT 1 FROM email_suppressions
+            WHERE lower(email) = lower(trim(NEW.value))
+              AND (reason != 'soft_bounce_warning' OR COALESCE(soft_bounce_count, 0) >= 2)
+          )
+          OR EXISTS (
+            SELECT 1 FROM email_suppressions
+            WHERE suppress_domain = 1
+              AND domain IS NOT NULL AND domain != ''
+              AND lower(trim(NEW.value)) LIKE '%@' || lower(domain)
+          )
+        )
+        BEGIN
+          SELECT RAISE(IGNORE);
+        END;
+        CREATE TRIGGER IF NOT EXISTS trg_block_suppressed_email_update
+        BEFORE UPDATE ON contacts
+        WHEN NEW.kind = 'email' AND (
+          EXISTS (SELECT 1 FROM do_not_contact WHERE lower(value) = lower(trim(NEW.value)))
+          OR EXISTS (
+            SELECT 1 FROM email_suppressions
+            WHERE lower(email) = lower(trim(NEW.value))
+              AND (reason != 'soft_bounce_warning' OR COALESCE(soft_bounce_count, 0) >= 2)
+          )
+          OR EXISTS (
+            SELECT 1 FROM email_suppressions
+            WHERE suppress_domain = 1
+              AND domain IS NOT NULL AND domain != ''
+              AND lower(trim(NEW.value)) LIKE '%@' || lower(domain)
+          )
+        )
+        BEGIN
+          SELECT RAISE(IGNORE);
+        END;
         """
     )
     conn.commit()
     return conn
+
+
+def is_email_blocked(conn, email: str) -> bool:
+    """Centralized single-source-of-truth check across do_not_contact, email_suppressions, and domain blocks."""
+    em = normalize_contact_value("email", email)
+    if not em or "@" not in em:
+        return True
+    dom = em.split("@", 1)[1]
+    if conn.execute("SELECT 1 FROM do_not_contact WHERE lower(value)=?", (em,)).fetchone():
+        return True
+    row = conn.execute(
+        "SELECT reason, soft_bounce_count FROM email_suppressions WHERE lower(email)=?",
+        (em,),
+    ).fetchone()
+    if row and (row["reason"] != "soft_bounce_warning" or int(row["soft_bounce_count"] or 0) >= 2):
+        return True
+    if conn.execute(
+        "SELECT 1 FROM email_suppressions WHERE suppress_domain=1 AND lower(domain)=?",
+        (dom,),
+    ).fetchone():
+        return True
+    return False
 
 
 def normalize_contact_value(kind, value):
@@ -406,6 +466,8 @@ def add_contact(conn, hotel_id, kind, value, context="", confidence=0.85,
                 verified_status="scraped", person_title=None, source_url=None):
     clean = normalize_contact_value(kind, value)
     if not clean:
+        return False
+    if kind == "email" and is_email_blocked(conn, clean):
         return False
     try:
         before = conn.total_changes
