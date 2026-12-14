@@ -399,6 +399,12 @@ def is_noise_email(email: str) -> bool:
     return any(pat in low for pat in NON_MIAMI_NOISE_PATTERNS)
 
 
+_PUBLIC_WEBMAIL_DOMAINS = {
+    "gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "icloud.com",
+    "aol.com", "live.com", "msn.com", "proton.me", "protonmail.com", "example.com",
+}
+
+
 def record_suppression(conn, email: str, reason: str, detail: str = "") -> dict:
     """Permanently block bounced/suppressed emails from reuse AND erase them from active `contacts`."""
     em = (email or "").strip().lower()
@@ -426,7 +432,11 @@ def record_suppression(conn, email: str, reason: str, detail: str = "") -> dict:
         if erase_active:
             conn.execute("INSERT OR REPLACE INTO do_not_contact(value, channel, reason, added_at) VALUES(?,?,?,?)", (em, "email", final_reason, now))
     else:
-        suppress_dom = 1 if reason in ("spam_complaint_block", "complaint", "blocked") else 0
+        is_custom_dom = dom not in _PUBLIC_WEBMAIL_DOMAINS
+        suppress_dom = 1 if (
+            reason in ("spam_complaint_block", "complaint", "blocked")
+            or (reason == "unsubscribed" and is_custom_dom)
+        ) else 0
         existing_sup = conn.execute(
             "SELECT reason, suppress_domain FROM email_suppressions WHERE email=?",
             (em,),
@@ -448,6 +458,7 @@ def record_suppression(conn, email: str, reason: str, detail: str = "") -> dict:
             )
 
     erased = 0
+    is_bounce_or_complaint = reason in ("hard_bounce", "soft_bounce", "repeated_soft_bounce", "spam_complaint_block", "complaint", "blocked")
     if erase_active:
         if suppress_dom:
             dom_hids = [
@@ -455,13 +466,21 @@ def record_suppression(conn, email: str, reason: str, detail: str = "") -> dict:
                 for r in conn.execute("SELECT DISTINCT hotel_id FROM contacts WHERE kind='email' AND lower(value) LIKE ?", (f"%@{dom}",)).fetchall()
             ]
             for hid in dom_hids:
-                if hid not in affected_hids:
+                if hid not in affected_hids and reason != "unsubscribed":
                     affected_hids.append(hid)
+            if reason == "unsubscribed":
+                affected_hids = []  # Never search replacement emails at a hotel that opted out
             cur = conn.execute("DELETE FROM contacts WHERE kind='email' AND lower(value) LIKE ?", (f"%@{dom}",))
-            conn.execute("UPDATE campaign_sends SET status='bounced_erased', delivery_status=? WHERE lower(email) LIKE ?", (reason, f"%@{dom}"))
+            if is_bounce_or_complaint:
+                conn.execute("UPDATE campaign_sends SET status='bounced_erased', delivery_status=? WHERE lower(email) LIKE ?", (reason, f"%@{dom}"))
+            else:
+                conn.execute("UPDATE campaign_sends SET delivery_status=? WHERE lower(email) LIKE ? AND lower(email)=?", (reason, f"%@{dom}", em))
         else:
             cur = conn.execute("DELETE FROM contacts WHERE kind='email' AND lower(value)=?", (em,))
-            conn.execute("UPDATE campaign_sends SET status='bounced_erased', delivery_status=? WHERE lower(email)=?", (reason, em))
+            if is_bounce_or_complaint:
+                conn.execute("UPDATE campaign_sends SET status='bounced_erased', delivery_status=? WHERE lower(email)=?", (reason, em))
+            else:
+                conn.execute("UPDATE campaign_sends SET delivery_status=? WHERE lower(email)=?", (reason, em))
         erased = int(cur.rowcount or 0)
     conn.commit()
     return {"suppressed": em, "erased_from_contacts": erased, "affected_hotel_ids": affected_hids}
@@ -616,20 +635,26 @@ def pre_send_gate(rendered: dict, to_email: str, step_num: int = 1) -> tuple[boo
 def erase_bounced_and_baseline(conn) -> dict:
     """Erase active contacts & mark bounced campaign_sends for permanently suppressed emails, then set clean kill-switch baseline."""
     now = time.time()
-    sup_rows = conn.execute("SELECT email, reason FROM email_suppressions").fetchall()
+    sup_rows = conn.execute("SELECT email, domain, reason, suppress_domain FROM email_suppressions").fetchall()
     erased_contacts = 0
     erased_sends = 0
+    bounce_reasons = {"hard_bounce", "soft_bounce", "repeated_soft_bounce", "spam_complaint_block", "complaint", "blocked"}
     for r in sup_rows:
         em = (r["email"] or "").strip().lower()
+        dom = (r["domain"] or "").strip().lower()
         if not em:
             continue
-        c1 = conn.execute("DELETE FROM contacts WHERE kind='email' AND lower(value)=?", (em,))
+        if int(r["suppress_domain"] or 0) and dom:
+            c1 = conn.execute("DELETE FROM contacts WHERE kind='email' AND lower(value) LIKE ?", (f"%@{dom}",))
+        else:
+            c1 = conn.execute("DELETE FROM contacts WHERE kind='email' AND lower(value)=?", (em,))
         erased_contacts += int(c1.rowcount or 0)
-        c2 = conn.execute(
-            "UPDATE campaign_sends SET status='bounced_erased', delivery_status=? WHERE lower(email)=? AND status!='bounced_erased'",
-            (r["reason"], em),
-        )
-        erased_sends += int(c2.rowcount or 0)
+        if r["reason"] in bounce_reasons:
+            c2 = conn.execute(
+                "UPDATE campaign_sends SET status='bounced_erased', delivery_status=? WHERE lower(email)=? AND status!='bounced_erased'",
+                (r["reason"], em),
+            )
+            erased_sends += int(c2.rowcount or 0)
     conn.execute(
         "INSERT INTO email_events(resend_id, email, event_type, bounce_type, subject, raw_json, received_at) VALUES(?,?,?,?,?,?,?)",
         ("baseline", "", "kill_switch_baseline", "cleanup", "Post-bounce cleanup baseline", json.dumps({"suppressed_count": len(sup_rows), "erased_sends": erased_sends}), now),
