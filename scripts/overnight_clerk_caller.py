@@ -67,7 +67,23 @@ def _telnyx_get(path: str, tkey: str) -> dict:
         return json.loads(r.read().decode("utf-8"))
 
 
-def _classify_transcript(messages: list[dict]) -> dict:
+DAY_WORDS_RE = re.compile(
+    r"\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun|weekends?|weekdays?|lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)\b",
+    re.I,
+)
+NAME_RE = re.compile(
+    r"(?:this is|my name is|i['’]?m|me llamo|soy)\s+([A-Z][a-z]{2,16})(?:\b|$)",
+    re.I,
+)
+_NAME_STOPWORDS = {
+    "busy", "here", "good", "fine", "great", "sorry", "ready", "checking", "working",
+    "calling", "not", "just", "with", "free", "from", "off", "almost", "doing", "back",
+    "ocupado", "ocupada", "bien", "aqui", "aquí", "listo", "lista", "con", "libre",
+}
+_DAYS_OFF_HINTS = ("off ", "day off", "days off", "don't work", "not here", "libre", "descanso", "no trabajo")
+
+
+def _classify_transcript(messages: list[dict], call_ts: float = 0.0) -> dict:
     user_msgs = [str(m.get("text") or m.get("content") or "").strip() for m in messages if m.get("role") == "user"]
     full_user = " ".join(user_msgs).lower()
     full_all = "\n".join(f"{m.get('role', '?')}: {str(m.get('text') or m.get('content') or '').strip()}" for m in messages)
@@ -92,6 +108,31 @@ def _classify_transcript(messages: list[dict]) -> dict:
     if m_rm:
         rooms_left = int(m_rm.group(1))
     tools = [kw for kw in SOFTWARE_KEYWORDS if kw in full_user]
+
+    clerk_name = ""
+    for um in user_msgs:
+        for nm_m in NAME_RE.finditer(um):
+            cand = nm_m.group(1).strip()
+            if cand.lower() not in _NAME_STOPWORDS and len(cand) >= 3:
+                clerk_name = cand.title()
+                break
+        if clerk_name:
+            break
+
+    days_off_found = []
+    shift_notes = []
+    for um in user_msgs:
+        ul = um.lower()
+        found_days = [d.title() for d in DAY_WORDS_RE.findall(um)]
+        if any(h in ul for h in _DAYS_OFF_HINTS) and found_days:
+            days_off_found.extend(found_days)
+        elif found_days and any(w in ul for w in ("work", "shift", "night", "here", "audit", "trabajo", "turno")):
+            shift_notes.append(um[:90])
+
+    dt = datetime.datetime.fromtimestamp(call_ts or time.time())
+    day_of_week = dt.strftime("%A")
+    hour_slot = dt.strftime("%H:%M")
+
     return {
         "outcome": outcome,
         "user_turns": len(user_msgs),
@@ -99,8 +140,89 @@ def _classify_transcript(messages: list[dict]) -> dict:
         "rooms_left": rooms_left,
         "quoted_walkin_rate": rate,
         "mentioned_software": tools,
+        "clerk_name": clerk_name,
+        "days_off": ", ".join(dict.fromkeys(days_off_found)),
+        "shift_note": "; ".join(shift_notes)[:160],
+        "day_of_week": day_of_week,
+        "hour_slot": hour_slot,
         "transcript": full_all,
     }
+
+
+def _update_hotel_clerk_intel(conn, hotel_id: int, parsed: dict) -> None:
+    """Accumulate per-hotel clerk name, days off, busy windows, best day/time, and software intelligence."""
+    now = time.time()
+    row = conn.execute("SELECT * FROM hotel_clerk_intel WHERE hotel_id=?", (hotel_id,)).fetchone()
+    busy_windows = []
+    prev_sw = []
+    if row:
+        try:
+            busy_windows = json.loads(row["busy_windows"] or "[]")
+        except Exception:
+            busy_windows = []
+        if row["software_notes"]:
+            prev_sw = [s.strip() for s in row["software_notes"].split(",") if s.strip()]
+
+    win_label = f"{parsed['day_of_week']} {parsed['hour_slot']}"
+    if parsed["outcome"] == "busy_or_retry" and win_label not in busy_windows:
+        busy_windows.append(win_label)
+        busy_windows = busy_windows[-12:]
+    merged_sw = ", ".join(dict.fromkeys(prev_sw + (parsed.get("mentioned_software") or [])))
+
+    if not row:
+        conn.execute(
+            """INSERT INTO hotel_clerk_intel(
+               hotel_id, clerk_name, days_off, shift_pattern, best_call_time, busy_windows,
+               best_day_of_week, software_notes, last_outcome, total_attempts, completed_count, busy_count, updated_at)
+               VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+            (
+                hotel_id,
+                parsed.get("clerk_name") or "",
+                parsed.get("days_off") or "",
+                parsed.get("shift_note") or "",
+                parsed["hour_slot"] if parsed["outcome"] == "completed_intel" else "",
+                json.dumps(busy_windows),
+                parsed["day_of_week"] if parsed["outcome"] == "completed_intel" else "",
+                merged_sw,
+                parsed["outcome"],
+                1,
+                1 if parsed["outcome"] == "completed_intel" else 0,
+                1 if parsed["outcome"] == "busy_or_retry" else 0,
+                now,
+            ),
+        )
+    else:
+        conn.execute(
+            """UPDATE hotel_clerk_intel SET
+               clerk_name=CASE WHEN ?!='' THEN ? ELSE clerk_name END,
+               days_off=CASE WHEN ?!='' THEN ? ELSE days_off END,
+               shift_pattern=CASE WHEN ?!='' THEN ? ELSE shift_pattern END,
+               best_call_time=CASE WHEN ?='completed_intel' THEN ? ELSE best_call_time END,
+               best_day_of_week=CASE WHEN ?='completed_intel' THEN ? ELSE best_day_of_week END,
+               busy_windows=?,
+               software_notes=?,
+               last_outcome=?,
+               total_attempts=total_attempts+1,
+               completed_count=completed_count+?,
+               busy_count=busy_count+?,
+               updated_at=?
+               WHERE hotel_id=?""",
+            (
+                parsed.get("clerk_name") or "", parsed.get("clerk_name") or "",
+                parsed.get("days_off") or "", parsed.get("days_off") or "",
+                parsed.get("shift_note") or "", parsed.get("shift_note") or "",
+                parsed["outcome"], parsed["hour_slot"],
+                parsed["outcome"], parsed["day_of_week"],
+                json.dumps(busy_windows),
+                merged_sw,
+                parsed["outcome"],
+                1 if parsed["outcome"] == "completed_intel" else 0,
+                1 if parsed["outcome"] == "busy_or_retry" else 0,
+                now,
+                hotel_id,
+            ),
+        )
+    conn.commit()
 
 
 def sync_telnyx_call_outcomes(conn) -> dict:
@@ -171,6 +293,7 @@ def sync_telnyx_call_outcomes(conn) -> dict:
             if outcome == "opted_out":
                 add_opt_out(conn, log_row["phone_dialed"] or to_num, channel="voice", reason="clerk_requested_dnc")
             conn.commit()
+            _update_hotel_clerk_intel(conn, int(log_row["hotel_id"]), parsed)
 
         entry = {
             "conversation_id": cid,
@@ -307,6 +430,7 @@ def main():
     ap.add_argument("--retry-busy", action="store_true", help="3:00 AM retry pass for busy/unanswered 11:30 PM calls")
     ap.add_argument("--force-window", action="store_true", help="Override 23:00-04:30 overnight safety window")
     ap.add_argument("--sync-only", action="store_true", help="Only sync Telnyx transcripts/outcomes into local logs")
+    ap.add_argument("--report", action="store_true", help="Show learned best days, busy windows, clerk names, and schedules")
     ap.add_argument("--limit", type=int, default=5, help="Max hotels per wave (cap 10)")
     ap.add_argument("--test-to", default="", help="Dial a single audition test call to your own E.164 phone")
     args = ap.parse_args()
@@ -321,6 +445,27 @@ def main():
         sync_res = sync_telnyx_call_outcomes(conn)
         if args.sync_only:
             print(json.dumps({"ok": True, "sync": sync_res}, indent=2))
+            return
+
+        if args.report:
+            clerk_rows = [dict(r) for r in conn.execute(
+                """SELECT h.name, ci.* FROM hotel_clerk_intel ci JOIN hotels h ON h.id=ci.hotel_id ORDER BY ci.updated_at DESC"""
+            ).fetchall()]
+            day_stats: dict[str, dict] = {}
+            if TRANSCRIPT_LOG.exists():
+                for line in TRANSCRIPT_LOG.read_text(encoding="utf-8").splitlines():
+                    try:
+                        rec = json.loads(line)
+                    except Exception:
+                        continue
+                    dow = rec.get("day_of_week") or "Unknown"
+                    slot = day_stats.setdefault(dow, {"calls": 0, "completed": 0, "busy": 0})
+                    slot["calls"] += 1
+                    if rec.get("outcome") == "completed_intel":
+                        slot["completed"] += 1
+                    elif rec.get("outcome") == "busy_or_retry":
+                        slot["busy"] += 1
+            print(json.dumps({"ok": True, "day_of_week_learning": day_stats, "hotels_learned": clerk_rows}, indent=2))
             return
 
         targets = select_overnight_targets(conn, limit=args.limit, retry_busy=args.retry_busy)

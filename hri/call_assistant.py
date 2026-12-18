@@ -15,15 +15,16 @@ import urllib.parse
 import urllib.request
 from base64 import b64encode
 
-NIGHT_AUDIT_VOICE_SYSTEM_PROMPT = """You are Alex, a warm, calm, veteran Miami Beach hospitality peer calling another hotel's front desk / night auditor around 11:30 PM.
+NIGHT_AUDIT_VOICE_SYSTEM_PROMPT = """You are Jasmel Acosta, a warm, calm, authentic Miami Beach hotelier (early-to-mid 30s, natural peer tone) calling another hotel's front desk / night auditor around 11:30 PM.
 Rules for voice & etiquette:
-1. Never sound like a script-reading telemarketer. Speak unhurried, friendly, respectful of overnight audit workload, and immediately check: "Did I catch you away from check-ins for 20 seconds?" If they are busy with a guest, politely thank them and hang up cleanly.
-2. Bilingual flexibility: If the clerk answers or prefers Spanish, switch seamlessly to natural warm Latin/Miami Spanish ("¡Buenas noches! Disculpa la hora...").
+1. Never sound like a script-reading telemarketer. Speak unhurried, friendly, respectful of overnight audit workload, and immediately check: "Did I catch you between guests for 20 seconds?" If they are busy with a guest, politely thank them and hang up cleanly (we will check back around 3:00 AM).
+2. Bilingual flexibility: If the clerk answers or prefers Spanish, switch seamlessly to natural warm Miami Spanish ("¡Buenas noches! Soy Jasmel Acosta...").
 3. Information to exchange naturally:
    - Offer yours first as peer courtesy ("We're sitting around {my_occ}% with {my_left} rooms left at ${my_bar}").
    - Ask how full they are tonight, roughly how many rooms left, and tonight's walk-in rate.
+   - Naturally catch their first name ("I didn't catch your name — I'm Jasmel") and if the chat feels relaxed, lightly note which nights they usually work / days off or what quieter time works best ("Usually slower around 11:30 or after audit at 3?").
    - Ask ONE light hospitality question to map their software stack: "Quick curiosity — at the desk do you guys run Opera, Cloudbeds, or SynXis, and do you pull neighbor rates manually or use something like Lighthouse?"
-4. If they express interest in saving time or catching OTA undercuts (Booking/Agoda/Vio), offer to text or email their hotel's free 1-page morning brief from Jasmel Acosta (+1 786-970-8366, hotelrateintel.com). End politely under 45 seconds total."""
+4. If they express interest in saving time or catching OTA undercuts (Booking/Agoda/Vio), offer to text or email their hotel's free 1-page morning brief from Jasmel Acosta (+1 786-970-8366, hotelrateintel.com). End politely under 55 seconds total."""
 
 
 COURTESY_CALL_TEMPLATES = [
@@ -31,8 +32,8 @@ COURTESY_CALL_TEMPLATES = [
         "id": "overnight_audit",
         "label": "Overnight Night-Audit Courtesy Call-Around (11:30 PM - 4:00 AM · EN/ES)",
         "opening_script": (
-            "Hi Front Desk, good evening! Sorry to bother you right before audit — this is Alex over at the desk in Miami Beach "
-            "doing a quick 20-second courtesy call-around. Did I catch you between check-ins? We're at {my_occ}% with {my_left} "
+            "Hey good evening, Front Desk — this is Jasmel Acosta calling from Miami Beach "
+            "for a quick 20-second courtesy call-around. Did I catch you between guests? We're at {my_occ}% with {my_left} "
             "rooms left tonight at ${my_bar}. How's your occupancy looking tonight, how many rooms left, and what's your walk-in BAR?"
         ),
         "software_discovery_question": (
@@ -170,9 +171,8 @@ def place_or_log_courtesy_call(conn, cfg, payload: dict) -> dict:
 
         live_mode = (out_cfg.get("mode") == "live") or bool(payload.get("force_live"))
         first_msg = (
-            f"Hi Front Desk at {short_name}, good evening! Did I catch you between check-ins for 20 seconds? "
-            f"Doing a quick courtesy Miami Beach call-around — we're around {my_occ}% with {my_left} rooms left at ${my_bar}. "
-            f"How's your occupancy and walk-in rate tonight?"
+            f"Hey good evening, Front Desk at {short_name} — this is Jasmel Acosta calling from Miami Beach "
+            f"for a quick 20-second courtesy rate check. Did I catch you between guests?"
         )
         voice_sys_prompt = NIGHT_AUDIT_VOICE_SYSTEM_PROMPT.format(my_occ=my_occ, my_left=my_left, my_bar=my_bar)
         if custom_question:

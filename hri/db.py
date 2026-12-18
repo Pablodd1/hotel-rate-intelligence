@@ -318,6 +318,21 @@ def open_db(path):
           sent_at REAL NOT NULL,
           UNIQUE(email, step_number)
         );
+        CREATE TABLE IF NOT EXISTS hotel_clerk_intel (
+          hotel_id INTEGER PRIMARY KEY REFERENCES hotels(id),
+          clerk_name TEXT DEFAULT '',
+          days_off TEXT DEFAULT '',
+          shift_pattern TEXT DEFAULT '',
+          best_call_time TEXT DEFAULT '',
+          busy_windows TEXT DEFAULT '[]',
+          best_day_of_week TEXT DEFAULT '',
+          software_notes TEXT DEFAULT '',
+          last_outcome TEXT DEFAULT '',
+          total_attempts INTEGER DEFAULT 0,
+          completed_count INTEGER DEFAULT 0,
+          busy_count INTEGER DEFAULT 0,
+          updated_at REAL NOT NULL
+        );
         CREATE TRIGGER IF NOT EXISTS trg_block_suppressed_email_insert
         BEFORE INSERT ON contacts
         WHEN NEW.kind = 'email' AND (
