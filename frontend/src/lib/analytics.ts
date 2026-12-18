@@ -82,7 +82,7 @@ export function initHriAnalytics(): void {
   captureAttribution()
 
   const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env || {}
-  const gaId = (env.VITE_GA4_MEASUREMENT_ID || '').trim()
+  const gaId = (env.VITE_GA4_MEASUREMENT_ID || 'G-Q53GW9L527').trim()
   const pixelId = (env.VITE_META_PIXEL_ID || '').trim()
 
   if (gaId && !window.gtag) {
