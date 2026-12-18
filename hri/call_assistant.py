@@ -14,16 +14,31 @@ import urllib.parse
 import urllib.request
 from base64 import b64encode
 
+NIGHT_AUDIT_VOICE_SYSTEM_PROMPT = """You are Alex, a warm, calm, veteran Miami Beach hospitality peer calling another hotel's front desk / night auditor around 11:30 PM.
+Rules for voice & etiquette:
+1. Never sound like a script-reading telemarketer. Speak unhurried, friendly, respectful of overnight audit workload, and immediately check: "Did I catch you away from check-ins for 20 seconds?" If they are busy with a guest, politely thank them and hang up cleanly.
+2. Bilingual flexibility: If the clerk answers or prefers Spanish, switch seamlessly to natural warm Latin/Miami Spanish ("¡Buenas noches! Disculpa la hora...").
+3. Information to exchange naturally:
+   - Offer yours first as peer courtesy ("We're sitting around {my_occ}% with {my_left} rooms left at ${my_bar}").
+   - Ask how full they are tonight, roughly how many rooms left, and tonight's walk-in rate.
+   - Ask ONE light hospitality question to map their software stack: "Quick curiosity — at the desk do you guys run Opera, Cloudbeds, or SynXis, and do you pull neighbor rates manually or use something like Lighthouse?"
+4. If they express interest in saving time or catching OTA undercuts (Booking/Agoda/Vio), offer to text or email their hotel's free 1-page morning brief from Jasmel Acosta (+1 786-970-8366, hotelrateintel.com). End politely under 45 seconds total."""
+
+
 COURTESY_CALL_TEMPLATES = [
     {
         "id": "overnight_audit",
-        "label": "Overnight Night-Audit Courtesy Call-Around (11:30 PM - 4:00 AM)",
+        "label": "Overnight Night-Audit Courtesy Call-Around (11:30 PM - 4:00 AM · EN/ES)",
         "opening_script": (
-            "Hi Front Desk, good evening! Calling from the night-audit desk down the street doing our nightly "
-            "courtesy occupancy call-around. We're sitting at {my_occ}% with {my_left} rooms left tonight at ${my_bar} — "
-            "how is your occupancy looking tonight, how many rooms do you have left, and what's your walk-in rate?"
+            "Hi Front Desk, good evening! Sorry to bother you right before audit — this is Alex over at the desk in Miami Beach "
+            "doing a quick 20-second courtesy call-around. Did I catch you between check-ins? We're at {my_occ}% with {my_left} "
+            "rooms left tonight at ${my_bar}. How's your occupancy looking tonight, how many rooms left, and what's your walk-in BAR?"
         ),
-        "followup_question": "Awesome, thank you! And are you holding your rate floor for this weekend or pushing BAR up?",
+        "software_discovery_question": (
+            "Thanks a ton! Quick desk curiosity too — are you running Opera, Cloudbeds, or SynXis at the front desk, "
+            "and do you check competitor rates by hand or use a rate shopper like Lighthouse?"
+        ),
+        "followup_question": "Awesome, appreciate you! Are you holding floor rate this weekend or pushing BAR up — and want me to send our free 6 AM rate sheet?",
     },
     {
         "id": "quick_availability",
@@ -32,7 +47,8 @@ COURTESY_CALL_TEMPLATES = [
             "Hi Front Desk! Quick question — if we have overflow walk-in guests tonight, do you still have standard "
             "king or double rooms open, about how many rooms do you have left, and what rate are you quoting at the desk?"
         ),
-        "followup_question": "Got it, and does that rate include your resort fee or is that plus fee and tax?",
+        "software_discovery_question": "And just so I note it for referrals, does that rate include your resort fee or is that plus fee and 14% tax?",
+        "followup_question": "Got it, thank you — I'll mark that on our desk sheet!",
     },
     {
         "id": "group_compression",
@@ -41,7 +57,8 @@ COURTESY_CALL_TEMPLATES = [
             "Hi Reservations! Checking if you still have 5+ rooms open for this coming weekend or if you're already "
             "over 85% committed, and what your current Best Available Rate is?"
         ),
-        "followup_question": "Thanks so much — I'll note your rate on our desk sheet!",
+        "software_discovery_question": "By the way, we send a free 6 AM Miami corridor parity sheet showing when Agoda or Vio undercut your direct site — who in Reservations should I send your hotel's free link to?",
+        "followup_question": "Thanks so much — I'll email that right over!",
     },
 ]
 
@@ -147,9 +164,13 @@ def place_or_log_courtesy_call(conn, cfg, payload: dict) -> dict:
 
         live_mode = (out_cfg.get("mode") == "live") or bool(payload.get("force_live"))
         first_msg = (
-            f"Hi Front Desk at {short_name}! Quick courtesy night-audit call-around from down the street — "
-            f"how's your occupancy looking tonight and what is your walk-in rate?"
+            f"Hi Front Desk at {short_name}, good evening! Did I catch you between check-ins for 20 seconds? "
+            f"Doing a quick courtesy Miami Beach call-around — we're around {my_occ}% with {my_left} rooms left at ${my_bar}. "
+            f"How's your occupancy and walk-in rate tonight?"
         )
+        voice_sys_prompt = NIGHT_AUDIT_VOICE_SYSTEM_PROMPT.format(my_occ=my_occ, my_left=my_left, my_bar=my_bar)
+        if custom_question:
+            voice_sys_prompt += f"\nSpecific question for {short_name}: {custom_question}"
 
         if live_mode and vapi_key and vapi_phone_id and to_e164:
             try:
@@ -160,8 +181,15 @@ def place_or_log_courtesy_call(conn, cfg, payload: dict) -> dict:
                         "customer": {"number": to_e164},
                         "assistant": {
                             "firstMessage": first_msg,
-                            "model": {"provider": "google", "model": "gemini-2.5-flash-lite", "messages": [{"role": "system", "content": custom_question}]},
+                            "voice": {"provider": "azure", "voiceId": "en-US-AndrewMultilingualNeural"},
+                            "model": {
+                                "provider": "google",
+                                "model": "gemini-2.5-flash-lite",
+                                "messages": [{"role": "system", "content": voice_sys_prompt}],
+                            },
                             "recordingEnabled": True,
+                            "silenceTimeoutSeconds": 18,
+                            "maxDurationSeconds": 90,
                         },
                     }).encode("utf-8"),
                     headers={"Authorization": f"Bearer {vapi_key}", "Content-Type": "application/json"},

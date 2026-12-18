@@ -23,6 +23,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": null,
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [], \"pms_signals\": [\"Opera PMS\"]}",
    "contacts": [
     {
      "kind": "address",
@@ -206,6 +207,7 @@
    "pricing_personality": "Last-Minute Discounter",
    "management_group": null,
    "website_status": "unreachable",
+   "software_stack": null,
    "contacts": [
     {
      "kind": "address",
@@ -299,6 +301,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": "Dauntless Capital / Arlo",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"Marriott / CRS\"], \"rate_parity_and_direct\": [\"Sojern\"], \"guest_messaging_crm\": [], \"web_cms\": [\"WordPress\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -450,6 +453,7 @@
    "pricing_personality": "Early Compression Yielder",
    "management_group": "Avalon Hotel",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"SynXis / Sabre\"], \"rate_parity_and_direct\": [\"Triptease\", \"Sojern\"], \"guest_messaging_crm\": [], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -567,6 +571,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": null,
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"SynXis / Sabre\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -671,7 +676,7 @@
    "latitude": 25.7921,
    "longitude": -80.1319,
    "xotelo_key": null,
-   "booking_engine": "Direct / Boutique",
+   "booking_engine": "SiteMinder / Little Hotelier",
    "review_rating": null,
    "review_count": null,
    "price_min": null,
@@ -682,6 +687,7 @@
    "pricing_personality": "Awaiting Live Quote",
    "management_group": "Independent Boutique",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"SiteMinder / Little Hotelier\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [\"WordPress\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "phone",
@@ -728,6 +734,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": "Estefan Enterprises",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"SynXis / Sabre\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "email",
@@ -833,6 +840,7 @@
    "pricing_personality": "Awaiting Live Quote",
    "management_group": "Independent Luxury Wellness",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"SynXis / Sabre\"], \"rate_parity_and_direct\": [\"Triptease\"], \"guest_messaging_crm\": [], \"web_cms\": [\"WordPress\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "email",
@@ -911,6 +919,7 @@
    "pricing_personality": "Steady Tier Holder",
    "management_group": null,
    "website_status": "unreachable",
+   "software_stack": null,
    "contacts": [
     {
      "kind": "address",
@@ -983,7 +992,7 @@
    "latitude": 25.7848,
    "longitude": -80.1301,
    "xotelo_key": "g34439-d111876",
-   "booking_engine": "Direct / Boutique",
+   "booking_engine": "SiteMinder / Little Hotelier",
    "review_rating": 4.0,
    "review_count": 539,
    "price_min": 130.0,
@@ -994,6 +1003,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": "Cavalier South Beach",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"SiteMinder / Little Hotelier\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [\"WordPress\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -1089,6 +1099,7 @@
    "pricing_personality": "Last-Minute Discounter",
    "management_group": "CL Hotels / Aimbridge",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"SynXis / Sabre\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -1232,6 +1243,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": "Jesta Group",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"SynXis / Sabre\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [\"HiJiffy\", \"SevenRooms / Tripleseat\"], \"web_cms\": [], \"pms_signals\": [\"Opera PMS\"]}",
    "contacts": [
     {
      "kind": "address",
@@ -1353,6 +1365,7 @@
    "pricing_personality": "Last-Minute Discounter",
    "management_group": null,
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"SynXis / Sabre\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -1466,6 +1479,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": null,
    "website_status": "http_200",
+   "software_stack": null,
    "contacts": [
     {
      "kind": "address",
@@ -1593,6 +1607,7 @@
    "pricing_personality": "Early Compression Yielder",
    "management_group": null,
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [\"SevenRooms / Tripleseat\"], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -1709,7 +1724,7 @@
    "latitude": 25.8041,
    "longitude": -80.1264,
    "xotelo_key": null,
-   "booking_engine": "Direct / Freehand",
+   "booking_engine": "Mews",
    "review_rating": null,
    "review_count": null,
    "price_min": null,
@@ -1720,6 +1735,7 @@
    "pricing_personality": "Awaiting Live Quote",
    "management_group": "Generator / Freehand",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"Mews\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [\"WordPress\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "email",
@@ -1727,14 +1743,6 @@
      "context": "own_site_confirmed",
      "verified_status": "http_mx_verified",
      "person_title": "Miami Events Desk (Own-Site Confirmed)",
-     "source_url": "https://freehandhotels.com/miami/"
-    },
-    {
-     "kind": "email",
-     "value": "groups.fhmia@thefreehand.com",
-     "context": "own_site_confirmed",
-     "verified_status": "http_mx_verified",
-     "person_title": "Miami Groups & Sales Desk (Own-Site Confirmed)",
      "source_url": "https://freehandhotels.com/miami/"
     },
     {
@@ -1746,7 +1754,7 @@
      "source_url": "https://freehandhotels.com/miami/"
     }
    ],
-   "contact_count": 3,
+   "contact_count": 2,
    "price": null,
    "prev_price": null,
    "delta_pct": 0.0,
@@ -1782,6 +1790,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": "Grand Beach Hospitality Group",
    "website_status": "http_200",
+   "software_stack": null,
    "contacts": [
     {
      "kind": "address",
@@ -1935,6 +1944,7 @@
    "pricing_personality": "Awaiting Live Quote",
    "management_group": "South Beach Group / Think Hospitality",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"TravelClick / iHotelier\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "email",
@@ -1994,7 +2004,7 @@
    "latitude": 25.7905,
    "longitude": -80.1419,
    "xotelo_key": null,
-   "booking_engine": "Direct / Boutique",
+   "booking_engine": "TravelClick / iHotelier",
    "review_rating": null,
    "review_count": null,
    "price_min": null,
@@ -2005,15 +2015,8 @@
    "pricing_personality": "Awaiting Live Quote",
    "management_group": "Independent Boutique",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"TravelClick / iHotelier\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [\"Akia\"], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
-    {
-     "kind": "email",
-     "value": "info@thegaythering.com",
-     "context": "own_site_confirmed",
-     "verified_status": "http_mx_verified",
-     "person_title": "Hotel Inquiries (Own-Site Confirmed)",
-     "source_url": "https://www.gaythering.com/"
-    },
     {
      "kind": "phone",
      "value": "(786) 284-1176",
@@ -2023,7 +2026,7 @@
      "source_url": "https://www.gaythering.com/"
     }
    ],
-   "contact_count": 2,
+   "contact_count": 1,
    "price": null,
    "prev_price": null,
    "delta_pct": 0.0,
@@ -2059,6 +2062,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": "Salt Hotels",
    "website_status": "http_200",
+   "software_stack": null,
    "contacts": [
     {
      "kind": "address",
@@ -2169,7 +2173,7 @@
    "latitude": 25.751,
    "longitude": -80.2564,
    "xotelo_key": null,
-   "booking_engine": "Direct / Boutique",
+   "booking_engine": "SynXis / Sabre",
    "review_rating": null,
    "review_count": null,
    "price_min": null,
@@ -2180,6 +2184,7 @@
    "pricing_personality": "Awaiting Live Quote",
    "management_group": "Independent Boutique",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"SynXis / Sabre\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [\"Webflow\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "email",
@@ -2234,6 +2239,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": null,
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"SynXis / Sabre\"], \"rate_parity_and_direct\": [\"Triptease\"], \"guest_messaging_crm\": [], \"web_cms\": [\"WordPress\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -2360,7 +2366,7 @@
    "latitude": 25.8672,
    "longitude": -80.1235,
    "xotelo_key": null,
-   "booking_engine": "Direct / Waterford",
+   "booking_engine": "Mirai",
    "review_rating": null,
    "review_count": null,
    "price_min": null,
@@ -2371,6 +2377,7 @@
    "pricing_personality": "Awaiting Live Quote",
    "management_group": "Waterford Hotel Group",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"Mirai\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [\"Squarespace\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "email",
@@ -2433,6 +2440,7 @@
    "pricing_personality": "Last-Minute Discounter",
    "management_group": "Yurbban Hospitality Group",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"SynXis / Sabre\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [\"Asksuite\"], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -2602,6 +2610,7 @@
    "pricing_personality": "Awaiting Live Quote",
    "management_group": "Benchmark / Gemstone",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"TravelClick / iHotelier\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -2685,7 +2694,7 @@
    "latitude": 25.7931,
    "longitude": -80.1286,
    "xotelo_key": null,
-   "booking_engine": "Direct / SynXis",
+   "booking_engine": "TravelClick / iHotelier",
    "review_rating": null,
    "review_count": null,
    "price_min": null,
@@ -2696,6 +2705,7 @@
    "pricing_personality": "Awaiting Live Quote",
    "management_group": "Independent Boutique",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"TravelClick / iHotelier\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [\"WordPress\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "email",
@@ -2782,6 +2792,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": "Crescent Hotels & Resorts",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"SynXis / Sabre\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [\"WordPress\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -2925,6 +2936,7 @@
    "pricing_personality": "Last-Minute Discounter",
    "management_group": null,
    "website_status": "http_200",
+   "software_stack": null,
    "contacts": [
     {
      "kind": "address",
@@ -3138,6 +3150,7 @@
    "pricing_personality": "Awaiting Live Quote",
    "management_group": "Ignazio & Maggio Cipriani",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [\"Webflow\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "email",
@@ -3224,6 +3237,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": null,
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [\"HiJiffy\"], \"web_cms\": [\"WordPress\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -3367,6 +3381,7 @@
    "pricing_personality": "Last-Minute Discounter",
    "management_group": "Oceanside Resorts Inc.",
    "website_status": "unreachable",
+   "software_stack": null,
    "contacts": [
     {
      "kind": "address",
@@ -3494,6 +3509,7 @@
    "pricing_personality": "Steady Tier Holder",
    "management_group": null,
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [\"Next.js / React\", \"WordPress\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -3941,6 +3957,7 @@
    "pricing_personality": "Last-Minute Discounter",
    "management_group": null,
    "website_status": "http_200",
+   "software_stack": null,
    "contacts": [
     {
      "kind": "address",
@@ -4102,6 +4119,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": null,
    "website_status": "unreachable",
+   "software_stack": null,
    "contacts": [
     {
      "kind": "address",
@@ -4205,6 +4223,7 @@
    "pricing_personality": "Last-Minute Discounter",
    "management_group": "OTB Hospitality",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"GuestCentric\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [\"WordPress\", \"Next.js / React\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -4338,6 +4357,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": "South Beach Group / Think",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"TravelClick / iHotelier\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -4473,6 +4493,7 @@
    "pricing_personality": "Awaiting Live Quote",
    "management_group": "Noble House Hotels",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"SynXis / Sabre\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [\"WordPress\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -4607,6 +4628,7 @@
    "pricing_personality": "Awaiting Live Quote",
    "management_group": "Nolan Reynolds / THesis",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [], \"rate_parity_and_direct\": [\"Sojern\"], \"guest_messaging_crm\": [], \"web_cms\": [\"WordPress\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "email",
@@ -4677,6 +4699,7 @@
    "pricing_personality": "Awaiting Live Quote",
    "management_group": "PPG Development / Highgate",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [], \"rate_parity_and_direct\": [\"Sojern\"], \"guest_messaging_crm\": [], \"web_cms\": [\"WordPress\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "email",
@@ -4771,6 +4794,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": "The Betsy South Beach",
    "website_status": "http_200",
+   "software_stack": null,
    "contacts": [
     {
      "kind": "address",
@@ -4916,6 +4940,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": "Seaway Hotels Group",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"SynXis / Sabre\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [\"WordPress\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -5075,6 +5100,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": null,
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"Mews\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -5188,6 +5214,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": "Colony Boutique Cluster",
    "website_status": "http_200",
+   "software_stack": null,
    "contacts": [
     {
      "kind": "address",
@@ -5212,14 +5239,6 @@
      "verified_status": "mx_verified",
      "person_title": null,
      "source_url": "https://www.colonymiami.com/"
-    },
-    {
-     "kind": "email",
-     "value": "reservations@colonymiami.com",
-     "context": "/contact.html",
-     "verified_status": "mx_verified",
-     "person_title": null,
-     "source_url": null
     },
     {
      "kind": "instagram",
@@ -5270,7 +5289,7 @@
      "source_url": "https://www.colonymiami.com/"
     }
    ],
-   "contact_count": 10,
+   "contact_count": 9,
    "price": 169.0,
    "prev_price": 114.0,
    "delta_pct": 48.2,
@@ -5319,6 +5338,7 @@
    "pricing_personality": "Awaiting Live Quote",
    "management_group": "Highgate / PMG",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [], \"rate_parity_and_direct\": [\"Cendyn\"], \"guest_messaging_crm\": [], \"web_cms\": [\"Webflow\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "email",
@@ -5397,6 +5417,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": null,
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"Marriott / CRS\"], \"rate_parity_and_direct\": [\"Cendyn\"], \"guest_messaging_crm\": [], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -5522,6 +5543,7 @@
    "pricing_personality": "Awaiting Live Quote",
    "management_group": "Goldman Properties",
    "website_status": "http_200",
+   "software_stack": null,
    "contacts": [
     {
      "kind": "email",
@@ -5581,7 +5603,7 @@
    "latitude": 25.772,
    "longitude": -80.1338,
    "xotelo_key": null,
-   "booking_engine": "Direct / At Mine",
+   "booking_engine": "Cloudbeds",
    "review_rating": null,
    "review_count": null,
    "price_min": null,
@@ -5592,6 +5614,7 @@
    "pricing_personality": "Awaiting Live Quote",
    "management_group": "At Mine Hospitality",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"Cloudbeds\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "email",
@@ -5646,6 +5669,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": "MRK Hotel Collection",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"TravelClick / iHotelier\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -5757,6 +5781,7 @@
    "pricing_personality": "Steady Tier Holder",
    "management_group": null,
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [\"WordPress\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -5862,6 +5887,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": "Independent Owner-Operator",
    "website_status": "http_200",
+   "software_stack": null,
    "contacts": [
     {
      "kind": "address",
@@ -5959,6 +5985,7 @@
    "pricing_personality": "Last-Minute Discounter",
    "management_group": "Bongchur Family Independent",
    "website_status": "http_200",
+   "software_stack": null,
    "contacts": [
     {
      "kind": "address",
@@ -6096,6 +6123,7 @@
    "pricing_personality": "Last-Minute Discounter",
    "management_group": "Think Hospitality",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"TravelClick / iHotelier\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -6217,6 +6245,7 @@
    "pricing_personality": "Last-Minute Discounter",
    "management_group": "Lionstone / Ben-Josef",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"SynXis / Sabre\"], \"rate_parity_and_direct\": [\"Sojern\"], \"guest_messaging_crm\": [], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -6316,6 +6345,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": "Savoy Miami Independent",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"SynXis / Sabre\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -6421,6 +6451,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": null,
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"Hyatt CRS\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [], \"pms_signals\": [\"Opera PMS\"]}",
    "contacts": [
     {
      "kind": "address",
@@ -6542,6 +6573,7 @@
    "pricing_personality": "Last-Minute Discounter",
    "management_group": "Vagabond Group",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"TravelClick / iHotelier\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -6661,6 +6693,7 @@
    "pricing_personality": "Steady Tier Holder",
    "management_group": "Nakash Group / Victor Hotels",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"SynXis / Sabre\"], \"rate_parity_and_direct\": [\"Triptease\"], \"guest_messaging_crm\": [], \"web_cms\": [\"WordPress\"], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "email",
@@ -6790,6 +6823,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": "Yurbban Hospitality Group",
    "website_status": "http_200",
+   "software_stack": null,
    "contacts": [
     {
      "kind": "email",
@@ -6871,6 +6905,7 @@
    "pricing_personality": "Passive Wholesale Leaker",
    "management_group": null,
    "website_status": "unreachable",
+   "software_stack": null,
    "contacts": [
     {
      "kind": "address",
@@ -6968,6 +7003,7 @@
    "pricing_personality": "Early Compression Yielder",
    "management_group": "South Beach Group / Think",
    "website_status": "http_200",
+   "software_stack": "{\"booking_engines\": [\"TravelClick / iHotelier\"], \"rate_parity_and_direct\": [], \"guest_messaging_crm\": [], \"web_cms\": [], \"pms_signals\": []}",
    "contacts": [
     {
      "kind": "address",
@@ -7117,6 +7153,7 @@
    "pricing_personality": "Awaiting Live Quote",
    "management_group": null,
    "website_status": "unreachable",
+   "software_stack": null,
    "contacts": [
     {
      "kind": "address",

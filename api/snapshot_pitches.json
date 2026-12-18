@@ -9690,8 +9690,7 @@
    "target_person_verified": true,
    "target_person_source": "https://hoteltechreport.com",
    "all_emails": [
-    "fd@colonymiami.com",
-    "reservations@colonymiami.com"
+    "fd@colonymiami.com"
    ],
    "all_phones": [
     "(305) 673-0088",
@@ -11157,7 +11156,7 @@
    "review_rating": 4.0,
    "review_count": 539,
    "est_rooms": 45,
-   "booking_engine": "Direct / Boutique",
+   "booking_engine": "SiteMinder / Little Hotelier",
    "management_group": "Cavalier South Beach",
    "website": "https://cavaliersouthbeach.com/",
    "website_status": "http_200",
@@ -11563,13 +11562,13 @@
    "voice_ai_prompt": "You are Jasmel Acosta's local Miami hospitality assistant calling Cavalier South Beach Hotel on (305) 673-1012. Ask politely for General Manager / Owner (Cavalier South Beach Hotel). Share one verified live fact: Live 2026-12-18: $217 retail BAR vs $172 on Agoda.com (-20.7% undercut). Offer a 100% free 7-morning 6 AM rate & OTA parity email/WhatsApp brief ($99/mo flat if they keep it). Keep the call under 45 seconds.",
    "discovery_questions": [
     "1. \"Who currently checks Waldorf Towers South Beach, The Colony Hotel, and Agoda/Booking.com rates at Cavalier South Beach Hotel each morning?\"",
-    "2. \"Have you caught wholesalers or OTAs undercutting your Direct / Boutique direct rate on weekends?\"",
+    "2. \"Have you caught wholesalers or OTAs undercutting your SiteMinder / Little Hotelier direct rate on weekends?\"",
     "3. \"At $99/mo flat (less than one third of a single room night, cancel anytime), would a 7-day free 6 AM brief save your team time?\""
    ],
    "objections": [
     {
      "objection": "\"We already use Cloudbeds / SynXis / our PMS.\"",
-     "response": "\"Direct / Boutique runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
+     "response": "\"SiteMinder / Little Hotelier runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
     },
     {
      "objection": "\"We're a small hotel, we check Booking.com manually.\"",
@@ -24547,7 +24546,7 @@
    "review_rating": 4.0,
    "review_count": 0,
    "est_rooms": 29,
-   "booking_engine": "Direct / At Mine",
+   "booking_engine": "Cloudbeds",
    "management_group": "At Mine Hospitality",
    "website": "https://www.thejuliahotel.com/",
    "website_status": "http_200",
@@ -24880,13 +24879,13 @@
    "voice_ai_prompt": "You are Jasmel Acosta's local Miami hospitality assistant calling The Julia Hotel on (305) 497-7553. Ask politely for General Manager / Owner (The Julia Hotel). Share one verified live fact: South Beach corridor live benchmark: $281/nt (Pelican Hotel: $245, The Marlin Hotel: $322). Offer a 100% free 7-morning 6 AM rate & OTA parity email/WhatsApp brief ($99/mo flat if they keep it). Keep the call under 45 seconds.",
    "discovery_questions": [
     "1. \"Who currently checks Pelican Hotel, The Marlin Hotel, and Agoda/Booking.com rates at The Julia Hotel each morning?\"",
-    "2. \"Have you caught wholesalers or OTAs undercutting your Direct / At Mine direct rate on weekends?\"",
+    "2. \"Have you caught wholesalers or OTAs undercutting your Cloudbeds direct rate on weekends?\"",
     "3. \"At $99/mo flat (less than one third of a single room night, cancel anytime), would a 7-day free 6 AM brief save your team time?\""
    ],
    "objections": [
     {
      "objection": "\"We already use Cloudbeds / SynXis / our PMS.\"",
-     "response": "\"Direct / At Mine runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
+     "response": "\"Cloudbeds runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
     },
     {
      "objection": "\"We're a small hotel, we check Booking.com manually.\"",
@@ -24986,7 +24985,7 @@
    "review_rating": 3.5,
    "review_count": 0,
    "est_rooms": 53,
-   "booking_engine": "Direct / Waterford",
+   "booking_engine": "Mirai",
    "management_group": "Waterford Hotel Group",
    "website": "https://www.leparticuliermiami.com/",
    "website_status": "http_200",
@@ -25332,13 +25331,13 @@
    "voice_ai_prompt": "You are Jasmel Acosta's local Miami hospitality assistant calling Le Particulier Miami Beach on (786) 988-0877. Ask politely for General Manager / Owner (Le Particulier Miami Beach). Share one verified live fact: North Beach corridor live benchmark: $135/nt (Waterside Hotel & Suites: $129, Seaside All Suites Hotel: $82). Offer a 100% free 7-morning 6 AM rate & OTA parity email/WhatsApp brief ($99/mo flat if they keep it). Keep the call under 45 seconds.",
    "discovery_questions": [
     "1. \"Who currently checks Waterside Hotel & Suites, Seaside All Suites Hotel, and Agoda/Booking.com rates at Le Particulier Miami Beach each morning?\"",
-    "2. \"Have you caught wholesalers or OTAs undercutting your Direct / Waterford direct rate on weekends?\"",
+    "2. \"Have you caught wholesalers or OTAs undercutting your Mirai direct rate on weekends?\"",
     "3. \"At $99/mo flat (less than one third of a single room night, cancel anytime), would a 7-day free 6 AM brief save your team time?\""
    ],
    "objections": [
     {
      "objection": "\"We already use Cloudbeds / SynXis / our PMS.\"",
-     "response": "\"Direct / Waterford runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
+     "response": "\"Mirai runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
     },
     {
      "objection": "\"We're a small hotel, we check Booking.com manually.\"",
@@ -25891,7 +25890,7 @@
    "review_rating": 4.0,
    "review_count": 0,
    "est_rooms": 34,
-   "booking_engine": "Direct / Boutique",
+   "booking_engine": "SiteMinder / Little Hotelier",
    "management_group": "Independent Boutique",
    "website": "https://cadethotel.com/",
    "website_status": "http_200",
@@ -26222,13 +26221,13 @@
    "voice_ai_prompt": "You are Jasmel Acosta's local Miami hospitality assistant calling Cadet Hotel on (305) 672-6688. Ask politely for General Manager / Owner (Cadet Hotel). Share one verified live fact: South Beach corridor live benchmark: $281/nt (Pelican Hotel: $245, The Marlin Hotel: $322). Offer a 100% free 7-morning 6 AM rate & OTA parity email/WhatsApp brief ($99/mo flat if they keep it). Keep the call under 45 seconds.",
    "discovery_questions": [
     "1. \"Who currently checks Pelican Hotel, The Marlin Hotel, and Agoda/Booking.com rates at Cadet Hotel each morning?\"",
-    "2. \"Have you caught wholesalers or OTAs undercutting your Direct / Boutique direct rate on weekends?\"",
+    "2. \"Have you caught wholesalers or OTAs undercutting your SiteMinder / Little Hotelier direct rate on weekends?\"",
     "3. \"At $99/mo flat (less than one third of a single room night, cancel anytime), would a 7-day free 6 AM brief save your team time?\""
    ],
    "objections": [
     {
      "objection": "\"We already use Cloudbeds / SynXis / our PMS.\"",
-     "response": "\"Direct / Boutique runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
+     "response": "\"SiteMinder / Little Hotelier runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
     },
     {
      "objection": "\"We're a small hotel, we check Booking.com manually.\"",
@@ -26328,7 +26327,7 @@
    "review_rating": 3.5,
    "review_count": 0,
    "est_rooms": 100,
-   "booking_engine": "Direct / Freehand",
+   "booking_engine": "Mews",
    "management_group": "Generator / Freehand",
    "website": "https://freehandhotels.com/miami/",
    "website_status": "http_200",
@@ -26345,8 +26344,7 @@
    "target_person_verified": false,
    "target_person_source": null,
    "all_emails": [
-    "events.miami@thefreehand.com",
-    "groups.fhmia@thefreehand.com"
+    "events.miami@thefreehand.com"
    ],
    "all_phones": []
   },
@@ -26660,13 +26658,13 @@
    "voice_ai_prompt": "You are Jasmel Acosta's local Miami hospitality assistant calling Freehand Miami on the front desk line. Ask politely for General Manager / Owner (Freehand Miami). Share one verified live fact: Mid-Beach corridor live benchmark: $257/nt (Circa 39 Hotel: $242, Palihouse Miami Beach: $270). Offer a 100% free 7-morning 6 AM rate & OTA parity email/WhatsApp brief ($99/mo flat if they keep it). Keep the call under 45 seconds.",
    "discovery_questions": [
     "1. \"Who currently checks Circa 39 Hotel, Palihouse Miami Beach, and Agoda/Booking.com rates at Freehand Miami each morning?\"",
-    "2. \"Have you caught wholesalers or OTAs undercutting your Direct / Freehand direct rate on weekends?\"",
+    "2. \"Have you caught wholesalers or OTAs undercutting your Mews direct rate on weekends?\"",
     "3. \"At $99/mo flat (less than one third of a single room night, cancel anytime), would a 7-day free 6 AM brief save your team time?\""
    ],
    "objections": [
     {
      "objection": "\"We already use Cloudbeds / SynXis / our PMS.\"",
-     "response": "\"Direct / Freehand runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
+     "response": "\"Mews runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
     },
     {
      "objection": "\"We're a small hotel, we check Booking.com manually.\"",
@@ -27208,7 +27206,7 @@
    "review_rating": 4.0,
    "review_count": 0,
    "est_rooms": 112,
-   "booking_engine": "Direct / SynXis",
+   "booking_engine": "TravelClick / iHotelier",
    "management_group": "Independent Boutique",
    "website": "https://www.marseilleshotel.com/",
    "website_status": "http_200",
@@ -27544,13 +27542,13 @@
    "voice_ai_prompt": "You are Jasmel Acosta's local Miami hospitality assistant calling Marseilles Hotel South Beach on (305) 538-5711. Ask politely for General Manager / Owner (Marseilles Hotel South Beach). Share one verified live fact: South Beach corridor live benchmark: $212/nt (The Plymouth South Beach: $155, The Sagamore Hotel South Beach: $259). Offer a 100% free 7-morning 6 AM rate & OTA parity email/WhatsApp brief ($99/mo flat if they keep it). Keep the call under 45 seconds.",
    "discovery_questions": [
     "1. \"Who currently checks The Plymouth South Beach, The Sagamore Hotel South Beach, and Agoda/Booking.com rates at Marseilles Hotel South Beach each morning?\"",
-    "2. \"Have you caught wholesalers or OTAs undercutting your Direct / SynXis direct rate on weekends?\"",
+    "2. \"Have you caught wholesalers or OTAs undercutting your TravelClick / iHotelier direct rate on weekends?\"",
     "3. \"At $99/mo flat (less than one third of a single room night, cancel anytime), would a 7-day free 6 AM brief save your team time?\""
    ],
    "objections": [
     {
      "objection": "\"We already use Cloudbeds / SynXis / our PMS.\"",
-     "response": "\"Direct / SynXis runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
+     "response": "\"TravelClick / iHotelier runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
     },
     {
      "objection": "\"We're a small hotel, we check Booking.com manually.\"",
@@ -28983,12 +28981,12 @@
    "review_rating": 3.5,
    "review_count": 0,
    "est_rooms": 23,
-   "booking_engine": "Direct / Boutique",
+   "booking_engine": "TravelClick / iHotelier",
    "management_group": "Independent Boutique",
    "website": "https://www.gaythering.com/",
    "website_status": "http_200",
    "verify_url": null,
-   "primary_email": "info@thegaythering.com",
+   "primary_email": null,
    "email_verified": false,
    "primary_phone": "(786) 284-1176",
    "primary_address": "South Beach, FL",
@@ -28999,9 +28997,7 @@
    "target_person_title": "General Manager / Owner",
    "target_person_verified": false,
    "target_person_source": null,
-   "all_emails": [
-    "info@thegaythering.com"
-   ],
+   "all_emails": [],
    "all_phones": [
     "(786) 284-1176"
    ]
@@ -29328,13 +29324,13 @@
    "voice_ai_prompt": "You are Jasmel Acosta's local Miami hospitality assistant calling Hotel Gaythering on (786) 284-1176. Ask politely for General Manager / Owner (Hotel Gaythering). Share one verified live fact: South Beach corridor live benchmark: $230/nt (Waldorf Towers South Beach: $304, Cavalier South Beach Hotel: $217). Offer a 100% free 7-morning 6 AM rate & OTA parity email/WhatsApp brief ($99/mo flat if they keep it). Keep the call under 45 seconds.",
    "discovery_questions": [
     "1. \"Who currently checks Waldorf Towers South Beach, Cavalier South Beach Hotel, and Agoda/Booking.com rates at Hotel Gaythering each morning?\"",
-    "2. \"Have you caught wholesalers or OTAs undercutting your Direct / Boutique direct rate on weekends?\"",
+    "2. \"Have you caught wholesalers or OTAs undercutting your TravelClick / iHotelier direct rate on weekends?\"",
     "3. \"At $99/mo flat (less than one third of a single room night, cancel anytime), would a 7-day free 6 AM brief save your team time?\""
    ],
    "objections": [
     {
      "objection": "\"We already use Cloudbeds / SynXis / our PMS.\"",
-     "response": "\"Direct / Boutique runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
+     "response": "\"TravelClick / iHotelier runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
     },
     {
      "objection": "\"We're a small hotel, we check Booking.com manually.\"",
@@ -29342,10 +29338,10 @@
     },
     {
      "objection": "\"Send it to my email first.\"",
-     "response": "\"Sending the live Hotel Gaythering vs Waldorf Towers South Beach & Cavalier South Beach Hotel sheet right now to info@thegaythering.com. Let's run it free for 7 mornings \u2014 no card needed.\""
+     "response": "\"Sending the live Hotel Gaythering vs Waldorf Towers South Beach & Cavalier South Beach Hotel sheet right now. Let's run it free for 7 mornings \u2014 no card needed.\""
     }
    ],
-   "trial_close": "\"I'll turn on Hotel Gaythering's free 7-day 6:00 AM Rate Brief to info@thegaythering.com. If it pays for itself week one, it's just $99/month month-to-month.\""
+   "trial_close": "\"I'll turn on Hotel Gaythering's free 7-day 6:00 AM Rate Brief. If it pays for itself week one, it's just $99/month month-to-month.\""
   },
   "sms_templates": [
    {
@@ -29362,19 +29358,19 @@
   "emails": [
    {
     "step": "Touch 1 (Day 1 \u00b7 YC 3-Sentence Rule) \u2014 Casual Subject + Live Proof + 1-Line Ask",
-    "to": "info@thegaythering.com",
+    "to": "",
     "subject": "hotel gaythering vs waldorf towers south beach rates",
     "body": "Hi Hotel Gaythering Team,\n\nI live right here in North Miami and built a daily 6 AM rate & OTA undercut tracker for independent South Beach hotels (Free $0 starter tier, or $99/mo flat with no contract).\n\nRight down the street in South Beach, Waldorf Towers South Beach is quoting $304/nt and Cavalier South Beach Hotel is at $217/nt ($230/nt avg), while Hotel Gaythering showed no public OTA quote for Upcoming Stay.\n\nWant me to send you Hotel Gaythering's free 6 AM rate sheet tomorrow morning (or open Hotel Gaythering's private live demo panel at http://127.0.0.1:8317/portal?demo_hotel=62)?\n\nBest,\nJasmel Acosta\nHotel Rate Intelligence \u00b7 North Miami, FL (Reply STOP to opt out)"
    },
    {
     "step": "Touch 2 (Day 4 \u00b7 YC Follow-Up #1) \u2014 Neighbor Rate Shift + 1-Line Ask",
-    "to": "info@thegaythering.com",
+    "to": "",
     "subject": "re: hotel gaythering vs waldorf towers south beach rates",
     "body": "Hi Hotel Gaythering Team,\n\nQuick follow-up from North Miami \u2014 Waldorf Towers South Beach ($304/nt) and Cavalier South Beach Hotel ($217/nt) just updated their South Beach rates ahead of upcoming weekend compression.\n\nWe already unlocked a free ($0/mo) isolated rate portal for Hotel Gaythering so your desk doesn't spend 45+ hours a month checking OTAs by hand.\n\nShould I email over your free login link at http://127.0.0.1:8317/website?hotel_id=62#register, or reply YES and I'll send tomorrow's 6 AM sheet directly?\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
    },
    {
     "step": "Touch 3 (Day 8 \u00b7 YC Follow-Up #2) \u2014 Compression Floor Check + Zero-Pressure Close",
-    "to": "info@thegaythering.com",
+    "to": "",
     "subject": "hotel gaythering weekend floor vs waldorf towers south beach",
     "body": "Hi Hotel Gaythering Team,\n\nLast quick note for now \u2014 we're tracking 49 Miami Beach & Biscayne hotels (including Avalon, Savoy, and Vagabond corridors) and Hotel Gaythering currently has an estimated +$46,800/yr parity & weekend ADR upside.\n\nIf you ever want to test the free ($0) daily comp-set tracker or the $99/mo flat plan, just reply 'SEND' anytime and I'll turn it on for Hotel Gaythering.\n\nBest,\nJasmel Acosta \u00b7 North Miami, FL (Reply STOP to opt out)"
    }
@@ -29434,7 +29430,7 @@
    "review_rating": 3.5,
    "review_count": 0,
    "est_rooms": 28,
-   "booking_engine": "Direct / Boutique",
+   "booking_engine": "SynXis / Sabre",
    "management_group": "Independent Boutique",
    "website": "https://www.hotelstmichel.com/",
    "website_status": "http_200",
@@ -29767,13 +29763,13 @@
    "voice_ai_prompt": "You are Jasmel Acosta's local Miami hospitality assistant calling Hotel St. Michel Coral Gables on (305) 444-1666. Ask politely for General Manager / Owner (Hotel St. Michel Coral Gables). Share one verified live fact: Miami (Coral Gables) corridor live benchmark: $145/nt (The New Yorker Boutique Hotel (MiMo): $112, The Biscayne Hotel (MiMo): $128). Offer a 100% free 7-morning 6 AM rate & OTA parity email/WhatsApp brief ($99/mo flat if they keep it). Keep the call under 45 seconds.",
    "discovery_questions": [
     "1. \"Who currently checks The New Yorker Boutique Hotel (MiMo), The Biscayne Hotel (MiMo), and Agoda/Booking.com rates at Hotel St. Michel Coral Gables each morning?\"",
-    "2. \"Have you caught wholesalers or OTAs undercutting your Direct / Boutique direct rate on weekends?\"",
+    "2. \"Have you caught wholesalers or OTAs undercutting your SynXis / Sabre direct rate on weekends?\"",
     "3. \"At $99/mo flat (less than one third of a single room night, cancel anytime), would a 7-day free 6 AM brief save your team time?\""
    ],
    "objections": [
     {
      "objection": "\"We already use Cloudbeds / SynXis / our PMS.\"",
-     "response": "\"Direct / Boutique runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
+     "response": "\"SynXis / Sabre runs your rooms great, but full competitor parity alerts normally cost $300-$600/mo extra. We monitor your neighbors + OTAs every morning for $99/mo flat with zero PMS login.\""
     },
     {
      "objection": "\"We're a small hotel, we check Booking.com manually.\"",

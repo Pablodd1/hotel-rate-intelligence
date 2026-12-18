@@ -61,16 +61,58 @@ def classify_department(kind: str, value: str, context: str = "", person_title: 
 
 BOOKING_ENGINE_SIGNATURES = [
     ("Cloudbeds", ("cloudbeds.com", "hotels.cloudbeds.com")),
-    ("Mews", ("mews.com", "app.mews.com")),
-    ("SynXis / Sabre", ("synxis.com", "be.synxis.com")),
-    ("TravelClick / iHotelier", ("travelclick.com", "ihotelier.com", "reservations.travelclick")),
-    ("SiteMinder / Little Hotelier", ("siteminder.com", "thebookingbutton.com", "littlehotelier.com")),
+    ("Mews", ("mews.com", "app.mews.com", "api.mews.com")),
+    ("SynXis / Sabre", ("synxis.com", "be.synxis.com", "sabrehospitality.com")),
+    ("TravelClick / iHotelier", ("travelclick.com", "ihotelier.com", "reservations.travelclick", "bookings.ihotelier.com")),
+    ("SiteMinder / Little Hotelier", ("siteminder.com", "thebookingbutton.com", "littlehotelier.com", "direct-book.com")),
     ("SimpleBooking", ("simplebooking.it", "simplebooking.travel")),
     ("HotelRunner", ("hotelrunner.com",)),
     ("StayNTouch", ("stayntouch.com",)),
+    ("RoomKey PMS", ("roomkeypms.com", "roomkey.com")),
+    ("SHR / Windsurfer", ("shrglobal.com", "windsurfercrs.com", "allora.ai")),
+    ("Clock PMS", ("clock-pms.com",)),
+    ("ResNexus", ("resnexus.com",)),
+    ("Opera / OWS (Oracle)", ("oracle-hospitality", "ohra", "operaweb")),
+    ("Mirai", ("mirai.com", "mirai-hotel")),
+    ("Profitroom", ("profitroom.com", "profitroom.pl")),
+    ("Roiback", ("roiback.com",)),
+    ("GuestCentric", ("guestcentric.net",)),
     ("Marriott / CRS", ("marriott.com", "editionhotels.com")),
     ("Hyatt CRS", ("hyatt.com",)),
 ]
+
+SOFTWARE_STACK_SIGNATURES = {
+    "rate_parity_and_direct": [
+        ("Triptease", ("triptease.io", "onboard.triptease.com", "pricecheck.triptease")),
+        ("The Hotels Network (THN)", ("thehotelsnetwork.com", "thn.cloud", "oraculo.thehotelsnetwork")),
+        ("Cendyn", ("cendyn.com", "cendynhub.com")),
+        ("Sojern", ("sojern.com", "pixel.sojern")),
+        ("RateGain", ("rategain.com", "rezgain")),
+        ("Lighthouse / OTA Insight", ("otainsight.com", "mylighthouse.com")),
+    ],
+    "guest_messaging_crm": [
+        ("Canary Technologies", ("canarytechnologies.com",)),
+        ("Kipsu", ("kipsu.com",)),
+        ("Akia", ("akia.com",)),
+        ("Duve", ("duve.com",)),
+        ("Asksuite", ("asksuite.com",)),
+        ("HiJiffy", ("hijiffy.com",)),
+        ("Revinate", ("revinate.com",)),
+        ("Medallia / Zingle", ("zingle.me", "zingle.com")),
+        ("SevenRooms / Tripleseat", ("sevenrooms.com", "tripleseat.com")),
+        ("HubSpot Chat", ("js.hs-scripts.com", "hubspot.com")),
+        ("Intercom", ("intercom.io", "intercomcdn.com")),
+        ("Crisp Chat", ("crisp.chat",)),
+    ],
+    "web_cms": [
+        ("WordPress", ("wp-content/", "wp-includes/")),
+        ("Webflow", ("website-files.com", "webflow.js")),
+        ("Squarespace", ("squarespace.com", "static1.squarespace")),
+        ("Wix", ("wixstatic.com", "parastorage.com")),
+        ("Next.js / React", ("/_next/static/", "__next")),
+        ("Shopify", ("cdn.shopify.com",)),
+    ],
+}
 
 _MX_CACHE = {}
 
@@ -116,6 +158,34 @@ def detect_booking_engine(html: str) -> str:
         if any(m in low for m in markers):
             return label
     return ""
+
+
+def detect_software_stack(html: str, page_url: str = "") -> dict:
+    """Detect Booking Engine/CRS, Direct-Booking/Parity widgets, Guest Chat/CRM, and Web CMS from live HTML."""
+    low = (html or "").lower()
+    booking_engines = [lbl for lbl, mk in BOOKING_ENGINE_SIGNATURES if any(m in low for m in mk)]
+    stack = {
+        "booking_engine": booking_engines[0] if booking_engines else "",
+        "booking_engines": booking_engines,
+        "rate_parity_and_direct": [],
+        "guest_messaging_crm": [],
+        "web_cms": [],
+    }
+    for cat, sigs in SOFTWARE_STACK_SIGNATURES.items():
+        stack[cat] = [lbl for lbl, mk in sigs if any(m in low for m in mk)]
+    # Also inspect explicit Book Now / Reserve outbound domains when embedded as links
+    if page_url and "<a" in low:
+        host = urlparse(page_url).netloc.replace("www.", "").lower()
+        for href in re.findall(r'href=["\'](https?://[^"\']+)["\']', html or "", re.I):
+            hl = href.lower()
+            if host and host in hl:
+                continue
+            for lbl, mk in BOOKING_ENGINE_SIGNATURES:
+                if any(m in hl for m in mk) and lbl not in stack["booking_engines"]:
+                    stack["booking_engines"].append(lbl)
+                    if not stack["booking_engine"]:
+                        stack["booking_engine"] = lbl
+    return stack
 
 
 def _fetch(url, timeout):
@@ -195,11 +265,17 @@ def discover_pages(base_html, base_url, max_extra):
 
 
 def scrape_hotel_contacts(hotel, cfg, log=print):
-    """Crawl live hotel website; return strictly verified contacts + detected booking_engine & http_status."""
+    """Crawl live hotel website; return strictly verified contacts + detected software stack & http_status."""
     result = {
         "email": set(), "phone": set(), "address": set(),
         "instagram": set(), "linkedin": set(),
-        "booking_engine": "", "website_status": "unknown", "resolved_url": "",
+        "booking_engine": "", "software_stack": {
+            "booking_engines": [],
+            "rate_parity_and_direct": [],
+            "guest_messaging_crm": [],
+            "web_cms": [],
+        },
+        "website_status": "unknown", "resolved_url": "",
     }
     website = (hotel.get("website") or "").strip()
     if not website:
@@ -227,10 +303,13 @@ def scrape_hotel_contacts(hotel, cfg, log=print):
 
     seen_vals = {k: set() for k in ("email", "phone", "address", "instagram", "linkedin")}
     for url, page_html in pages:
-        if not result["booking_engine"]:
-            eng = detect_booking_engine(page_html)
-            if eng:
-                result["booking_engine"] = eng
+        detected = detect_software_stack(page_html, url)
+        if not result["booking_engine"] and detected.get("booking_engine"):
+            result["booking_engine"] = detected["booking_engine"]
+        for cat in ("booking_engines", "rate_parity_and_direct", "guest_messaging_crm", "web_cms"):
+            for item in detected.get(cat) or []:
+                if item not in result["software_stack"][cat]:
+                    result["software_stack"][cat].append(item)
         em, ph, ad, ig, li = _extract(page_html, url)
         ctx = "homepage" if url == final_url else urlparse(url).path
         for kind, vals in (("email", em), ("phone", ph), ("address", ad), ("instagram", ig), ("linkedin", li)):

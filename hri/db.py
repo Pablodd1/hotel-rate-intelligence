@@ -244,6 +244,7 @@ MIGRATIONS = [
     ("hotels", "pricing_personality", "TEXT DEFAULT 'Dynamic Responder'"),
     ("hotels", "management_group", "TEXT"),
     ("hotels", "website_status", "TEXT DEFAULT 'unknown'"),
+    ("hotels", "software_stack", "TEXT"),
     ("contacts", "verified_status", "TEXT DEFAULT 'scraped'"),
     ("contacts", "person_title", "TEXT"),
     ("contacts", "source_url", "TEXT"),
@@ -271,9 +272,10 @@ def open_db(path):
     if not has_schema:
         conn.executescript(SCHEMA)
     # Ensure latest columns exist idempotently
+    existing_hotel_cols = {r["name"] for r in conn.execute("PRAGMA table_info(hotels)").fetchall()}
     existing_contact_cols = {r["name"] for r in conn.execute("PRAGMA table_info(contacts)").fetchall()}
     existing_outreach_cols = {r["name"] for r in conn.execute("PRAGMA table_info(outreach_log)").fetchall()}
-    if "department" not in existing_contact_cols or "delivery_status" not in existing_outreach_cols or not has_schema:
+    if "software_stack" not in existing_hotel_cols or "department" not in existing_contact_cols or "delivery_status" not in existing_outreach_cols or not has_schema:
         for table, col, coldef in MIGRATIONS:
             try:
                 conn.execute(f"ALTER TABLE {table} ADD COLUMN {col} {coldef}")
@@ -435,29 +437,30 @@ def upsert_hotel(conn, **kw):
                price_min=COALESCE(?, price_min),
                price_max=COALESCE(?, price_max),
                management_group=COALESCE(?, management_group),
-               website_status=COALESCE(?, website_status)
+               website_status=COALESCE(?, website_status),
+               software_stack=COALESCE(?, software_stack)
                WHERE id=?""",
             (kw.get("area"), kw.get("website"), kw.get("booking_url"),
              kw.get("stars"), kw.get("est_rooms"), kw.get("brand"),
              kw.get("latitude"), kw.get("longitude"), kw.get("xotelo_key"),
              kw.get("booking_engine"), kw.get("review_rating"), kw.get("review_count"),
              kw.get("price_min"), kw.get("price_max"),
-             kw.get("management_group"), kw.get("website_status"), hid))
+             kw.get("management_group"), kw.get("website_status"), kw.get("software_stack"), hid))
         conn.commit()
         return hid
     cur = conn.execute(
         """INSERT INTO hotels(
            name,area,website,booking_url,stars,est_rooms,brand,latitude,longitude,
            xotelo_key,booking_engine,review_rating,review_count,price_min,price_max,
-           deal_stage,management_group,website_status,created)
-           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+           deal_stage,management_group,website_status,software_stack,created)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
         (kw.get("name"), kw.get("area"), kw.get("website"), kw.get("booking_url"),
          kw.get("stars"), kw.get("est_rooms"), kw.get("brand", "independent"),
          kw.get("latitude"), kw.get("longitude"), kw.get("xotelo_key"),
          kw.get("booking_engine", "Direct Website"), kw.get("review_rating"),
          kw.get("review_count"), kw.get("price_min"), kw.get("price_max"),
          kw.get("deal_stage", "new"), kw.get("management_group"),
-         kw.get("website_status", "unknown"), time.time()))
+         kw.get("website_status", "unknown"), kw.get("software_stack"), time.time()))
     conn.commit()
     return cur.lastrowid
 
@@ -521,7 +524,7 @@ def latest_rates(conn):
     """
     rows = [dict(r) for r in conn.execute("""
       SELECT h.id AS hotel_id, h.name, h.area, h.stars, h.est_rooms, h.brand,
-             h.booking_engine, h.price_min, h.price_max, h.review_rating, h.review_count,
+             h.booking_engine, h.software_stack, h.price_min, h.price_max, h.review_rating, h.review_count,
              h.website, h.xotelo_key, h.management_group, h.website_status, h.deal_stage,
              r1.nightly_price AS price, COALESCE(r1.currency, 'USD') AS currency,
              COALESCE(r1.source, 'no_live_quote') AS source, r1.checkin, r1.checkout,
