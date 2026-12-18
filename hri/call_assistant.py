@@ -8,6 +8,7 @@ ZERO-HALLUCINATION DESIGN:
    or transcript notes provided by the caller.
 """
 import json
+import os
 import re
 import time
 import urllib.parse
@@ -154,12 +155,17 @@ def place_or_log_courtesy_call(conn, cfg, payload: dict) -> dict:
     if not is_manual_entry:
         caller_cfg = cfg.get("caller") or {}
         out_cfg = cfg.get("outreach") or {}
-        vapi_key = (out_cfg.get("vapi_api_key") or caller_cfg.get("vapi_api_key") or "").strip()
-        vapi_phone_id = (out_cfg.get("vapi_phone_number_id") or "").strip()
-        bland_key = (out_cfg.get("bland_api_key") or "").strip()
-        tw_sid = (out_cfg.get("twilio_account_sid") or caller_cfg.get("twilio_sid") or "").strip()
-        tw_tok = (out_cfg.get("twilio_auth_token") or caller_cfg.get("twilio_token") or "").strip()
-        tw_from = (out_cfg.get("twilio_from_phone") or caller_cfg.get("twilio_from") or "").strip()
+        vapi_key = (out_cfg.get("vapi_api_key") or caller_cfg.get("vapi_api_key") or os.environ.get("VAPI_API_KEY") or "").strip()
+        vapi_phone_id = (out_cfg.get("vapi_phone_number_id") or os.environ.get("VAPI_PHONE_NUMBER_ID") or "").strip()
+        bland_key = (out_cfg.get("bland_api_key") or os.environ.get("BLAND_API_KEY") or "").strip()
+        tw_sid = (out_cfg.get("twilio_account_sid") or caller_cfg.get("twilio_sid") or os.environ.get("TWILIO_ACCOUNT_SID") or "").strip()
+        tw_tok = (out_cfg.get("twilio_auth_token") or caller_cfg.get("twilio_token") or os.environ.get("TWILIO_AUTH_TOKEN") or "").strip()
+        tw_from = (out_cfg.get("twilio_from_phone") or caller_cfg.get("twilio_from") or os.environ.get("TWILIO_FROM_PHONE") or "").strip()
+        tn_key = (out_cfg.get("telnyx_api_key") or os.environ.get("TELNYX_API_KEY") or "").strip()
+        tn_conn = (out_cfg.get("telnyx_connection_id") or os.environ.get("TELNYX_CONNECTION_ID") or "").strip()
+        tn_from = (out_cfg.get("telnyx_from_phone") or os.environ.get("TELNYX_FROM_NUMBER") or "").strip()
+        tn_ai_id = (out_cfg.get("telnyx_ai_assistant_id") or os.environ.get("HRI_TELNYX_AI_ASSISTANT_ID") or "").strip()
+        tn_texml_id = (out_cfg.get("telnyx_texml_app_id") or os.environ.get("HRI_TELNYX_TEXML_APP_ID") or "").strip()
         to_e164 = _e164(phone)
 
         live_mode = (out_cfg.get("mode") == "live") or bool(payload.get("force_live"))
@@ -245,6 +251,47 @@ def place_or_log_courtesy_call(conn, cfg, payload: dict) -> dict:
             except Exception as e:
                 status = "failed"
                 user_transcript = f"[Twilio Voice Error] {str(e)[:180]}"
+        elif live_mode and tn_key and tn_from and to_e164 and (tn_texml_id or tn_conn):
+            try:
+                if tn_ai_id and tn_texml_id:
+                    req = urllib.request.Request(
+                        f"https://api.telnyx.com/v2/texml/ai_calls/{tn_texml_id}",
+                        data=json.dumps({
+                            "From": _e164(tn_from) or tn_from,
+                            "To": to_e164,
+                            "AIAssistantId": tn_ai_id,
+                            "AIAssistantDynamicVariables": {
+                                "hotel_name": short_name,
+                                "my_occ": str(my_occ),
+                                "my_left": str(my_left),
+                                "my_bar": str(my_bar),
+                            },
+                        }).encode("utf-8"),
+                        headers={"Authorization": f"Bearer {tn_key}", "Content-Type": "application/json", "User-Agent": "HotelRateIntel/1.0"},
+                        method="POST",
+                    )
+                    caller_mode = "Telnyx Voice AI (11:30 PM Clerk)"
+                else:
+                    req = urllib.request.Request(
+                        "https://api.telnyx.com/v2/calls",
+                        data=json.dumps({
+                            "connection_id": tn_conn,
+                            "to": to_e164,
+                            "from": _e164(tn_from) or tn_from,
+                        }).encode("utf-8"),
+                        headers={"Authorization": f"Bearer {tn_key}", "Content-Type": "application/json", "User-Agent": "HotelRateIntel/1.0"},
+                        method="POST",
+                    )
+                    caller_mode = "Telnyx Live Voice Call"
+                with urllib.request.urlopen(req, timeout=12) as resp:
+                    rdata = json.loads(resp.read().decode("utf-8"))
+                    dobj = rdata.get("data") if isinstance(rdata.get("data"), dict) else rdata
+                    provider_call_id = dobj.get("call_control_id") or dobj.get("call_sid") or dobj.get("sid") or dobj.get("id") or ""
+                    status = "dispatched_live_voice"
+                    user_transcript = f"[{caller_mode} Dispatched · ID={provider_call_id}] Recording enabled.\nOpener: {first_msg}"
+            except Exception as e:
+                status = "failed"
+                user_transcript = f"[Telnyx Voice Error] {str(e)[:200]}"
         else:
             status = "queued_awaiting_voice_key"
             user_transcript = (

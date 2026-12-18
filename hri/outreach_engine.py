@@ -503,6 +503,8 @@ def _send_live_voice(cfg: dict, to_phone: str, prompt_text: str, first_message: 
     tn_key = (out_cfg.get("telnyx_api_key") or os.environ.get("TELNYX_API_KEY") or "").strip()
     tn_conn = (out_cfg.get("telnyx_connection_id") or os.environ.get("TELNYX_CONNECTION_ID") or "").strip()
     tn_from = (out_cfg.get("telnyx_from_phone") or os.environ.get("TELNYX_FROM_NUMBER") or "").strip()
+    tn_ai_id = (out_cfg.get("telnyx_ai_assistant_id") or os.environ.get("HRI_TELNYX_AI_ASSISTANT_ID") or "").strip()
+    tn_texml_id = (out_cfg.get("telnyx_texml_app_id") or os.environ.get("HRI_TELNYX_TEXML_APP_ID") or "").strip()
 
     if vapi_key and vapi_num:
         ok, code, resp = _http_json(
@@ -536,7 +538,15 @@ def _send_live_voice(cfg: dict, to_phone: str, prompt_text: str, first_message: 
         )
         return {"ok": ok, "provider": "twilio_voice", "msg_id": resp.get("sid", ""), "error": resp.get("error") or resp.get("message", "")}
 
-    if tn_key and tn_conn and tn_from:
+    if tn_key and tn_from and (tn_texml_id or tn_conn):
+        if tn_ai_id and tn_texml_id:
+            ok, code, resp = _http_json(
+                f"https://api.telnyx.com/v2/texml/ai_calls/{tn_texml_id}",
+                {"From": _e164(tn_from) or tn_from, "To": e164_to, "AIAssistantId": tn_ai_id},
+                headers={"Authorization": f"Bearer {tn_key}"},
+            )
+            data_obj = resp.get("data") if isinstance(resp.get("data"), dict) else resp
+            return {"ok": ok, "provider": "telnyx_ai_voice", "msg_id": data_obj.get("call_sid") or data_obj.get("sid") or data_obj.get("id", ""), "error": resp.get("error", "")}
         ok, code, resp = _http_json(
             "https://api.telnyx.com/v2/calls",
             {"connection_id": tn_conn, "to": e164_to, "from": _e164(tn_from) or tn_from},

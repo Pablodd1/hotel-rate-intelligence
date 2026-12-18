@@ -348,9 +348,10 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
 
   const costComparisonChart = [
     { name: 'Manual Checks (45h)', cost: 1125, fill: '#E11D48' },
-    { name: 'Legacy RMS', cost: 425, fill: '#64748B' },
-    { name: 'HRI Core', cost: 99, fill: '#2563EB' },
-    { name: 'HRI Free', cost: 0, fill: '#059669' },
+    { name: 'RoomPriceGenie / Pricepoint (45 rms)', cost: 450, fill: '#475569' },
+    { name: 'Lighthouse / RateGain', cost: 400, fill: '#64748B' },
+    { name: 'HRI Core (Flat)', cost: 99, fill: '#2563EB' },
+    { name: 'HRI Free Starter', cost: 0, fill: '#059669' },
   ]
 
   const runLiveAudit = async (explicitHotelId?: number) => {
@@ -739,6 +740,42 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
             </div>
           </div>
 
+          <div className="ember-card p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span className="text-[10.5px] font-extrabold uppercase tracking-wider text-blue-700">
+                  Zero PMS IT Setup Day 1 · Compatible With Every Miami Stack
+                </span>
+                <h3 className="text-base font-extrabold text-[#0B1B3B] mt-0.5">
+                  Works Alongside Your Booking Engine — Replaces $300–$900/mo Rate &amp; Parity Tools
+                </h3>
+              </div>
+              <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-extrabold border border-emerald-200">
+                Flat $0 Free · $99/mo Core · No Per-Room Tax
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div className="p-3.5 rounded-2xl bg-[#F5F9FF] border border-[#DCE7F8] space-y-1">
+                <div className="font-extrabold text-[#0B1B3B]">Keep Your Existing PMS &amp; CRS</div>
+                <p className="text-[#475B80] leading-relaxed">
+                  Runs cleanly alongside <strong>SynXis / Sabre</strong>, <strong>TravelClick / iHotelier</strong>, <strong>Cloudbeds</strong>, <strong>Mews</strong>, <strong>SiteMinder</strong>, and <strong>Opera PMS</strong> with zero IT integration required on Day 1.
+                </p>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-[#F5F9FF] border border-[#DCE7F8] space-y-1">
+                <div className="font-extrabold text-[#0B1B3B]">Beat Per-Room &amp; Quote-Based Pricing</div>
+                <p className="text-[#475B80] leading-relaxed">
+                  <strong>Lighthouse / RateGain</strong> quote ~$300–$500+/mo and <strong>RoomPriceGenie / Pricepoint</strong> charge $6–$20/room/mo ($270–$900/mo on 45 rooms). HotelRateIntel is flat <strong>$99/mo</strong> month-to-month.
+                </p>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-[#F5F9FF] border border-[#DCE7F8] space-y-1">
+                <div className="font-extrabold text-[#0B1B3B]">Built-In Features Legacy Tools Skip</div>
+                <p className="text-[#475B80] leading-relaxed">
+                  Includes <strong>Suite-vs-Suite + 14% Miami Tax OTD</strong>, <strong>5-sec OOO/HK Hold recalc</strong>, <strong>Triptease-style OTA leak proof</strong>, and an <strong>11:30 PM Overnight Clerk Courtesy Call Desk</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+
           <div className="ember-card p-5 overflow-x-auto">
             <h3 className="text-base font-extrabold text-[#0B1B3B] mb-3">
               Head-to-Head Industry Comparison (Boutique Hotels 15–75 Rooms)
@@ -749,7 +786,7 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
                   <th className="p-2.5 text-[10.5px] font-extrabold uppercase text-[#475B80]">Hospitality Requirement</th>
                   <th className="p-2.5 text-[10.5px] font-extrabold uppercase text-blue-700 bg-blue-50/60">Free Starter ($0)</th>
                   <th className="p-2.5 text-[10.5px] font-extrabold uppercase text-blue-900 bg-blue-100/60">Boutique Core ($99)</th>
-                  <th className="p-2.5 text-[10.5px] font-extrabold uppercase text-[#475B80]">Enterprise RMS ($350–$500+/mo)</th>
+                  <th className="p-2.5 text-[10.5px] font-extrabold uppercase text-[#475B80]">Lighthouse / RateGain / RoomPriceGenie</th>
                   <th className="p-2.5 text-[10.5px] font-extrabold uppercase text-[#6D81A8]">Manual Spreadsheets</th>
                 </tr>
               </thead>
