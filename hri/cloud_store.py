@@ -163,6 +163,18 @@ def ensure_schema() -> bool:
                     );
                     """
                 )
+                cur.execute(
+                    """
+                    CREATE TABLE IF NOT EXISTS hri_usage_events (
+                        id SERIAL PRIMARY KEY,
+                        account_id INTEGER REFERENCES hri_accounts(id) ON DELETE SET NULL,
+                        event_type TEXT NOT NULL,
+                        path TEXT NOT NULL DEFAULT '',
+                        meta_json TEXT NOT NULL DEFAULT '{}',
+                        created_at BIGINT NOT NULL
+                    );
+                    """
+                )
         _SCHEMA_INITIALIZED = True
         return True
     finally:
@@ -541,6 +553,76 @@ def list_email_optouts(limit: int = 500) -> List[Dict[str, Any]]:
                 (lim,),
             )
             return [dict(r) for r in cur.fetchall()]
+    finally:
+        conn.close()
+
+
+def record_usage_event(
+    *,
+    account_id: Optional[int],
+    event_type: str,
+    path: str = "",
+    meta: Optional[Dict[str, Any]] = None,
+) -> bool:
+    """Persist lightweight portal/account usage events to Cloud Postgres."""
+    if not ensure_schema():
+        return False
+    now = int(time.time())
+    conn = _connect()
+    try:
+        with conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    INSERT INTO hri_usage_events (account_id, event_type, path, meta_json, created_at)
+                    VALUES (%s, %s, %s, %s, %s)
+                    """,
+                    (
+                        int(account_id) if account_id is not None else None,
+                        (event_type or "portal_view")[:64],
+                        (path or "")[:180],
+                        json.dumps(meta or {})[:1000],
+                        now,
+                    ),
+                )
+        return True
+    except Exception:
+        return False
+    finally:
+        conn.close()
+
+
+def list_accounts_with_usage(limit: int = 100) -> List[Dict[str, Any]]:
+    """Return registered accounts with total usage event counts and last activity timestamp."""
+    if not ensure_schema():
+        return []
+    lim = min(max(1, int(limit)), 500)
+    conn = _connect()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT a.*,
+                       COUNT(u.id) AS usage_events,
+                       MAX(u.created_at) AS last_active_at
+                FROM hri_accounts a
+                LEFT JOIN hri_usage_events u ON u.account_id = a.id
+                GROUP BY a.id
+                ORDER BY a.created_at DESC
+                LIMIT %s
+                """,
+                (lim,),
+            )
+            rows = []
+            for r in cur.fetchall():
+                pub = _public_account(r)
+                pub["created_at"] = int(r["created_at"]) if r.get("created_at") else 0
+                pub["usage_events"] = int(r.get("usage_events") or 0)
+                pub["last_active_at"] = int(r["last_active_at"]) if r.get("last_active_at") else 0
+                rows.append(pub)
+            return rows
+    except Exception:
+        return []
     finally:
         conn.close()
 

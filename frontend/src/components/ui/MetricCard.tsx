@@ -12,29 +12,29 @@ interface MetricCardProps {
 
 const toneStyles: Record<NonNullable<MetricCardProps['tone']>, { iconBg: string; deltaBg: string; cardAccent: string }> = {
   royal: {
-    iconBg: 'bg-blue-50 text-blue-600 border-blue-200',
-    deltaBg: 'bg-blue-50 text-blue-700',
-    cardAccent: 'border-blue-200/80 bg-gradient-to-br from-white to-blue-50/45',
+    iconBg: 'bg-blue-500/12 text-blue-700 border-white/80',
+    deltaBg: 'bg-blue-500/12 text-blue-700 border border-white/70',
+    cardAccent: 'hover:-translate-y-0.5',
   },
   emerald: {
-    iconBg: 'bg-emerald-50 text-emerald-600 border-emerald-200',
-    deltaBg: 'bg-emerald-50 text-emerald-700',
-    cardAccent: 'border-[#DCE7F8] bg-white',
+    iconBg: 'bg-emerald-500/12 text-emerald-700 border-white/80',
+    deltaBg: 'bg-emerald-500/12 text-emerald-700 border border-white/70',
+    cardAccent: 'hover:-translate-y-0.5',
   },
   rose: {
-    iconBg: 'bg-rose-50 text-rose-600 border-rose-200',
-    deltaBg: 'bg-rose-50 text-rose-700',
-    cardAccent: 'border-[#DCE7F8] bg-white',
+    iconBg: 'bg-rose-500/12 text-rose-700 border-white/80',
+    deltaBg: 'bg-rose-500/12 text-rose-700 border border-white/70',
+    cardAccent: 'hover:-translate-y-0.5',
   },
   amber: {
-    iconBg: 'bg-amber-50 text-amber-600 border-amber-200',
-    deltaBg: 'bg-amber-50 text-amber-700',
-    cardAccent: 'border-[#DCE7F8] bg-white',
+    iconBg: 'bg-amber-500/14 text-amber-700 border-white/80',
+    deltaBg: 'bg-amber-500/14 text-amber-700 border border-white/70',
+    cardAccent: 'hover:-translate-y-0.5',
   },
   slate: {
-    iconBg: 'bg-slate-100 text-slate-700 border-slate-200',
-    deltaBg: 'bg-slate-100 text-slate-700',
-    cardAccent: 'border-[#DCE7F8] bg-white',
+    iconBg: 'bg-slate-500/12 text-slate-700 border-white/80',
+    deltaBg: 'bg-slate-500/12 text-slate-700 border border-white/70',
+    cardAccent: 'hover:-translate-y-0.5',
   },
 }
 

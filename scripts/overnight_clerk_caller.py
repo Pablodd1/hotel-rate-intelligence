@@ -46,9 +46,26 @@ BUSY_PHRASES = (
     "busy", "with a guest", "checking someone in", "check-in", "call back", "callback",
     "later", "not a good time", "hold on", "ocupado", "con un huésped", "más tarde", "llama luego",
 )
+VOICEMAIL_PHRASES = (
+    "leave a message", "record your message", "to review or rerecord", "mark your message urgent",
+    "mark your message private", "press the pound key", "send your message as is",
+    "your message has been sent", "mailbox is full", "at the tone", "after the tone",
+    "buzón de voz", "deje su mensaje",
+)
+IVR_PHRASES = (
+    "please press one", "please press two", "please press zero", "press one for",
+    "press two for", "press zero", "dial it at any time", "know the room number or extension",
+    "party's extension", "select from the following menu", "may be monitored",
+    "quality assurance", "transferred to the operator", "i'll transfer you now",
+    "for reservations please press", "for guest reservations", "thank you for calling",
+)
 OPT_OUT_PHRASES = (
     "do not call", "don't call", "stop calling", "remove us", "take us off", "no llame", "no me llame",
 )
+_SOFTWARE_PATTERNS = [
+    (kw, re.compile(rf"\b{re.escape(kw)}\b" + (r"(?!\w)" if kw != "opera" else r"(?:\s*(?:pms|cloud))?"), re.I))
+    for kw in SOFTWARE_KEYWORDS
+]
 
 
 def _is_overnight_window() -> bool:
@@ -88,8 +105,19 @@ def _classify_transcript(messages: list[dict], call_ts: float = 0.0) -> dict:
     full_user = " ".join(user_msgs).lower()
     full_all = "\n".join(f"{m.get('role', '?')}: {str(m.get('text') or m.get('content') or '').strip()}" for m in messages)
 
+    is_vm = any(p in full_user for p in VOICEMAIL_PHRASES)
+    ivr_hits = sum(1 for p in IVR_PHRASES if p in full_user)
+    human_reply = any(
+        w in full_user
+        for w in ("good evening", "how can i help", "front desk", "night audit", "my name is", "we're at", "percent", "occupancy", "buenas noches", "dígame", "en qué le puedo ayudar")
+    ) and ivr_hits == 0
+
     if any(p in full_user for p in OPT_OUT_PHRASES):
         outcome = "opted_out"
+    elif is_vm:
+        outcome = "voicemail_loop"
+    elif ivr_hits >= 1 and not human_reply:
+        outcome = "ivr_no_human"
     elif any(p in full_user for p in BUSY_PHRASES) or len(user_msgs) < 2:
         outcome = "busy_or_retry"
     else:
@@ -107,7 +135,7 @@ def _classify_transcript(messages: list[dict], call_ts: float = 0.0) -> dict:
     m_rm = re.search(r"(\d{1,3})\s+(?:rooms?|habitaciones?)\s*(?:left|available|open|disponibles?)?", full_user)
     if m_rm:
         rooms_left = int(m_rm.group(1))
-    tools = [kw for kw in SOFTWARE_KEYWORDS if kw in full_user]
+    tools = [kw for kw, pat in _SOFTWARE_PATTERNS if pat.search(full_user)] if outcome == "completed_intel" else []
 
     clerk_name = ""
     for um in user_msgs:
@@ -326,7 +354,7 @@ def select_overnight_targets(conn, limit: int = 5, retry_busy: bool = False) -> 
             JOIN hotels h ON h.id=cl.hotel_id
             LEFT JOIN prospects p ON p.hotel_id=h.id
             WHERE cl.called_at >= ?
-              AND cl.status IN ('busy_or_retry', 'dispatched_live_voice')
+              AND cl.status IN ('busy_or_retry', 'ivr_no_human', 'voicemail_loop', 'dispatched_live_voice')
               AND NOT EXISTS (
                 SELECT 1 FROM call_logs c3
                 WHERE c3.hotel_id=cl.hotel_id AND c3.called_at >= ?

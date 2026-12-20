@@ -267,9 +267,9 @@ export const RoomOpsPage: React.FC = () => {
           </div>
 
           {tgPreview && (
-            <pre className="p-3 rounded-2xl bg-[#F7FAFF] border border-[#DCE7F8] text-[11px] whitespace-pre-wrap text-[#0B1B3B] font-mono">
+            <div className="p-3.5 rounded-2xl ember-subtle-card text-xs whitespace-pre-wrap text-[#0B1B3B] leading-relaxed">
               {tgPreview}
-            </pre>
+            </div>
           )}
         </form>
 

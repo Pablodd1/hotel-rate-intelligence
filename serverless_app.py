@@ -99,7 +99,7 @@ def _notify_owner_telegram(text, skip=False):
     import urllib.request
     try:
         req = urllib.request.Request(
-            f"https://api.telegram.com/bot{tok}/sendMessage",
+            f"https://api.telegram.org/bot{tok}/sendMessage",
             data=json.dumps({"chat_id": cid, "text": text[:3800]}).encode("utf-8"),
             headers={"Content-Type": "application/json"},
             method="POST",
@@ -554,6 +554,14 @@ def app(environ, start_response):
 
         persisted_acc = None
         session_tok = f"demo-hotel-{hid}"
+        local_part = em.split("@", 1)[0] if "@" in em else ""
+        is_suspicious_bot = (
+            (hn.isdigit() and len(hn) >= 6)
+            or local_part.count(".") >= 4
+            or (len(uname) >= 20 and uname.isalpha() and any(c.isupper() for c in uname) and any(c.islower() for c in uname))
+        )
+        if is_suspicious_bot:
+            return _reply(start_response, "400 Bad Request", json.dumps({"ok": False, "error": "Please enter a valid hotel name and work email address."}))
         if cloud_store.is_db_configured():
             if len(pw) < 6:
                 return _reply(start_response, "400 Bad Request", json.dumps({"ok": False, "error": "Password must be at least 6 characters."}))
@@ -565,6 +573,12 @@ def app(environ, start_response):
                 return _reply(start_response, "409 Conflict", json.dumps({"ok": False, "error": err}))
             persisted_acc = acc
             session_tok = tok or session_tok
+            cloud_store.record_usage_event(
+                account_id=int(acc["id"]),
+                event_type="account_registered",
+                path="/api/accounts/register",
+                meta={"tier": tier, "hotel_name": hn or f"Hotel #{hid}"},
+            )
 
         checkout_url = None
         if monthly_price > 0 and billing.is_stripe_configured():
@@ -579,6 +593,10 @@ def app(environ, start_response):
         _notify_owner_resend(
             f"NEW PORTAL SIGNUP ({tier.upper()}): {hn or ('Hotel #' + hid)}",
             f"A hotel just registered on hotelrateintel.com!\n\nHotel: {hn or ('Hotel #' + hid)}\nEmail: {em}\nUsername: {uname}\nPlan Tier: {tier}\nPersisted to DB: {bool(persisted_acc)}\nDemo Link: https://hotelrateintel.com/portal?demo_hotel={hid}",
+            skip=("smoke@" in em.lower()),
+        )
+        _notify_owner_telegram(
+            f"🆕 NEW HRI SIGNUP ({tier.upper()})\nHotel: {hn or ('Hotel #' + hid)}\nEmail: {em}\nPersisted: {bool(persisted_acc)}",
             skip=("smoke@" in em.lower()),
         )
         return _reply(start_response, "200 OK", json.dumps({
@@ -609,6 +627,12 @@ def app(environ, start_response):
         if cloud_store.is_db_configured() and u and p:
             acc, tok = cloud_store.authenticate_account(u, p)
             if acc and tok:
+                cloud_store.record_usage_event(
+                    account_id=int(acc["id"]),
+                    event_type="portal_login",
+                    path="/api/client/login",
+                    meta={"tier": acc.get("tier") or "free"},
+                )
                 return _reply(start_response, "200 OK", json.dumps({"ok": True, "token": tok, "account": acc}))
         if u == "avalon" and p == "demo1234":
             return _reply(start_response, "200 OK", json.dumps({
@@ -625,6 +649,12 @@ def app(environ, start_response):
         db_acc = cloud_store.get_account_by_token(tok) if tok.startswith("hri_") else None
         if db_acc:
             dh = str(db_acc.get("primary_hotel_id") or 23)
+            cloud_store.record_usage_event(
+                account_id=int(db_acc["id"]),
+                event_type="portal_view",
+                path="/api/client/portal",
+                meta={"tier": db_acc.get("tier") or "free"},
+            )
         if not dh and tok.startswith("demo-hotel-"):
             dh = tok.replace("demo-hotel-", "")
         if not dh and not demo_flag and not tok:
@@ -858,12 +888,14 @@ def app(environ, start_response):
         mr = json.loads(_load("snapshot_market_research.json"))
         leads_b = json.loads(_load("snapshot_leads.json"))
         from hri.tenant_engine import TIER_CATALOG, COMPETITOR_COMPARISON_MATRIX
+        from hri import cloud_store
+        live_accounts = cloud_store.list_accounts_with_usage(limit=100) if cloud_store.is_db_configured() else []
         return _reply(start_response, "200 OK", json.dumps({
             "ok": True,
             "owner": "Jasmel Acosta",
             "tiers": TIER_CATALOG,
             "comparison_matrix": COMPETITOR_COMPARISON_MATRIX,
-            "accounts": [],
+            "accounts": live_accounts,
             "campaigns": [],
             "campaign_counts": {"total": 0, "pending_approval": 0, "approved_or_dispatched": 0},
             "leads_bundle": leads_b,

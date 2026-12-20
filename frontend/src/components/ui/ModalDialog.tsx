@@ -39,7 +39,7 @@ export const ModalDialog: React.FC<ModalDialogProps> = ({
         if (e.target === e.currentTarget) onClose()
       }}
     >
-      <div className={`w-full ${maxWidthClass} max-h-[90vh] overflow-y-auto rounded-3xl bg-white border border-[#DCE7F8] shadow-emberShell p-5 sm:p-6`}>
+      <div className={`w-full ${maxWidthClass} max-h-[90vh] overflow-y-auto rounded-3xl bg-white/82 backdrop-blur-2xl border border-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_28px_70px_rgba(4,15,42,0.38)] p-5 sm:p-6`}>
         <div className="flex items-start justify-between gap-4 border-b border-[#EAF1FC] pb-3 mb-4">
           <div>
             <h3 className="text-lg font-extrabold text-[#0B1B3B] tracking-tight">{title}</h3>
