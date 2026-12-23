@@ -147,6 +147,97 @@ def _send_visitor_trial_email(to_email, hotel_name, hotel_id, skip=False):
         return False
 
 
+import re as _re
+
+_CARRIER_SMS_DOMAINS = (
+    "vtext.com", "vzwpix.com", "txt.att.net", "mms.att.net", "tmomail.net",
+    "messaging.sprintpcs.com", "pm.sprint.com", "mymetropcs.com",
+)
+_GENERIC_FREE_EMAILS = ("yahoo.com", "gmail.com", "hotmail.com", "outlook.com", "aol.com", "icloud.com", "mail.com")
+
+
+def _looks_gibberish_token(val):
+    """Detect random mixed-case bot tokens like 'THOjKqJxxYqObZwaXkrYZ' or 'COJsGiUKNJqlsCamLLQcIFg'."""
+    s = (val or "").strip()
+    if not s or " " in s or "@" in s or len(s) < 12:
+        return False
+    if not s.isalpha():
+        return False
+    upper_cnt = sum(1 for c in s if c.isupper())
+    lower_cnt = sum(1 for c in s if c.islower())
+    if upper_cnt < 3 or lower_cnt < 3:
+        return False
+    transitions = sum(1 for a, b in zip(s, s[1:]) if a.isupper() != b.isupper())
+    return transitions >= 5
+
+
+def _vet_incoming_lead(*, hotel_name="", name="", phone="", email="", notes="", username="", honeypot=""):
+    """Score every incoming lead/signup for fakeness/bot patterns and recommend exact action.
+
+    Returns dict: {verdict: 'LIKELY_BOT'|'NEEDS_REVIEW'|'LIKELY_REAL', score: int, flags: list[str], action: str}
+    """
+    hn = (hotel_name or "").strip()
+    nm = (name or "").strip()
+    ph = (phone or "").strip()
+    em = (email or "").strip().lower()
+    nt = (notes or "").strip()
+    un = (username or "").strip()
+    flags = []
+    score = 0
+
+    if (honeypot or "").strip():
+        score += 5
+        flags.append("honeypot_tripped")
+    if hn.isdigit() and len(hn) >= 6:
+        score += 3
+        flags.append("digits_only_hotel_name")
+    if nm.isdigit() and len(nm) >= 6:
+        score += 2
+        flags.append("digits_only_name")
+    if ph and "@" in ph:
+        score += 2
+        flags.append("email_in_phone_field")
+    if ph and "@" not in ph:
+        ph_digits = _re.sub(r"\D", "", ph)
+        if len(ph_digits) == 0 and len(ph) >= 10:
+            score += 3
+            flags.append("non_numeric_phone")
+    if _looks_gibberish_token(nm):
+        score += 3
+        flags.append("gibberish_name")
+    if _looks_gibberish_token(ph):
+        score += 3
+        flags.append("gibberish_phone")
+    if _looks_gibberish_token(nt):
+        score += 3
+        flags.append("gibberish_notes")
+    if _looks_gibberish_token(un):
+        score += 3
+        flags.append("gibberish_username")
+    if em and "@" in em:
+        local_part, domain = em.split("@", 1)
+        if domain == "gmail.com" and local_part.count(".") >= 4:
+            score += 3
+            flags.append("gmail_dot_trick_spam")
+        if domain in _CARRIER_SMS_DOMAINS:
+            score += 3
+            flags.append("sms_gateway_email_spam")
+        if domain in _GENERIC_FREE_EMAILS and not hn:
+            score += 1
+            flags.append("free_email_no_hotel")
+    elif not ph:
+        score += 2
+        flags.append("no_valid_contact")
+
+    if score >= 2:
+        return {"verdict": "LIKELY_BOT", "score": score, "flags": flags, "action": "BLOCK_DO_NOT_CONTACT"}
+    if score == 1:
+        return {"verdict": "NEEDS_REVIEW", "score": score, "flags": flags, "action": "VERIFY_BEFORE_OUTREACH"}
+    ph_digits = _re.sub(r"\D", "", ph)
+    action = "CALL_AND_EMAIL" if (len(ph_digits) >= 10 and "@" in em) else ("CALL_OR_SMS" if len(ph_digits) >= 10 else "EMAIL_ONLY")
+    return {"verdict": "LIKELY_REAL", "score": score, "flags": flags, "action": action}
+
+
 def app(environ, start_response):
     raw = environ.get("RAW_URI") or environ.get("REQUEST_URI") or environ.get("PATH_INFO", "/")
     path = raw.split("?")[0]
@@ -509,24 +600,40 @@ def app(environ, start_response):
         notes = (body.get("notes") or "").strip()
         if not ph and not em:
             return _reply(start_response, "400 Bad Request", json.dumps({"ok": False, "error": "Enter a valid phone number or work email."}))
+        vet = _vet_incoming_lead(
+            hotel_name=hn, name=nm, phone=ph, email=em, notes=notes,
+            honeypot=str(body.get("website_url") or body.get("company_website") or ""),
+        )
+        if vet["verdict"] == "LIKELY_BOT":
+            return _reply(start_response, "400 Bad Request", json.dumps({
+                "ok": False,
+                "error": "Please enter a real hotel name and valid phone number or work email.",
+            }))
         try:
             from hri import cloud_store
             cloud_store.save_inquiry(
                 name=nm, hotel_name=hn, phone=ph, email=em, role=role,
-                preferred_channel=pref, notes=notes,
+                preferred_channel=pref,
+                notes=f"[{vet['verdict']} | {vet['action']}] {notes}".strip(),
                 hotel_id=int(body["hotel_id"]) if str(body.get("hotel_id") or "").isdigit() else None,
             )
         except Exception:
             pass
         is_test = ("555-0199" in ph or "5550199" in ph or "smoke@" in em.lower() or "example.com" in em.lower())
+        flags_txt = ", ".join(vet["flags"]) or "none"
         summary_msg = (
-            f"New Miami hotel inquiry on hotelrateintel.com:\n\nPreferred Reply Channel: {pref.upper()}\n"
+            f"New Miami hotel inquiry on hotelrateintel.com:\n\n"
+            f"Auto-Vet Verdict: {vet['verdict']} (score {vet['score']})\n"
+            f"Recommended Action: {vet['action']}\n"
+            f"Flags: {flags_txt}\n\n"
+            f"Preferred Reply Channel: {pref.upper()}\n"
             f"Hotel: {hn}\nName: {nm}\nRole: {role or 'Not specified'}\nPhone: {ph or 'Not provided'}\n"
             f"Email: {em or 'Not provided'}\nNotes: {notes or 'None'}\nHotel ID: {body.get('hotel_id') or ''}"
         )
-        _notify_owner_resend(f"HOT WEBSITE INQUIRY [{pref.upper()}]: {hn} ({ph or em})", summary_msg, skip=is_test)
-        _notify_owner_telegram(f"🔥 HOT HRI LEAD [{pref.upper()}]\nHotel: {hn}\nContact: {ph or em}\nNotes: {notes[:180]}", skip=is_test)
-        if em and "trial" in notes.lower():
+        subj_tag = "VERIFIED REAL LEAD" if vet["verdict"] == "LIKELY_REAL" else "REVIEW BEFORE CONTACTING"
+        _notify_owner_resend(f"{subj_tag} [{pref.upper()}]: {hn} ({ph or em})", summary_msg, skip=is_test)
+        _notify_owner_telegram(f"{'🔥' if vet['verdict']=='LIKELY_REAL' else '⚠️'} HRI {vet['verdict']} [{vet['action']}]\nHotel: {hn}\nContact: {ph or em}\nFlags: {flags_txt}\nNotes: {notes[:160]}", skip=is_test)
+        if vet["verdict"] == "LIKELY_REAL" and em and "trial" in notes.lower():
             _send_visitor_trial_email(em, hn, body.get("hotel_id"), skip=is_test)
         chan_label = {"sms": "text you", "email": "email you", "whatsapp": "WhatsApp you", "call": "call you"}.get(pref, "reach out")
         return _reply(start_response, "200 OK", json.dumps({
@@ -554,13 +661,11 @@ def app(environ, start_response):
 
         persisted_acc = None
         session_tok = f"demo-hotel-{hid}"
-        local_part = em.split("@", 1)[0] if "@" in em else ""
-        is_suspicious_bot = (
-            (hn.isdigit() and len(hn) >= 6)
-            or local_part.count(".") >= 4
-            or (len(uname) >= 20 and uname.isalpha() and any(c.isupper() for c in uname) and any(c.islower() for c in uname))
+        vet = _vet_incoming_lead(
+            hotel_name=hn, email=em, username=uname,
+            honeypot=str(body.get("website_url") or body.get("company_website") or ""),
         )
-        if is_suspicious_bot:
+        if vet["verdict"] == "LIKELY_BOT":
             return _reply(start_response, "400 Bad Request", json.dumps({"ok": False, "error": "Please enter a valid hotel name and work email address."}))
         if cloud_store.is_db_configured():
             if len(pw) < 6:
@@ -591,12 +696,12 @@ def app(environ, start_response):
                 checkout_url = cs.get("checkout_url")
 
         _notify_owner_resend(
-            f"NEW PORTAL SIGNUP ({tier.upper()}): {hn or ('Hotel #' + hid)}",
-            f"A hotel just registered on hotelrateintel.com!\n\nHotel: {hn or ('Hotel #' + hid)}\nEmail: {em}\nUsername: {uname}\nPlan Tier: {tier}\nPersisted to DB: {bool(persisted_acc)}\nDemo Link: https://hotelrateintel.com/portal?demo_hotel={hid}",
+            f"NEW PORTAL SIGNUP ({tier.upper()} | {vet['verdict']}): {hn or ('Hotel #' + hid)}",
+            f"A hotel just registered on hotelrateintel.com!\n\nAuto-Vet Verdict: {vet['verdict']} ({vet['action']})\nFlags: {', '.join(vet['flags']) or 'none'}\n\nHotel: {hn or ('Hotel #' + hid)}\nEmail: {em}\nUsername: {uname}\nPlan Tier: {tier}\nPersisted to DB: {bool(persisted_acc)}\nDemo Link: https://hotelrateintel.com/portal?demo_hotel={hid}",
             skip=("smoke@" in em.lower()),
         )
         _notify_owner_telegram(
-            f"🆕 NEW HRI SIGNUP ({tier.upper()})\nHotel: {hn or ('Hotel #' + hid)}\nEmail: {em}\nPersisted: {bool(persisted_acc)}",
+            f"🆕 NEW HRI SIGNUP ({tier.upper()} · {vet['verdict']})\nHotel: {hn or ('Hotel #' + hid)}\nEmail: {em}\nAction: {vet['action']}\nPersisted: {bool(persisted_acc)}",
             skip=("smoke@" in em.lower()),
         )
         return _reply(start_response, "200 OK", json.dumps({
