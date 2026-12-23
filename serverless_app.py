@@ -110,7 +110,7 @@ def _notify_owner_telegram(text, skip=False):
         return False
 
 
-def _send_visitor_trial_email(to_email, hotel_name, hotel_id, skip=False):
+def _send_visitor_trial_email(to_email, hotel_name, hotel_id, skip=False, pref="call", is_trial=True):
     if skip or not to_email or "@" not in to_email:
         return False
     rkey = (os.environ.get("RESEND_API_KEY") or "").strip()
@@ -118,14 +118,21 @@ def _send_visitor_trial_email(to_email, hotel_name, hotel_id, skip=False):
         return False
     import urllib.request
     from_addr = (os.environ.get("HRI_OUTREACH_FROM_EMAIL") or "Jasmel Acosta · HotelRateIntel <jasmel@hotelrateintel.com>").strip()
+    safe_hotel = " ".join(str(hotel_name or "your hotel").split())[:120]
     hid = hotel_id if str(hotel_id or "").isdigit() else "23"
     portal_url = f"https://hotelrateintel.com/portal?demo_hotel={hid}"
     audit_url = f"https://hotelrateintel.com/audit?hotel_id={hid}"
+    if is_trial:
+        subject = f"{safe_hotel} — 7-day free 6 AM rate sheet activated"
+        intro = f"Your 7-Day Free 6:00 AM Miami Rate Parity & Comp-Set Brief is activated for {safe_hotel}."
+    else:
+        subject = f"Got your {safe_hotel} request — Jasmel @ HotelRateIntel (+1 786-970-8366)"
+        intro = f"Got your {pref.upper()} request for {safe_hotel}. Here is our direct contact info and live portal link while I follow up with you personally:"
     body_text = (
-        f"Your 7-Day Free 6:00 AM Miami Rate Parity & Comp-Set Brief is activated for {hotel_name}.\n\n"
+        f"{intro}\n\n"
         f"Open your live interactive portal anytime (zero password needed): {portal_url}\n"
         f"Print or download your 1-page rate audit: {audit_url}\n\n"
-        f"Starts at $0/mo Free Starter or $99/mo flat Core after your 7-day trial — reply or call/text +1 (786) 970-8366 anytime.\n\n"
+        f"Starts at $0/mo Free Starter or $99/mo flat Core — reply here or call/text Jasmel directly at +1 (786) 970-8366 / jasmel@hotelrateintel.com anytime.\n\n"
         f"— Jasmel Acosta | HotelRateIntel | 401 69th St, Miami Beach, FL 33141\nReply STOP to opt out."
     )
     try:
@@ -134,8 +141,8 @@ def _send_visitor_trial_email(to_email, hotel_name, hotel_id, skip=False):
             data=json.dumps({
                 "from": from_addr,
                 "to": [to_email],
-                "reply_to": ["jasmelacosta@gmail.com"],
-                "subject": f"{hotel_name} — 7-day free 6 AM rate sheet activated",
+                "reply_to": ["jasmel@hotelrateintel.com", "jasmelacosta@gmail.com"],
+                "subject": subject,
                 "text": body_text,
             }).encode("utf-8"),
             headers={"Authorization": f"Bearer {rkey}", "Content-Type": "application/json", "User-Agent": "HotelRateIntel/1.0"},
@@ -633,8 +640,8 @@ def app(environ, start_response):
         subj_tag = "VERIFIED REAL LEAD" if vet["verdict"] == "LIKELY_REAL" else "REVIEW BEFORE CONTACTING"
         _notify_owner_resend(f"{subj_tag} [{pref.upper()}]: {hn} ({ph or em})", summary_msg, skip=is_test)
         _notify_owner_telegram(f"{'🔥' if vet['verdict']=='LIKELY_REAL' else '⚠️'} HRI {vet['verdict']} [{vet['action']}]\nHotel: {hn}\nContact: {ph or em}\nFlags: {flags_txt}\nNotes: {notes[:160]}", skip=is_test)
-        if vet["verdict"] == "LIKELY_REAL" and em and "trial" in notes.lower():
-            _send_visitor_trial_email(em, hn, body.get("hotel_id"), skip=is_test)
+        if vet["verdict"] == "LIKELY_REAL" and em and "@" in em:
+            _send_visitor_trial_email(em, hn, body.get("hotel_id"), skip=is_test, pref=pref, is_trial=("trial" in notes.lower()))
         chan_label = {"sms": "text you", "email": "email you", "whatsapp": "WhatsApp you", "call": "call you"}.get(pref, "reach out")
         return _reply(start_response, "200 OK", json.dumps({
             "ok": True,
