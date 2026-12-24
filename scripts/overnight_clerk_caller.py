@@ -107,10 +107,14 @@ def _classify_transcript(messages: list[dict], call_ts: float = 0.0) -> dict:
 
     is_vm = any(p in full_user for p in VOICEMAIL_PHRASES)
     ivr_hits = sum(1 for p in IVR_PHRASES if p in full_user)
-    human_reply = any(
+    human_after_ivr = any(
         w in full_user
-        for w in ("good evening", "how can i help", "front desk", "night audit", "my name is", "we're at", "percent", "occupancy", "buenas noches", "dígame", "en qué le puedo ayudar")
-    ) and ivr_hits == 0
+        for w in ("how can i help", "how may i assist", "how can i assist", "may i have your name", "my name is", "we're at", "percent", "occupancy", "buenas noches", "dígame", "en qué le puedo ayudar", "is this an ai")
+    )
+    human_reply = human_after_ivr or (
+        any(w in full_user for w in ("good evening", "good morning", "front desk", "night audit"))
+        and ivr_hits == 0
+    )
 
     if any(p in full_user for p in OPT_OUT_PHRASES):
         outcome = "opted_out"
@@ -118,6 +122,8 @@ def _classify_transcript(messages: list[dict], call_ts: float = 0.0) -> dict:
         outcome = "voicemail_loop"
     elif ivr_hits >= 1 and not human_reply:
         outcome = "ivr_no_human"
+    elif human_after_ivr and len(user_msgs) <= 4 and not re.search(r"(\d{1,3}\s*(?:%|percent)|\$\s*[1-9]\d{2}|rooms?\s+left)", full_user):
+        outcome = "human_cutoff_short"
     elif any(p in full_user for p in BUSY_PHRASES) or len(user_msgs) < 2:
         outcome = "busy_or_retry"
     else:
@@ -388,7 +394,7 @@ def select_overnight_targets(conn, limit: int = 5, retry_busy: bool = False) -> 
         SELECT h.id, h.name, h.area, h.booking_engine, h.software_stack,
                p.score, p.tier,
                (SELECT c.value FROM contacts c WHERE c.hotel_id=h.id AND c.kind='phone' ORDER BY c.confidence DESC, c.id ASC LIMIT 1) AS phone,
-               (SELECT MAX(cl.called_at) FROM call_logs cl WHERE cl.hotel_id=h.id AND cl.status IN ('dispatched_live_voice','verified_manual_call','completed_intel','busy_or_retry')) AS last_called
+               (SELECT MAX(cl.called_at) FROM call_logs cl WHERE cl.hotel_id=h.id AND cl.status IN ('dispatched_live_voice','verified_manual_call','completed_intel','busy_or_retry','ivr_no_human','voicemail_loop','human_cutoff_short')) AS last_called
         FROM hotels h
         LEFT JOIN prospects p ON p.hotel_id=h.id
         ORDER BY COALESCE(p.score, 0) DESC, h.id ASC
