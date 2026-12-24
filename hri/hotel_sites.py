@@ -9,25 +9,39 @@ import random
 import re
 import subprocess
 import time
+import warnings
 from urllib.parse import urljoin, urlparse
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
 from curl_cffi import requests as cr
+
+warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
 from .db import normalize_contact_value
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+OBFUSCATED_EMAIL_RE = re.compile(
+    r"([A-Za-z0-9._%+-]{2,40})\s*(?:\[at\]|\(at\))\s*([A-Za-z0-9.-]{2,40})\s*(?:\[dot\]|\(dot\)|\.)\s*([A-Za-z]{2,8})",
+    re.I,
+)
 PHONE_RE = re.compile(r"(?:\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}")
+WHATSAPP_RE = re.compile(r"(?:wa\.me/|api\.whatsapp\.com/send\?phone=)(\+?\d{10,15})", re.I)
 ADDRESS_RE = re.compile(
-    r"\d{2,5}\s+(?:N\.?|S\.?|E\.?|W\.?|North|South|East|West)?\s*"
-    r"(?:Ocean|Collins|Washington|Indian Creek|Pine Tree|Island|James|Drexel|Espa[nñ]ola|Lincoln|Meridian|Alton|Biscayne|Bayshore|20th|21st|41st|79th)"
-    r"[A-Za-z0-9.'\-\s,]{2,45}(?:Street|St|Avenue|Ave|Boulevard|Blvd|Road|Rd|Drive|Dr|Lane|Ln|Way|Court|Ct|Place|Pl|Terrace|Ter|Causeway)\b\.?",
+    r"\d{2,5}\s+(?:N\.?|S\.?|E\.?|W\.?|NE|NW|SE|SW|North|South|East|West)?\s*"
+    r"(?:Ocean|Collins|Washington|Indian Creek|Pine Tree|Island|James|Drexel|Espa[nñ]ola|Lincoln|Meridian|Alton|Biscayne|Bayshore|"
+    r"El Mar|Bougainvilla|Datura|Hibiscus|Surf|Broadwalk|Hollywood|A1A|Seabreeze|Birch|Alhambra|Las Olas|Federal|Overseas|Crandon|"
+    r"Sunny Isles|Harding|Abbott|20th|21st|41st|79th)"
+    r"[A-Za-z0-9.'\-\s,]{1,45}(?:Street|St|Avenue|Ave|Boulevard|Blvd|Road|Rd|Drive|Dr|Lane|Ln|Way|Court|Ct|Place|Pl|Terrace|Ter|Causeway|Highway|Hwy)\b\.?",
     re.I,
 )
 SKIP_EMAIL_DOMAINS = {
     "example.com", "sentry.io", "wixpress.com", "schema.org", "1.4.0",
     "domain.com", "email.com", "yoursite.com", "cloudflare.com", "googleapis.com",
-    "w3.org", "latofonts.com", "mysite.com", "placeholder.com",
+    "w3.org", "latofonts.com", "mysite.com", "placeholder.com", "sentry.wixpress.com",
+    "sentry-next.wixpress.com", "ingest.sentry.io", "godaddy.com", "squarespace.com",
+    "domainmarket.com", "conciergeplus.com", "theinstantstay.com", "com-hotel.website",
+    "sonesta.com", "ennismore.com", "sohohouse.com", "alchemy-agency.com", "klgpr.com",
+    "carlatracypr.com", "hayworthpr.com", "jfcpr.com", "marinelabunderseapark.org", "mrdf.org",
 }
 SKIP_EMAIL_EXTS = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".js", ".css", ".woff", ".woff2")
 CONTACT_HINTS = (
@@ -195,15 +209,42 @@ def _fetch(url, timeout):
     return r.text, r.url
 
 
+def _decode_cfemail(hex_str: str) -> str:
+    """Decode Cloudflare email protection hex string."""
+    try:
+        key = int(hex_str[:2], 16)
+        return "".join(chr(int(hex_str[i : i + 2], 16) ^ key) for i in range(2, len(hex_str), 2))
+    except Exception:
+        return ""
+
+
 def _extract(html, page_url):
     soup = BeautifulSoup(html, "lxml")
     emails, phones, addresses, instas, linkedins = set(), set(), set(), set(), set()
+
+    # Decode Cloudflare protected emails anywhere in HTML
+    for cf_hex in re.findall(r'data-cfemail=["\']([0-9a-fA-F]{6,})["\']', html or ""):
+        dec = _decode_cfemail(cf_hex)
+        em = normalize_contact_value("email", dec)
+        if em and verify_email_mx(em):
+            emails.add(em)
+    for cf_hex in re.findall(r'/cdn-cgi/l/email-protection#([0-9a-fA-F]{6,})', html or ""):
+        dec = _decode_cfemail(cf_hex)
+        em = normalize_contact_value("email", dec)
+        if em and verify_email_mx(em):
+            emails.add(em)
+
+    # Extract WhatsApp direct numbers (often owner/front-desk mobile!)
+    for wa_num in WHATSAPP_RE.findall(html or ""):
+        ph = normalize_contact_value("phone", wa_num)
+        if ph:
+            phones.add(ph)
 
     for a in soup.find_all("a", href=True):
         href = a["href"].strip()
         low = href.lower()
         if low.startswith("mailto:"):
-            em = normalize_contact_value("email", href)
+            em = normalize_contact_value("email", href.replace("%40", "@"))
             if em and verify_email_mx(em):
                 emails.add(em)
         elif low.startswith("tel:"):
@@ -233,6 +274,10 @@ def _extract(html, page_url):
 
     for e in EMAIL_RE.findall(text):
         em = normalize_contact_value("email", e)
+        if em and verify_email_mx(em):
+            emails.add(em)
+    for local, dom, tld in OBFUSCATED_EMAIL_RE.findall(text):
+        em = normalize_contact_value("email", f"{local}@{dom}.{tld}")
         if em and verify_email_mx(em):
             emails.add(em)
     for p in PHONE_RE.findall(text):
@@ -292,7 +337,7 @@ def scrape_hotel_contacts(hotel, cfg, log=print):
         return result
 
     pages = [(final_url, html)]
-    max_extra = cfg.get("collector", {}).get("max_contact_pages_per_hotel", 2)
+    max_extra = max(4, cfg.get("collector", {}).get("max_contact_pages_per_hotel", 4))
     for url in discover_pages(html, final_url, max_extra):
         time.sleep(random.uniform(lo, hi) * 0.4)
         try:

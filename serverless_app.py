@@ -355,6 +355,8 @@ def app(environ, start_response):
         if path in ("/portal", "/client", "/client_portal.html") or path.startswith("/portal/"):
             target = _APP_INDEX_PATH if os.path.exists(_APP_INDEX_PATH) else _PORTAL_PATH
             return _reply(start_response, "200 OK", _dashboard(target), ctype="text/html; charset=utf-8")
+        if path in ("/scorecard", "/scorecard.html", "/ota-scorecard"):
+            return _reply(start_response, "200 OK", _dashboard(os.path.join(_HERE, "dashboard", "scorecard.html")), ctype="text/html; charset=utf-8")
         if path in ("/mission-control", "/admin"):
             return _reply(start_response, "200 OK", _dashboard(_MC_PATH), ctype="text/html; charset=utf-8")
         if path.startswith("/audit"):

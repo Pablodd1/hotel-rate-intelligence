@@ -42,6 +42,7 @@ _UNRENDERED_TAG_RE = re.compile(r"\{(?:hotel_name|short_name|area|area_lower)\}"
 
 VIDEO_POSTER_URL = "https://hotelrateintel.com/assets/hri_email_video_poster.jpg"
 BLOGS_VIDEO_LINK = "https://hotelrateintel.com/#blogs"
+SCORECARD_BASE_URL = "https://hotelrateintel.com/scorecard"
 FROM_EMAIL = "Jasmel Acosta · HotelRateIntel <jasmel@hotelrateintel.com>"
 REPLY_TO = "jasmelacosta@gmail.com"
 MIN_SPACING_SEC = 46 * 3600  # 46h floor for every-2-days cadence
@@ -749,6 +750,7 @@ def render_step_email(step_num: int, hotel: dict, recipient_email: str) -> dict:
             f"</div>"
         )
     demo_url = f"https://hotelrateintel.com/portal?demo_hotel={hotel['id']}"
+    scorecard_url = f"{SCORECARD_BASE_URL}?hotel={urllib.parse.quote(hotel_name)}&area={urllib.parse.quote(area)}"
     unsub_url = make_unsub_url(recipient_email)
 
     tr_html = "".join(
@@ -798,16 +800,16 @@ def render_step_email(step_num: int, hotel: dict, recipient_email: str) -> dict:
       </table>
 
       <div style="margin:18px 0;">
-        <a href="{BLOGS_VIDEO_LINK}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;padding:11px 18px;border-radius:10px;font-size:13px;font-weight:800;margin-right:8px;">
-          {tpl['cta']} &rarr;
+        <a href="{scorecard_url}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;padding:11px 18px;border-radius:10px;font-size:13px;font-weight:800;margin-right:8px;margin-bottom:8px;">
+          Take 60-Sec OTA Leak Scorecard &rarr;
         </a>
-        <a href="{demo_url}" style="display:inline-block;background:#f2f6fd;color:#0b1b3b;border:1px solid #dce7f8;text-decoration:none;padding:10px 16px;border-radius:10px;font-size:12.5px;font-weight:700;">
+        <a href="{demo_url}" style="display:inline-block;background:#f2f6fd;color:#0b1b3b;border:1px solid #dce7f8;text-decoration:none;padding:10px 16px;border-radius:10px;font-size:12.5px;font-weight:700;margin-bottom:8px;">
           Open {short_name.title()} Live Demo
         </a>
       </div>
 
       <p style="font-size:13px;line-height:1.6;color:#334155;margin:0 0 16px;">
-        Starts at <strong>$0/mo Free Starter</strong> (3 local comps) or <strong>$99/mo Core</strong> month-to-month. Want me to text or email your 1-page {area} parity sheet?
+        I’m local in North Miami Beach (20 yrs hospitality). Starts at <strong>$0/mo Free Starter</strong> (3 local comps) or <strong>$99/mo Core</strong> month-to-month—with done-with-you setup and our local South Florida independent GM peer circle. Want me to drop by for a quick 10-minute coffee or text you your 1-page {area} parity sheet?
       </p>
 
       <div style="font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:13px;line-height:1.55;">
@@ -822,9 +824,10 @@ def render_step_email(step_num: int, hotel: dict, recipient_email: str) -> dict:
 
     text = (
         f"{proof_text}{hook}\n\n{basic}\n\n"
-        f"Watch our 10-second minimalist walkthrough & Miami hotelier guides: {BLOGS_VIDEO_LINK}\n"
-        f"Inspect {hotel_name}'s live zero-login demo: {demo_url}\n\n"
-        f"Starts at $0/mo Free Starter or $99/mo Core month-to-month. Worth a quick look?\n\n"
+        f"Take the 60-second Hotel OTA Leak Scorecard for {hotel_name}: {scorecard_url}\n"
+        f"Inspect {hotel_name}'s live zero-login demo: {demo_url}\n"
+        f"Watch our 10-second walkthrough: {BLOGS_VIDEO_LINK}\n\n"
+        f"I'm local in North Miami Beach (20 yrs hospitality). Starts at $0/mo Free Starter or $99/mo Core month-to-month—with done-with-you setup and our local independent GM peer group. Happy to drop by for a 10-min coffee or text your 1-page {area} rate sheet.\n\n"
         f"— Jasmel Acosta | HotelRateIntel ({PHYSICAL_ADDRESS}) | +1 (786) 970-8366\n"
         f"Unsubscribe in 1 click: {unsub_url} (or reply STOP to opt out)."
     )

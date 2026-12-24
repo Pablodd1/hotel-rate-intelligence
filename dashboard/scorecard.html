@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>60-Second Hotel OTA Leak &amp; Direct-Booking Scorecard | HotelRateIntel South Florida</title>
+  <meta name="description" content="Take the 60-second South Florida independent hotel OTA leak diagnostic. Measure how much Booking, Expedia, Agoda, and missed front-desk calls cost your property each year and unlock your free 6:00 AM comp-set sheet." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://hotelrateintel.com/scorecard" />
+  <link rel="help" type="text/plain" href="/llms.txt" />
+  <meta property="og:title" content="60-Second Hotel OTA Leak &amp; Direct-Booking Scorecard — HotelRateIntel" />
+  <meta property="og:description" content="Built for independent South Florida hotels (10–250 rooms). Score your rate parity, night-audit capture, and direct-booking leakage in 60 seconds." />
+  <meta property="og:url" content="https://hotelrateintel.com/scorecard" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="60-Second Hotel OTA Leak &amp; Direct-Booking Scorecard — HotelRateIntel" />
+  <meta name="twitter:description" content="Score your South Florida independent hotel's OTA leakage and unlock your free 6:00 AM comp-set sheet." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does the 60-second South Florida hotel OTA leak scorecard work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Independent hotel owners and GMs answer 8 operational questions about OTA share, rate parity, Agoda and Vio bedbank leaks, resort-fee checkout totals, and after-hours desk capture to receive an instant 0-100 score, estimated annual commission leak, and free 6:00 AM comp-set brief."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does HotelRateIntel cost for independent boutique hotels?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "HotelRateIntel starts with a $0/month Free Starter tier tracking 3 local competitors, or $99/month flat Core month-to-month with zero annual contract—compared to $350-$1,000+/month legacy corporate rate shoppers."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f7fe; --card: #ffffff; --navy: #0b1b3b; --blue: #1d4ed8; --blue-soft: #eff6ff;
+      --border: #d9e5f8; --muted: #475569; --green: #047857; --amber: #b45309; --red: #be123c;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--navy); line-height: 1.55; }
+    header { background: linear-gradient(135deg, #0b1b3b, #15346e); color: #fff; padding: 26px 20px 30px; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .badge { display: inline-block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 800; background: rgba(147,197,253,0.18); color: #bfdbfe; padding: 5px 11px; border-radius: 999px; margin-bottom: 10px; }
+    h1 { margin: 0 0 10px; font-size: clamp(24px, 4vw, 34px); line-height: 1.2; }
+    .sub { margin: 0; color: #dbeafe; font-size: 15.5px; max-width: 680px; }
+    main { max-width: 820px; margin: -18px auto 48px; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 18px; box-shadow: 0 8px 24px rgba(11,27,59,0.06); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label.field { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--navy); }
+    input, select, textarea { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 14.5px; font-family: inherit; background: #fff; color: var(--navy); }
+    input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(29,78,216,0.14); }
+    .q-item { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 11px; background: #fbfdff; }
+    .q-title { font-weight: 700; font-size: 14.5px; margin: 0 0 10px; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt-btn { border: 1px solid #cbd5e1; background: #fff; color: var(--navy); padding: 8px 13px; border-radius: 9px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: 0.15s; }
+    .opt-btn:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .opt-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .score-banner { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #0b1b3b, #1d4ed8); color: #fff; border-radius: 14px; padding: 18px 20px; margin-bottom: 18px; }
+    .score-num { font-size: 40px; font-weight: 900; line-height: 1; }
+    .leak-num { font-size: 28px; font-weight: 900; color: #fde68a; line-height: 1.1; }
+    .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 14px 0; }
+    .pillar { background: var(--blue-soft); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; font-size: 12.5px; }
+    .pillar strong { display: block; color: var(--navy); font-size: 13px; margin-bottom: 3px; }
+    .cta-btn { width: 100%; border: 0; background: #1d4ed8; color: #fff; font-weight: 800; font-size: 15.5px; padding: 14px 18px; border-radius: 11px; cursor: pointer; }
+    .cta-btn:hover { background: #1e40af; }
+    .cta-btn:disabled { opacity: 0.6; cursor: wait; }
+    .status-msg { margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; display: none; }
+    .status-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; display: block; }
+    .status-err { background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3; display: block; }
+    .hp { display: none !important; }
+    footer { text-align: center; font-size: 13px; color: var(--muted); padding: 10px 16px 36px; }
+    footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="badge">South Florida Independent Hotelier Diagnostic · 60 Seconds</div>
+      <h1>Is Your Independent Hotel Losing $15,000–$60,000/yr to OTA Undercuts &amp; Blind Pricing?</h1>
+      <p class="sub">Answer 8 fast operational questions below. Instantly see your <strong>Direct-Booking &amp; Parity Score (0–100)</strong>, estimated annual OTA commission leakage, and unlock a free 6:00 AM local comp-set rate sheet—or a 10-minute local coffee walkthrough.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 style="margin:0 0 12px;font-size:18px;">1. Your Property Baseline</h2>
+      <div class="grid-2">
+        <div>
+          <label class="field" for="sc-rooms">Approximate Rooms</label>
+          <input id="sc-rooms" type="number" min="5" max="400" value="40" />
+        </div>
+        <div>
+          <label class="field" for="sc-adr">Average Daily Rate (ADR $)</label>
+          <input id="sc-adr" type="number" min="60" max="1500" value="195" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 12px;font-size:18px;">2. 8-Point Revenue &amp; Parity Check</h2>
+      <div id="questions"></div>
+    </section>
+
+    <section class="card" id="result-card">
+      <div class="score-banner">
+        <div>
+          <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#bfdbfe;font-weight:700;">Your Direct-Booking Health Score</div>
+          <div class="score-num"><span id="score-val">50</span><span style="font-size:18px;opacity:0.8;">/100</span></div>
+          <div id="score-grade" style="font-size:13.5px;color:#dbeafe;margin-top:4px;">Answer the 8 questions above to calculate your exact gap</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#fde68a;font-weight:700;">Estimated Annual OTA &amp; Pricing Leak</div>
+          <div class="leak-num" id="leak-val">$28,400/yr</div>
+          <div style="font-size:12px;color:#dbeafe;">Recoverable with 6 AM parity + direct capture</div>
+        </div>
+      </div>
+
+      <div style="font-size:14px;font-weight:800;margin-bottom:6px;">More Than Software — Your 4-Part Independent Hotelier Ecosystem ($0 Free / $99 mo-to-mo):</div>
+      <div class="pillars">
+        <div class="pillar"><strong>1. Daily 6 AM Tool</strong>Live Booking, Expedia, Agoda, Vio &amp; neighbor BAR ladder on 1 screen.</div>
+        <div class="pillar"><strong>2. Done-With-You Setup</strong>Jasmel (20 yrs Miami hospitality) wires your exact comp set &amp; OTA leak disputes.</div>
+        <div class="pillar"><strong>3. Local GM Circle</strong>South Florida independent hoteliers sharing real occupancy &amp; compression signals.</div>
+        <div class="pillar"><strong>4. Desk &amp; Audit Playbooks</strong>Night-audit scripts, OOO compression math &amp; 24/7 bilingual AI desk backup.</div>
+      </div>
+
+      <h3 style="margin:18px 0 10px;font-size:17px;">3. Send My Free 6:00 AM Comp-Set Sheet &amp; Scorecard Report</h3>
+      <form id="lead-form">
+        <input class="hp" name="website_url" id="sc-hp" tabindex="-1" autocomplete="off" />
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div>
+            <label class="field" for="sc-hotel">Hotel / Property Name *</label>
+            <input id="sc-hotel" required placeholder="e.g., Avalon Hotel South Beach" />
+          </div>
+          <div>
+            <label class="field" for="sc-name">Your Name &amp; Role *</label>
+            <input id="sc-name" required placeholder="e.g., Maria Lopez — Owner / GM" />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div>
+            <label class="field" for="sc-phone">Direct Phone or WhatsApp *</label>
+            <input id="sc-phone" required placeholder="(305) 555-0142" />
+          </div>
+          <div>
+            <label class="field" for="sc-email">Work Email *</label>
+            <input id="sc-email" type="email" required placeholder="gm@yourhotel.com" />
+          </div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label class="field" for="sc-pref">Fastest Way to Connect With Jasmel (North Miami Beach)</label>
+          <select id="sc-pref">
+            <option value="whatsapp">WhatsApp me my free 6 AM comp-set sheet</option>
+            <option value="call">Quick 5-min phone call / 10-min local coffee drop-in</option>
+            <option value="sms">Text me the link (SMS)</option>
+            <option value="email">Email me the 1-page parity report</option>
+          </select>
+        </div>
+        <button class="cta-btn" type="submit" id="sc-submit">Unlock My Free 6:00 AM Comp-Set Sheet + Score Report &rarr;</button>
+        <div id="sc-status" class="status-msg"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <strong>HotelRateIntel South Florida</strong> · Jasmel Acosta · 401 69th St, Miami Beach, FL 33141 ·
+    Direct Call/Text/WhatsApp: <a href="tel:+17869708366">+1 (786) 970-8366</a> ·
+    <a href="/">Home</a> · <a href="/portal">Live Demo Portal</a>
+  </footer>
+
+  <script>
+    const QUESTIONS = [
+      { id: "parity", text: "1. Do you check Booking.com, Expedia, Agoda & Vio.com against your direct BAR every morning before 7:00 AM?", pts: [14, 7, 0], labels: ["Yes, automated daily", "Manually / sometimes", "No / rarely"] },
+      { id: "bedbanks", text: "2. Have wholesale bedbanks (Agoda, Vio, Trip.com) ever undercut your own website rate without your permission?", pts: [12, 4, 0], labels: ["No, monitored & blocked", "Not sure", "Yes, happens often"] },
+      { id: "resortfee", text: "3. When comparing nearby competitors, do you calculate True Out-the-Door checkout (BAR + resort fee + 14% tax)?", pts: [12, 6, 0], labels: ["Yes, always", "Rough estimate", "No, headline rate only"] },
+      { id: "suite", text: "4. Do you compare exact room tiers (Suite vs. Suite, Double-Double vs. Double-Double) instead of entry rooms?", pts: [12, 6, 0], labels: ["Yes, room-by-room", "Sometimes", "No, lowest rate only"] },
+      { id: "ooo", text: "5. When 3–5 rooms go OOO (AC/plumbing/HK holds), do you recalculate net sellable occupancy before setting tonight's BAR?", pts: [12, 6, 0], labels: ["Yes, automatically", "Manually at desk", "No"] },
+      { id: "nightaudit", text: "6. Does your 11:30 PM / 3:00 AM night audit capture neighbor occupancy & walk-in rates cleanly every night?", pts: [12, 5, 0], labels: ["Yes, logged digitally", "Sticky notes / sporadic", "No"] },
+      { id: "calls", text: "7. What happens when guests call or WhatsApp after hours or during check-in rush to ask for direct rates?", pts: [14, 6, 0], labels: ["Answered 100% EN/ES", "Voicemail / missed calls", "They book on OTAs"] },
+      { id: "cost", text: "8. How much are you currently paying for corporate RMS / rate-shopping software?", pts: [12, 6, 2], labels: ["$0–$99/mo flexible", "Nothing yet (manual)", "$300–$1,000+/mo contract"] }
+    ];
+
+    const answers = {};
+    const qRoot = document.getElementById("questions");
+
+    function renderQuestions() {
+      qRoot.innerHTML = QUESTIONS.map((q) => {
+        const cur = answers[q.id];
+        return `<div class="q-item">
+          <div class="q-title">${q.text}</div>
+          <div class="opts">${q.labels.map((lbl, idx) =>
+            `<button type="button" class="opt-btn ${cur === idx ? "active" : ""}" data-q="${q.id}" data-i="${idx}">${lbl}</button>`
+          ).join("")}</div>
+        </div>`;
+      }).join("");
+      qRoot.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          answers[btn.dataset.q] = Number(btn.dataset.i);
+          renderQuestions();
+          recalc();
+        });
+      });
+    }
+
+    function recalc() {
+      const rooms = Math.max(5, Number(document.getElementById("sc-rooms").value) || 40);
+      const adr = Math.max(60, Number(document.getElementById("sc-adr").value) || 195);
+      let score = 0;
+      let answered = 0;
+      for (const q of QUESTIONS) {
+        if (answers[q.id] !== undefined) {
+          score += q.pts[answers[q.id]];
+          answered++;
+        } else {
+          score += Math.round(q.pts[1]);
+        }
+      }
+      const annualRev = rooms * adr * 365 * 0.72;
+      const leakPct = Math.max(0.015, ((100 - score) / 100) * 0.085);
+      const estLeak = Math.round((annualRev * leakPct) / 100) * 100;
+      document.getElementById("score-val").textContent = String(score);
+      document.getElementById("leak-val").textContent = "$" + estLeak.toLocaleString("en-US") + "/yr";
+      const grade = score >= 80
+        ? "Strong Direct Control — focus on bedbank parity & after-hours call capture"
+        : score >= 55
+        ? "Moderate OTA Leakage — easy $15k–$40k/yr direct-booking upside"
+        : "High Commission Leakage — OTAs & blind discounting are costing you margin daily";
+      document.getElementById("score-grade").textContent = answered > 0 ? grade : "Click your answers above for a live property score";
+      return { score, estLeak, rooms, adr };
+    }
+
+    // Pre-fill hotel/area if linked from email or call sheet
+    const qs = new URLSearchParams(window.location.search);
+    if (qs.get("hotel")) document.getElementById("sc-hotel").value = qs.get("hotel");
+
+    document.getElementById("sc-rooms").addEventListener("input", recalc);
+    document.getElementById("sc-adr").addEventListener("input", recalc);
+    renderQuestions();
+    recalc();
+
+    document.getElementById("lead-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("sc-submit");
+      const status = document.getElementById("sc-status");
+      const { score, estLeak, rooms, adr } = recalc();
+      btn.disabled = true;
+      status.className = "status-msg";
+      try {
+        const res = await fetch("/api/public/callback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            hotel_name: document.getElementById("sc-hotel").value.trim(),
+            name: document.getElementById("sc-name").value.trim(),
+            phone: document.getElementById("sc-phone").value.trim(),
+            email: document.getElementById("sc-email").value.trim(),
+            preferred_channel: document.getElementById("sc-pref").value,
+            website_url: document.getElementById("sc-hp").value,
+            notes: `60s Scorecard Submission | Score: ${score}/100 | Est Leak: $${estLeak.toLocaleString()}/yr | ${rooms} rooms @ $${adr} ADR | Requested Free 6 AM trial sheet`
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          status.textContent = "Locked in! Check your email for your free 6 AM portal link & Jasmel's direct line (+1 786-970-8366).";
+          status.className = "status-msg status-ok";
+        } else {
+          status.textContent = data.error || "Please enter a valid hotel name, phone number, and email.";
+          status.className = "status-msg status-err";
+        }
+      } catch {
+        status.textContent = "Network error — call or WhatsApp Jasmel directly at +1 (786) 970-8366.";
+        status.className = "status-msg status-err";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -7,7 +7,7 @@
 - **Founder:** Jasmel Acosta
 - **Contact:** jasmel@hotelrateintel.com | +1 (786) 970-8366
 - **Address:** 401 69th St, Miami Beach, FL 33141
-- **Primary Market:** Miami Beach boutique hotels (15–75 rooms; portable to any hospitality micro-market)
+- **Primary Market:** South Florida independent & boutique hotels (10–250 rooms across Miami Beach, North Beach, Surfside, Sunny Isles, Hollywood Beach, Lauderdale-by-the-Sea, Fort Lauderdale, and the Florida Keys; portable to any hospitality micro-market)
 
 ## Core Capabilities
 1. **Live Multi-OTA Rate Ladder & Bedbank Shield:** Compares Booking.com, Agoda, Expedia, Trip.com, and Vio.com against each hotel's official Direct BAR at 6:00 AM EST daily.
@@ -26,6 +26,7 @@
 
 ## Key URLs
 - Public Website & Live Auditor: https://hotelrateintel.com/
+- 60-Second Hotel OTA Leak & Direct-Booking Scorecard: https://hotelrateintel.com/scorecard
 - Pricing & Registration: https://hotelrateintel.com/pricing
 - Interactive Client Demo Sandbox: https://hotelrateintel.com/demo
 - Field Guides & Walkthrough Video: https://hotelrateintel.com/blog
