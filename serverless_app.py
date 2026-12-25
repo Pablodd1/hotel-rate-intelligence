@@ -178,6 +178,25 @@ def _looks_gibberish_token(val):
     return transitions >= 5
 
 
+def _check_stopforumspam_email(email):
+    """Free zero-key reputation check via StopForumSpam API (fails open on timeout)."""
+    em = (email or "").strip().lower()
+    if not em or "@" not in em:
+        return False
+    try:
+        import urllib.request
+        from urllib.parse import quote
+        req = urllib.request.Request(
+            f"https://api.stopforumspam.org/api?email={quote(em)}&json",
+            headers={"User-Agent": "HotelRateIntel/1.0"},
+        )
+        with urllib.request.urlopen(req, timeout=3) as r:
+            ev = (json.loads(r.read().decode()).get("email") or {})
+            return int(ev.get("appears") or 0) > 0
+    except Exception:
+        return False
+
+
 def _vet_incoming_lead(*, hotel_name="", name="", phone="", email="", notes="", username="", honeypot=""):
     """Score every incoming lead/signup for fakeness/bot patterns and recommend exact action.
 
@@ -232,6 +251,15 @@ def _vet_incoming_lead(*, hotel_name="", name="", phone="", email="", notes="", 
         if domain in _GENERIC_FREE_EMAILS and not hn:
             score += 1
             flags.append("free_email_no_hotel")
+        if _check_stopforumspam_email(em):
+            score += 4
+            flags.append("stopforumspam_listed")
+        # 1-field trial boxes prefill "Avalon Hotel South Beach" — don't trust email-only with no phone as LIKELY_REAL
+        is_one_field_trial = "1-field" in nt.lower() or nm.lower() == "7-day free trial lead"
+        if is_one_field_trial and not ph:
+            if not any(h in domain for h in ("hotel", "inn", "resort", "suites", "beach", "miami", "hospitality")):
+                score += 1
+                flags.append("one_field_unverified_domain")
     elif not ph:
         score += 2
         flags.append("no_valid_contact")
