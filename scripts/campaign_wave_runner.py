@@ -22,11 +22,22 @@ sys.path.insert(0, str(REPO_ROOT))
 from hri import campaign_engine as ce  # noqa: E402
 from hri import config as cfgmod  # noqa: E402
 from hri import db as dbmod  # noqa: E402
+from hri import deliverability_guard as dg  # noqa: E402
 from hri.hotel_sites import verify_email_mx  # noqa: E402
 
 
-def run_wave(dry_run: bool = False, max_daily: int = 60) -> dict:
+def run_wave(dry_run: bool = False, max_daily: int = 20) -> dict:
     """Sync Resend bounces, check safety guard, and dispatch unlocked Steps 1..20 up to max_daily."""
+    hold_file = REPO_ROOT / "data" / "OUTREACH_HOLD.lock"
+    if hold_file.exists():
+        reason = hold_file.read_text(encoding="utf-8", errors="ignore").strip()
+        return {
+            "ok": False,
+            "halted_by_outreach_hold": True,
+            "hold_file": str(hold_file),
+            "hold_reason": reason,
+            "sent_total": 0,
+        }
     cfg = cfgmod.load()
     conn = dbmod.open_db(cfg["database"])
     try:
@@ -44,35 +55,42 @@ def run_wave(dry_run: bool = False, max_daily: int = 60) -> dict:
         if not dry_run and not rkey:
             return {"ok": False, "error": "RESEND_API_KEY missing"}
 
-        budget = min(max(1, int(max_daily)), 80)
+        budget = min(max(1, int(max_daily)), 30)  # Safe human-paced warm cap
         seen_hotels: set[int] = set()
+        sent_domains: set[str] = set()
         sent_by_step: dict[int, int] = {}
         preview_items: list[dict] = []
         total_sent = 0
         total_errors = 0
+        halted_mid_wave = False
 
         for step_num in range(1, len(ce.CAMPAIGN_20_STEPS) + 1):
-            if budget <= 0:
+            if budget <= 0 or halted_mid_wave:
                 break
             batch = ce.select_batch_recipients(conn, step_num=step_num, limit=budget)
             if not batch:
                 continue
             for item in batch:
-                if budget <= 0:
+                if budget <= 0 or halted_mid_wave:
                     break
                 hotel = item["hotel"]
                 hid = int(hotel["id"])
                 if hid in seen_hotels:
                     continue
                 em = item["email"]
+                dom = em.split("@", 1)[1].lower() if "@" in em else ""
+                if dom and dom not in ce._PUBLIC_WEBMAIL_DOMAINS and dom in sent_domains:
+                    continue
                 rendered = ce.render_step_email(step_num, hotel, em)
                 gate_ok, gate_reason = ce.pre_send_gate(rendered, em, step_num=step_num, conn=conn)
                 if not gate_ok:
                     preview_items.append({"step": step_num, "hotel": hotel["name"], "email": em, "status": f"gate_blocked:{gate_reason}"})
                     continue
                 seen_hotels.add(hid)
+                if dom and dom not in ce._PUBLIC_WEBMAIL_DOMAINS:
+                    sent_domains.add(dom)
                 if dry_run:
-                    preview_items.append({"step": step_num, "hotel": hotel["name"], "email": em, "status": "ready"})
+                    preview_items.append({"step": step_num, "hotel": hotel["name"], "email": em, "subject": rendered["subject"], "status": "ready"})
                     budget -= 1
                     continue
                 if not verify_email_mx(em):
@@ -91,11 +109,20 @@ def run_wave(dry_run: bool = False, max_daily: int = 60) -> dict:
                     sent_by_step[step_num] = sent_by_step.get(step_num, 0) + 1
                 else:
                     total_errors += 1
-                time.sleep(1.2)
+                # Mid-wave bounce check every 3 sends — halt immediately if any new bounce/complaint lands
+                if total_sent > 0 and total_sent % 3 == 0:
+                    mid_sync = ce.sync_resend_bounces(conn, cfg)
+                    mid_trip, _ = ce.check_bounce_kill_switch(conn)
+                    if mid_sync.get("bounces_processed", 0) > 0 or mid_trip:
+                        halted_mid_wave = True
+                        break
+                # Random human-like jitter (28–62s) instead of robotic 1.2s burst
+                dg.sleep_human_jitter(28.0, 62.0)
 
         summary = {
-            "ok": True,
+            "ok": not halted_mid_wave,
             "dry_run": dry_run,
+            "halted_mid_wave": halted_mid_wave,
             "sync_bounces_processed": sync_res.get("bounces_processed", 0),
             "sent_total": total_sent,
             "errors": total_errors,

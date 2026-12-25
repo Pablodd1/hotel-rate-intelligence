@@ -107,12 +107,13 @@ def build_comparative_outreach_email(pitch: dict, price_monthly: int = 99, varia
     comp_avg = ri.get("comp_avg")
     demo_url = f"https://hotelrateintel.com/portal?demo_hotel={hid}"
 
-    if ri.get("parity_status") == "UNDERCUT" and bar and ota_p:
+    if ri.get("parity_status") == "UNDERCUT" and bar and ota_p and (bar > 0 and ota_p > 0):
+        comp_part = f", while nearby comps average ${comp_avg}/nt" if (comp_avg and comp_avg > 0) else ""
         proof_line = (
             f"Live scan for {short_name} ({area}): {ota_n} is currently listing ${ota_p}/nt "
-            f"against your ${bar}/nt Direct BAR ({ri.get('undercut_pct', 0):+.1f}% leak), while nearby comps average ${comp_avg}/nt."
+            f"against your ${bar}/nt Direct BAR ({ri.get('undercut_pct', 0):+.1f}% leak){comp_part}."
         )
-    elif bar and comp_avg:
+    elif bar and comp_avg and bar > 0 and comp_avg > 0:
         proof_line = (
             f"Live scan for {short_name} ({area}): your Direct BAR is ${bar}/nt vs the local corridor average of ${comp_avg}/nt."
         )

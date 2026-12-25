@@ -33,12 +33,14 @@ import urllib.request
 
 from . import config as cfgmod
 from . import db as dbmod
+from . import deliverability_guard as dg
 from .hotel_sites import classify_department, scrape_hotel_contacts, verify_email_mx
 
 PHYSICAL_ADDRESS = "401 69th St, Miami Beach, FL 33141"
 _LEAD_PROOF_CACHE: dict[int, dict] | None = None
-_BANNED_PHRASES = ("act now", "click here now", "100% free guaranteed", "limited time only")
+_BANNED_PHRASES = dg.SPAM_PHRASES
 _UNRENDERED_TAG_RE = re.compile(r"\{(?:hotel_name|short_name|area|area_lower)\}")
+MIN_DOMAIN_SPACING_SEC = 72 * 3600  # Never hit two contacts on the same group domain within 72h
 
 VIDEO_POSTER_URL = "https://hotelrateintel.com/assets/hri_email_video_poster.jpg"
 BLOGS_VIDEO_LINK = "https://hotelrateintel.com/#blogs"
@@ -611,10 +613,11 @@ def _load_live_lead_proof(hotel_id: int) -> dict:
 
 
 def pre_send_gate(rendered: dict, to_email: str, step_num: int = 1, conn=None) -> tuple[bool, str]:
-    """Deterministic Sellbird-style pre-send quality, compliance, and deliverability gate."""
+    """Deterministic anti-spam, anti-bot-artifact, AI-slop, compliance & deliverability gate."""
     em = (to_email or "").strip().lower()
-    if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$", em):
-        return False, "invalid recipient email format"
+    syn_ok, syn_reason = dg.is_clean_deliverable_syntax(em)
+    if not syn_ok:
+        return False, syn_reason
     if is_noise_email(em):
         return False, "blocked non-Miami or noise email pattern"
     if conn is not None and dbmod.is_email_blocked(conn, em):
@@ -622,22 +625,22 @@ def pre_send_gate(rendered: dict, to_email: str, step_num: int = 1, conn=None) -
     subj = (rendered.get("subject") or "").strip()
     text = rendered.get("text") or ""
     body_html = rendered.get("html") or ""
-    if not subj or len(subj) > 120:
-        return False, "subject empty or exceeds 120 chars"
-    if step_num == 1 and re.match(r"^(re|fw|fwd)\s*:", subj.lower()):
-        return False, "fake Re:/Fw: thread impersonation blocked on Step 1"
-    for field_name, val in (("subject", subj), ("text", text), ("html", body_html)):
-        if _UNRENDERED_TAG_RE.search(val):
-            return False, f"unrendered placeholder in {field_name}"
-    if PHYSICAL_ADDRESS not in body_html or PHYSICAL_ADDRESS not in text:
+    if PHYSICAL_ADDRESS not in text or (body_html and PHYSICAL_ADDRESS not in body_html):
         return False, "CAN-SPAM physical address missing"
     headers = rendered.get("headers") or {}
     if "List-Unsubscribe" not in headers or "/api/public/unsubscribe" not in text:
         return False, "RFC-8058 unsubscribe link/header missing"
-    lowered_text = text.lower()
-    for phrase in _BANNED_PHRASES:
-        if phrase in lowered_text or phrase in subj.lower():
-            return False, f"banned spam phrase detected: {phrase}"
+    has_thread = bool(headers.get("In-Reply-To"))
+    is_html_promo = bool(body_html and ("<table" in body_html.lower() or "<img" in body_html.lower()))
+    issues = dg.humanize_check_text(
+        subj,
+        text,
+        is_cold_step1=(step_num == 1),
+        has_reply_thread=has_thread,
+        is_html_promo=is_html_promo,
+    )
+    if issues:
+        return False, f"deliverability_guard:{'; '.join(issues[:4])}"
     return True, "ok"
 
 
@@ -686,8 +689,8 @@ def erase_bounced_and_baseline(conn) -> dict:
     return {"suppressed_permanent_count": len(sup_rows), "erased_contacts": erased_contacts, "erased_campaign_sends": erased_sends, "baseline_ts": now}
 
 
-def check_bounce_kill_switch(conn, threshold: float = 0.03, min_sends: int = 20) -> tuple[bool, dict]:
-    """Halt sending automatically if post-cleanup hard-bounce rate exceeds 3% or complaints >= 2."""
+def check_bounce_kill_switch(conn, threshold: float = 0.03, min_sends: int = 10) -> tuple[bool, dict]:
+    """Halt sending automatically if complaints >= 1, hard bounces >= 2 post-cleanup, or rate > 3%."""
     base_row = conn.execute("SELECT MAX(received_at) m FROM email_events WHERE event_type='kill_switch_baseline'").fetchone()
     base_ts = float(base_row["m"] if (base_row and base_row["m"]) else 0.0)
     sent_row = conn.execute("SELECT COUNT(*) c FROM campaign_sends WHERE status='sent_live' AND sent_at > ?", (base_ts,)).fetchone()
@@ -699,7 +702,7 @@ def check_bounce_kill_switch(conn, threshold: float = 0.03, min_sends: int = 20)
     hist_bounces = int(conn.execute("SELECT COUNT(*) c FROM email_suppressions WHERE reason='hard_bounce'").fetchone()["c"])
     hist_erased = int(conn.execute("SELECT COUNT(*) c FROM campaign_sends WHERE status='bounced_erased'").fetchone()["c"])
     bounce_rate = round(bounces / sent_total, 4) if sent_total > 0 else 0.0
-    tripped = complaints >= 2 or (sent_total >= min_sends and bounce_rate > threshold)
+    tripped = complaints >= 1 or bounces >= 2 or (sent_total >= min_sends and bounce_rate > threshold)
     return tripped, {
         "sent_live": sent_total,
         "hard_bounces": bounces,
@@ -713,19 +716,27 @@ def check_bounce_kill_switch(conn, threshold: float = 0.03, min_sends: int = 20)
     }
 
 
+def _has_real_price_signal(proof_line: str) -> bool:
+    """Reject placeholder/scraper artifacts like '$0/nt' or '$0 ' from ever entering outbound emails."""
+    p = (proof_line or "").strip()
+    if not p:
+        return False
+    if re.search(r"\$0(?:\.00)?(?:\s*/|\b)", p):
+        return False
+    if re.search(r"\b(?:undefined|nan|null)\b", p, re.I):
+        return False
+    return True
+
+
 def render_step_email(step_num: int, hotel: dict, recipient_email: str) -> dict:
     tpl = next((s for s in CAMPAIGN_20_STEPS if s["step"] == step_num), CAMPAIGN_20_STEPS[0])
-    hotel_name = hotel["name"]
-    clean_base = hotel_name.split(",")[0].split("(")[0].split("/")[0].replace("Hotel ", "").strip()
-    words = clean_base.split()
-    short_name = " ".join(words[:3]) if len(words) > 3 else clean_base
-    if not short_name:
-        short_name = hotel_name
-    area = hotel.get("area") or "Miami Beach"
+    hotel_name = (hotel.get("name") or "your property").strip()
+    short_name = dg.clean_subject_phrase(hotel_name, max_words=3)
+    area = (hotel.get("area") or "Miami Beach").strip()
     area_lower = area.lower().split("(")[0].strip()
     fmt = {
         "hotel_name": hotel_name,
-        "short_name": short_name.lower(),
+        "short_name": short_name,
         "area": area,
         "area_lower": area_lower,
     }
@@ -733,105 +744,80 @@ def render_step_email(step_num: int, hotel: dict, recipient_email: str) -> dict:
     hook = tpl["hook"].format(**fmt)
     basic = tpl["basic"].format(**fmt)
     lead_proof = _load_live_lead_proof(hotel.get("id") or 0)
-    proof_line = (lead_proof.get("proof_line") or "").strip()
+    raw_proof = (lead_proof.get("proof_line") or "").strip()
+    proof_line = raw_proof if _has_real_price_signal(raw_proof) else ""
     upside = int(lead_proof.get("est_annual_upside") or 0)
     person_raw = (lead_proof.get("person_name") or "").strip()
     greeting_name = person_raw.split("/")[0].split("&")[0].strip().split()[0] if person_raw and "Reservations" not in person_raw else ""
+    greeting = f"Hi {greeting_name}," if greeting_name else "Hi there,"
+    scorecard_url = f"{SCORECARD_BASE_URL}?hotel={urllib.parse.quote(hotel_name)}&area={urllib.parse.quote(area)}"
+    demo_url = f"https://hotelrateintel.com/portal?demo_hotel={hotel['id']}"
+    unsub_url = make_unsub_url(recipient_email)
+
+    # Cold Step 1 = plain-text 1:1 human note (no heavy HTML tables, no external image posters,
+    # no spammy buttons, <= 2 links, zero em-dash overuse) -> Primary Inbox & anti-bot safe.
+    if step_num == 1:
+        proof_sentence = ""
+        if proof_line:
+            upside_part = f" (est. +${upside:,}/yr direct recovery)" if upside >= 5000 else ""
+            proof_sentence = f"Quick local note on {hotel_name}: {proof_line}{upside_part}.\n\n"
+        text = (
+            f"{greeting}\n\n"
+            f"{proof_sentence}"
+            f"I run HotelRateIntel here in North Miami Beach after 20 years in luxury hospitality. "
+            f"Each morning at 6:00 AM our tool compares Booking.com, Expedia, Agoda, Vio, and nearby {area} hotels against your direct site so you spot undercuts before losing direct bookings.\n\n"
+            f"If you want a quick check for {hotel_name}, here is our 60-second OTA Leak Scorecard:\n"
+            f"{scorecard_url}\n\n"
+            f"Happy to drop off a 1-page {area} rate sheet or stop by for a 10-minute coffee. No contract or setup hassle.\n\n"
+            f"Jasmel Acosta\n"
+            f"HotelRateIntel | {PHYSICAL_ADDRESS}\n"
+            f"+1 (786) 970-8366\n"
+            f"Opt out anytime: {unsub_url} (or reply STOP)."
+        )
+        return {
+            "step": step_num,
+            "subject": subject,
+            "html": "",  # Plain-text only on cold Step 1 (best Primary Inbox delivery)
+            "text": text,
+            "headers": {
+                "List-Unsubscribe": f"<{unsub_url}>",
+                "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+            },
+            "unsub_url": unsub_url,
+        }
+
+    # Steps 2+: calm, lightweight single-column HTML (no comparison tables or promo image posters)
     proof_text = ""
     proof_html = ""
     if proof_line:
-        upside_part = f" (Est. +${upside:,}/yr direct recovery)" if upside > 0 else ""
-        hi_prefix = f"Hi {greeting_name} — " if greeting_name else ""
-        proof_text = f"{hi_prefix}{hotel_name} update: {proof_line}{upside_part}.\n\n"
-        proof_html = (
-            f"<div style=\"background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #d97706;"
-            f"border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.5;color:#78350f;margin:0 0 14px;font-weight:700;\">"
-            f"{html_lib.escape(hi_prefix)}{html_lib.escape(hotel_name)}: {html_lib.escape(proof_line)}{html_lib.escape(upside_part)}"
-            f"</div>"
-        )
-    demo_url = f"https://hotelrateintel.com/portal?demo_hotel={hotel['id']}"
-    scorecard_url = f"{SCORECARD_BASE_URL}?hotel={urllib.parse.quote(hotel_name)}&area={urllib.parse.quote(area)}"
-    unsub_url = make_unsub_url(recipient_email)
+        upside_part = f" (est. +${upside:,}/yr direct recovery)" if upside >= 5000 else ""
+        proof_text = f"Note on {hotel_name}: {proof_line}{upside_part}.\n\n"
+        proof_html = f"<p style='margin:0 0 12px;color:#1e293b;'>{html_lib.escape(hotel_name)}: {html_lib.escape(proof_line)}{html_lib.escape(upside_part)}.</p>"
 
-    tr_html = "".join(
-        f"<tr>"
-        f"<td style='padding:9px 11px;border-bottom:1px solid #e2e8f0;font-size:13px;color:#0b1b3b;font-weight:700;'>{r[0].format(**fmt)}</td>"
-        f"<td style='padding:9px 11px;border-bottom:1px solid #e2e8f0;font-size:13px;color:#1d4ed8;font-weight:800;background:#eff6ff;'>{r[1].format(**fmt)}</td>"
-        f"<td style='padding:9px 11px;border-bottom:1px solid #e2e8f0;font-size:13px;color:#475569;'>{r[2].format(**fmt)}</td>"
-        f"</tr>"
-        for r in tpl["rows"]
+    clean_hook = hook.replace(" — ", ", ")
+    clean_basic = basic.replace(" — ", ", ")
+    html = (
+        f"<!doctype html><html><body style=\"margin:0;padding:14px;background:#ffffff;color:#111827;"
+        f"font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;line-height:1.58;\">"
+        f"<div style=\"max-width:560px;\">"
+        f"<p style=\"margin:0 0 12px;\">{html_lib.escape(greeting)}</p>"
+        f"{proof_html}"
+        f"<p style=\"margin:0 0 12px;\">{html_lib.escape(clean_hook)}</p>"
+        f"<p style=\"margin:0 0 12px;\">{html_lib.escape(clean_basic)}</p>"
+        f"<p style=\"margin:0 0 14px;\">Check your 60-second scorecard: <a href=\"{scorecard_url}\" style=\"color:#1d4ed8;\">{SCORECARD_BASE_URL}</a></p>"
+        f"<p style=\"margin:0 0 14px;\">Local in North Miami Beach (20 yrs hospitality). Happy to text a 1-page {html_lib.escape(area)} rate sheet or meet for a 10-minute coffee.</p>"
+        f"<p style=\"margin:0;font-size:13px;color:#475569;\">Jasmel Acosta<br/>HotelRateIntel | {PHYSICAL_ADDRESS}<br/>+1 (786) 970-8366<br/>"
+        f"<a href=\"{unsub_url}\" style=\"color:#64748b;\">Unsubscribe</a> or reply STOP.</p>"
+        f"</div></body></html>"
     )
-
-    html = f"""<!doctype html>
-<html>
-<body style="margin:0;padding:20px;background:#f2f6fd;font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',Roboto,sans-serif;color:#0b1b3b;">
-  <div style="max-width:630px;margin:0 auto;background:#ffffff;border:1px solid #dce7f8;border-radius:18px;overflow:hidden;">
-    <div style="background:#0d255b;padding:13px 22px;color:#ffffff;">
-      <div style="font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;font-weight:800;color:#93c5fd;">
-        HOTELRATEINTEL MIAMI · MADE BY HOTELIERS (20 YRS LUXURY SERVICE)
-      </div>
-    </div>
-    <div style="padding:24px;">
-      {proof_html}
-      <p style="font-size:15px;line-height:1.65;color:#0b1b3b;font-weight:700;margin:0 0 14px;">{hook}</p>
-      <div style="background:#f5f9ff;border:1px solid #dce7f8;border-left:4px solid #2563eb;border-radius:10px;padding:13px 15px;font-size:13.5px;line-height:1.6;color:#1e293b;margin:0 0 18px;">
-        {basic}
-      </div>
-
-      <div style="margin:0 0 18px;text-align:center;">
-        <a href="{BLOGS_VIDEO_LINK}" style="display:block;text-decoration:none;border:1px solid #dce7f8;border-radius:14px;overflow:hidden;">
-          <img src="{VIDEO_POSTER_URL}" alt="Watch 10-Second HotelRateIntel Miami Walkthrough" width="580" style="display:block;width:100%;max-width:580px;height:auto;border:0;" />
-        </a>
-        <div style="font-size:11.5px;color:#475b80;margin-top:6px;">
-          <a href="{BLOGS_VIDEO_LINK}" style="color:#1d4ed8;font-weight:700;text-decoration:none;">▶ Watch 10-Second Walkthrough &amp; Read Miami Hotelier Guides on hotelrateintel.com/#blogs &rarr;</a>
-        </div>
-      </div>
-
-      <div style="font-size:13px;font-weight:800;color:#0b1b3b;margin:0 0 8px;">{tpl['table_title'].format(**fmt)}</div>
-      <table style="width:100%;border-collapse:collapse;border:1px solid #dce7f8;border-radius:10px;overflow:hidden;margin:0 0 18px;">
-        <thead>
-          <tr style="background:#f5f9ff;text-align:left;">
-            <th style="padding:8px 11px;font-size:11px;text-transform:uppercase;color:#475b80;border-bottom:1px solid #dce7f8;">Hospitality Need</th>
-            <th style="padding:8px 11px;font-size:11px;text-transform:uppercase;color:#1d4ed8;border-bottom:1px solid #dce7f8;background:#eff6ff;">HotelRateIntel (Miami)</th>
-            <th style="padding:8px 11px;font-size:11px;text-transform:uppercase;color:#475b80;border-bottom:1px solid #dce7f8;">Others / Manual</th>
-          </tr>
-        </thead>
-        <tbody>{tr_html}</tbody>
-      </table>
-
-      <div style="margin:18px 0;">
-        <a href="{scorecard_url}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;padding:11px 18px;border-radius:10px;font-size:13px;font-weight:800;margin-right:8px;margin-bottom:8px;">
-          Take 60-Sec OTA Leak Scorecard &rarr;
-        </a>
-        <a href="{demo_url}" style="display:inline-block;background:#f2f6fd;color:#0b1b3b;border:1px solid #dce7f8;text-decoration:none;padding:10px 16px;border-radius:10px;font-size:12.5px;font-weight:700;margin-bottom:8px;">
-          Open {short_name.title()} Live Demo
-        </a>
-      </div>
-
-      <p style="font-size:13px;line-height:1.6;color:#334155;margin:0 0 16px;">
-        I’m local in North Miami Beach (20 yrs hospitality). Starts at <strong>$0/mo Free Starter</strong> (3 local comps) or <strong>$99/mo Core</strong> month-to-month—with done-with-you setup and our local South Florida independent GM peer circle. Want me to drop by for a quick 10-minute coffee or text you your 1-page {area} parity sheet?
-      </p>
-
-      <div style="font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:13px;line-height:1.55;">
-        <strong style="color:#0b1b3b;">Jasmel Acosta</strong> · Founder, HotelRateIntel · {PHYSICAL_ADDRESS}<br/>
-        Call / Text / WhatsApp: <a href="tel:+17869708366" style="color:#1d4ed8;text-decoration:none;font-weight:700;">+1 (786) 970-8366</a> · <a href="{BLOGS_VIDEO_LINK}" style="color:#1d4ed8;text-decoration:none;">hotelrateintel.com/#blogs</a><br/>
-        <span style="font-size:11px;">Prefer not to hear from us? <a href="{unsub_url}" style="color:#64748b;text-decoration:underline;">1-Click Unsubscribe</a> or reply STOP.</span>
-      </div>
-    </div>
-  </div>
-</body>
-</html>"""
-
     text = (
-        f"{proof_text}{hook}\n\n{basic}\n\n"
-        f"Take the 60-second Hotel OTA Leak Scorecard for {hotel_name}: {scorecard_url}\n"
-        f"Inspect {hotel_name}'s live zero-login demo: {demo_url}\n"
-        f"Watch our 10-second walkthrough: {BLOGS_VIDEO_LINK}\n\n"
-        f"I'm local in North Miami Beach (20 yrs hospitality). Starts at $0/mo Free Starter or $99/mo Core month-to-month—with done-with-you setup and our local independent GM peer group. Happy to drop by for a 10-min coffee or text your 1-page {area} rate sheet.\n\n"
-        f"— Jasmel Acosta | HotelRateIntel ({PHYSICAL_ADDRESS}) | +1 (786) 970-8366\n"
-        f"Unsubscribe in 1 click: {unsub_url} (or reply STOP to opt out)."
+        f"{greeting}\n\n{proof_text}{clean_hook}\n\n{clean_basic}\n\n"
+        f"60-second OTA Leak Scorecard: {scorecard_url}\n"
+        f"Live view for {hotel_name}: {demo_url}\n\n"
+        f"Local in North Miami Beach (20 yrs hospitality). Happy to text a 1-page {area} rate sheet or stop by for a 10-min coffee.\n\n"
+        f"Jasmel Acosta\nHotelRateIntel | {PHYSICAL_ADDRESS}\n+1 (786) 970-8366\n"
+        f"Opt out anytime: {unsub_url} (or reply STOP)."
     )
-
     return {
         "step": step_num,
         "subject": subject,
@@ -874,9 +860,23 @@ def select_batch_recipients(conn, step_num: int, limit: int = 15, include_second
             em = (c["value"] or "").strip().lower()
             if em in seen_emails:
                 continue
+            syn_ok, _ = dg.is_clean_deliverable_syntax(em)
+            if not syn_ok:
+                continue
             sup, _ = is_suppressed(conn, em)
             if sup:
                 continue
+            dom = em.split("@", 1)[1]
+            # Per-domain cooldown: never hit two hotels sharing a corporate/group domain within 72h
+            if dom not in _PUBLIC_WEBMAIL_DOMAINS:
+                last_dom = conn.execute(
+                    "SELECT MAX(sent_at) m FROM campaign_sends WHERE lower(email) LIKE ? AND status='sent_live'",
+                    (f"%@{dom}",),
+                ).fetchone()
+                if last_dom and last_dom["m"] and (now - float(last_dom["m"])) < MIN_DOMAIN_SPACING_SEC:
+                    continue
+                if any(e.endswith(f"@{dom}") for e in seen_emails):
+                    continue
             # Check if this step was already sent cleanly to this email
             if conn.execute("SELECT 1 FROM campaign_sends WHERE email=? AND step_number=? AND status='sent_live'", (em, step_num)).fetchone():
                 continue
@@ -894,16 +894,31 @@ def select_batch_recipients(conn, step_num: int, limit: int = 15, include_second
     return picked
 
 
+def is_outreach_hold_active() -> tuple[bool, str]:
+    hold_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "OUTREACH_HOLD.lock")
+    if os.path.exists(hold_path):
+        try:
+            with open(hold_path, encoding="utf-8", errors="ignore") as f:
+                return True, f.read().strip() or "OUTREACH_HOLD.lock present"
+        except Exception:
+            return True, "OUTREACH_HOLD.lock present"
+    return False, ""
+
+
 def send_via_resend(rkey: str, to_email: str, rendered: dict, from_email: str = FROM_EMAIL) -> tuple[bool, str, str]:
+    held, hold_reason = is_outreach_hold_active()
+    if held:
+        return False, "", f"BLOCKED_BY_OUTREACH_HOLD: {hold_reason[:160]}"
     payload = {
         "from": from_email or FROM_EMAIL,
         "to": [to_email],
         "reply_to": [REPLY_TO],
         "subject": rendered["subject"],
         "text": rendered["text"],
-        "html": rendered["html"],
         "headers": rendered["headers"],
     }
+    if rendered.get("html"):
+        payload["html"] = rendered["html"]
     req = urllib.request.Request(
         "https://api.resend.com/emails",
         data=json.dumps(payload).encode("utf-8"),
