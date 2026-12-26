@@ -627,6 +627,68 @@ def list_accounts_with_usage(limit: int = 100) -> List[Dict[str, Any]]:
         conn.close()
 
 
+def get_demo_usage_summary() -> Dict[str, Any]:
+    """Summarize anonymous free demo portal usage and recent visits from hri_usage_events."""
+    if not ensure_schema():
+        return {"total_views": 0, "views_24h": 0, "views_7d": 0, "by_hotel": [], "recent": []}
+    now = int(time.time())
+    conn = _connect()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT COUNT(*) AS total_views,
+                       SUM(CASE WHEN created_at >= %s THEN 1 ELSE 0 END) AS views_24h,
+                       SUM(CASE WHEN created_at >= %s THEN 1 ELSE 0 END) AS views_7d
+                FROM hri_usage_events
+                WHERE event_type = 'demo_portal_view'
+                """,
+                (now - 86400, now - 7 * 86400),
+            )
+            agg = cur.fetchone() or {}
+            cur.execute(
+                """
+                SELECT meta_json, created_at
+                FROM hri_usage_events
+                WHERE event_type = 'demo_portal_view'
+                ORDER BY created_at DESC
+                LIMIT 100
+                """
+            )
+            rows = cur.fetchall() or []
+            by_hotel: Dict[str, int] = {}
+            recent = []
+            for r in rows:
+                try:
+                    meta = json.loads(r.get("meta_json") or "{}")
+                except Exception:
+                    meta = {}
+                key = str(meta.get("hotel_name") or f"Hotel #{meta.get('hotel_id') or '?'}")
+                by_hotel[key] = by_hotel.get(key, 0) + 1
+                if len(recent) < 15:
+                    recent.append({
+                        "hotel_id": meta.get("hotel_id"),
+                        "hotel_name": key,
+                        "tier": meta.get("tier") or "pro_199",
+                        "created_at": int(r["created_at"]) if r.get("created_at") else 0,
+                    })
+            top_hotels = sorted(
+                [{"hotel_name": k, "views": v} for k, v in by_hotel.items()],
+                key=lambda x: -x["views"],
+            )[:10]
+            return {
+                "total_views": int(agg.get("total_views") or 0),
+                "views_24h": int(agg.get("views_24h") or 0),
+                "views_7d": int(agg.get("views_7d") or 0),
+                "by_hotel": top_hotels,
+                "recent": recent,
+            }
+    except Exception:
+        return {"total_views": 0, "views_24h": 0, "views_7d": 0, "by_hotel": [], "recent": []}
+    finally:
+        conn.close()
+
+
 def delete_test_email_optout(email: str) -> bool:
     """Delete ONLY synthetic @example.com smoke-test opt-out rows; real opt-outs are immutable."""
     em = (email or "").strip().lower()

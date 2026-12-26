@@ -95,7 +95,9 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
   const [schedContact, setSchedContact] = useState('')
   const [schedSending, setSchedSending] = useState(false)
   const [schedConfirmed, setSchedConfirmed] = useState('')
+  const [trialHotel, setTrialHotel] = useState('')
   const [trialContact, setTrialContact] = useState('')
+  const [trialWebsite, setTrialWebsite] = useState('')
   const [trialSending, setTrialSending] = useState(false)
   const [trialConfirmed, setTrialConfirmed] = useState('')
   const [videoTab, setVideoTab] = useState<'en_reel' | 'es_reel' | 'walkthrough'>('en_reel')
@@ -149,7 +151,16 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
 
   const handleQuickTrialSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    const hInput = trialHotel.trim()
     const val = trialContact.trim()
+    if (!hInput || hInput.length < 3) {
+      pushToast({
+        tone: 'warning',
+        title: 'Enter Your Hotel Name',
+        detail: 'Add your property name so we prepare the right 6 AM comp-set sheet.',
+      })
+      return
+    }
     if (!val || (!val.includes('@') && val.replace(/\D/g, '').length < 7)) {
       pushToast({
         tone: 'warning',
@@ -159,7 +170,7 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
       return
     }
     const isEmail = val.includes('@')
-    const hName = auditResult?.form_autofill?.hotel_name || 'Your Miami Hotel'
+    const hName = hInput
     const hId = Number(auditResult?.hotel_id || selectedSampleId || 23)
     setTrialSending(true)
     setTrialConfirmed('')
@@ -172,6 +183,7 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
           hotel_name: hName,
           email: isEmail ? val : '',
           phone: isEmail ? '' : val,
+          website_url: trialWebsite,
           preferred_channel: isEmail ? 'email' : 'whatsapp',
           notes: `1-Field 7-Day Free 6 AM Sheet Trial from / (${auditResult?.decision_assistant?.verdict || 'OTA Parity Check'})`,
           hotel_id: hId,
@@ -187,7 +199,9 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
       }
       const msg = d?.message || `Active! Tomorrow's 6:00 AM rate sheet for ${hName} will be sent to ${val}.`
       setTrialConfirmed(msg)
+      setTrialHotel('')
       setTrialContact('')
+      setTrialWebsite('')
       pushToast({ tone: 'success', title: '7-Day Free Trial Activated', detail: msg })
     } catch {
       const fallbackMsg = `Trial queued for ${val} (${hName}). Direct Miami desk: +1 (786) 970-8366.`
@@ -217,17 +231,41 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
           </div>
         </div>
       )}
-      <div className={darkSurface ? 'flex flex-col sm:flex-row gap-1.5' : 'flex flex-col sm:flex-row gap-2 flex-1 max-w-xl'}>
+      <div className={darkSurface ? 'flex flex-col sm:flex-row gap-1.5 relative' : 'flex flex-col sm:flex-row gap-2 flex-1 max-w-2xl relative'}>
+        <input
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          value={trialWebsite}
+          onChange={(e) => setTrialWebsite(e.target.value)}
+          className="absolute -left-[9999px] w-px h-px opacity-0 pointer-events-none"
+          name="website_url"
+        />
+        <input
+          type="text"
+          value={trialHotel}
+          onChange={(e) => setTrialHotel(e.target.value)}
+          placeholder="Your hotel name"
+          aria-label="Hotel name for 7-day free trial"
+          required
+          className={
+            darkSurface
+              ? 'sm:w-[170px] px-3 py-1.5 rounded-lg bg-white/95 text-[#0B1B3B] placeholder:text-slate-500 text-xs font-semibold outline-none'
+              : 'sm:w-[190px] px-3.5 py-2 rounded-xl border border-[#CBD5E1] bg-white/90 text-[#0B1B3B] text-xs font-semibold outline-none focus:border-blue-600'
+          }
+        />
         <input
           type="text"
           value={trialContact}
           onChange={(e) => setTrialContact(e.target.value)}
           placeholder="Work email or WhatsApp (e.g. gm@hotel.com)"
           aria-label="Work email or WhatsApp for 7-day free trial"
+          required
           className={
             darkSurface
               ? 'flex-1 min-w-[180px] px-3 py-1.5 rounded-lg bg-white/95 text-[#0B1B3B] placeholder:text-slate-500 text-xs font-semibold outline-none'
-              : 'flex-1 min-w-[210px] px-3.5 py-2 rounded-xl border border-[#CBD5E1] bg-white text-[#0B1B3B] text-xs font-semibold outline-none focus:border-blue-600'
+              : 'flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-[#CBD5E1] bg-white/90 text-[#0B1B3B] text-xs font-semibold outline-none focus:border-blue-600'
           }
         />
         <button

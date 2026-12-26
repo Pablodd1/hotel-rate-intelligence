@@ -827,6 +827,13 @@ def app(environ, start_response):
         from hri.tenant_engine import TIER_CATALOG, TIER_BY_ID
         from hri.call_assistant import COURTESY_CALL_TEMPLATES
         ptier = (params.get("preview_tier") or ["pro_199"])[0]
+        if not db_acc and cloud_store.is_db_configured():
+            cloud_store.record_usage_event(
+                account_id=None,
+                event_type="demo_portal_view",
+                path="/api/client/portal",
+                meta={"hotel_id": hid, "hotel_name": primary.get("name") or f"Hotel #{hid}", "tier": ptier},
+            )
         tier_meta = TIER_BY_ID.get(ptier, TIER_CATALOG[2])
         comp = comp[: 1 + int(tier_meta.get("max_competitors") or 8)]
         my_bar = float(primary.get("price") or 220)
@@ -1032,12 +1039,14 @@ def app(environ, start_response):
         from hri.tenant_engine import TIER_CATALOG, COMPETITOR_COMPARISON_MATRIX
         from hri import cloud_store
         live_accounts = cloud_store.list_accounts_with_usage(limit=100) if cloud_store.is_db_configured() else []
+        demo_usage = cloud_store.get_demo_usage_summary() if cloud_store.is_db_configured() else {"total_views": 0, "views_24h": 0, "views_7d": 0, "by_hotel": [], "recent": []}
         return _reply(start_response, "200 OK", json.dumps({
             "ok": True,
             "owner": "Jasmel Acosta",
             "tiers": TIER_CATALOG,
             "comparison_matrix": COMPETITOR_COMPARISON_MATRIX,
             "accounts": live_accounts,
+            "demo_usage": demo_usage,
             "campaigns": [],
             "campaign_counts": {"total": 0, "pending_approval": 0, "approved_or_dispatched": 0},
             "leads_bundle": leads_b,
