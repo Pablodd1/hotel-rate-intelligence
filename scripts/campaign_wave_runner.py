@@ -41,7 +41,15 @@ def run_wave(dry_run: bool = False, max_daily: int = 20) -> dict:
     cfg = cfgmod.load()
     conn = dbmod.open_db(cfg["database"])
     try:
+        already_suppressed = {
+            str(r[0]).lower()
+            for r in conn.execute("SELECT email FROM email_suppressions").fetchall()
+        }
         sync_res = ce.sync_resend_bounces(conn, cfg)
+        for d in (sync_res.get("details") or []):
+            em_s = str(d.get("suppressed") or "").lower()
+            if em_s:
+                already_suppressed.add(em_s)
         tripped, ks = ce.check_bounce_kill_switch(conn)
         if tripped and not dry_run:
             ce._notify_telegram_summary(
@@ -109,11 +117,15 @@ def run_wave(dry_run: bool = False, max_daily: int = 20) -> dict:
                     sent_by_step[step_num] = sent_by_step.get(step_num, 0) + 1
                 else:
                     total_errors += 1
-                # Mid-wave bounce check every 3 sends — halt immediately if any new bounce/complaint lands
+                # Mid-wave bounce check every 3 sends — halt immediately ONLY if a NEW bounce/complaint lands
                 if total_sent > 0 and total_sent % 3 == 0:
                     mid_sync = ce.sync_resend_bounces(conn, cfg)
+                    mid_new_bounces = [
+                        d for d in (mid_sync.get("details") or [])
+                        if str(d.get("suppressed") or "").lower() not in already_suppressed
+                    ]
                     mid_trip, _ = ce.check_bounce_kill_switch(conn)
-                    if mid_sync.get("bounces_processed", 0) > 0 or mid_trip:
+                    if mid_new_bounces or mid_trip:
                         halted_mid_wave = True
                         break
                 # Random human-like jitter (28–62s) instead of robotic 1.2s burst
