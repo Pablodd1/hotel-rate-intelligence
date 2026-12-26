@@ -23,3 +23,28 @@
 3. **Secondary Cold Outreach Domain (Namecheap -> Resend):** Register a lookalike outreach domain (e.g., `tryhotelrateintel.com`) at `https://www.namecheap.com/domains/registration/` and verify it at `https://resend.com/domains` before high-volume cold blasts.
 4. **Dedicated Social Profiles + Google Business Review URL:** Create HotelRateIntel LinkedIn Page & Instagram handle, connect to Buffer (`https://publish.buffer.com/`) to schedule the 3 staged Ideas, and share the Google Business Profile Review link (`https://business.google.com/`).
 5. **Optional Automated SMS/Voice:** Add `TELNYX_API_KEY` or `TWILIO_*` + `VAPI_API_KEY` (`https://console.twilio.com/` / `https://dashboard.vapi.ai/`) if scaling automated SMS/voice beyond `mailto:`/`wa.me`.
+
+
+---
+
+## 4. Coordinated Portfolio Sync (`2026-12-26T20:59Z`) — Do Not Duplicate Work
+
+> **Single Source of Truth for Agents / Chats / Codex / MUSE:** Read this before modifying HRI schedules, hold locks, or suppressions.
+
+- **Live Site & Health (Dec 26):** `hotelrateintel.com/`, `/scorecard`, and `/api/health` all `200 OK`; SPF (`_spf.forge.rmta.net`) & DMARC (`p=none -> jasmelacosta@gmail.com`) live.
+- **Resend Account 2 Health (Live Dec 26):** `97/100` delivered, **`3` bounced (`3.0%`)**, `0` complaints. Latest send: `2026-12-26 20:26:26Z`.
+- **Suppression Verification (Cloud Postgres + Local `hri.db`):**
+  - All 3 Dec 24 permanent bounces are **`hard_bounce` suppressed** in **both** Cloud Postgres (`hri_email_optouts`, pushed & read back live) and local `data/hri.db` (`39` total suppressions / `39` `do_not_contact`):
+    - `info@balfourhotel.com` (`01a2aa3f-9b56-795c-b00a-e243d79a354e`)
+    - `bayside@islanderfloridakeys.com` (`01a2aa3f-d17f-7092-89a6-16213d9859c2`)
+    - `contactus@royalbeachpalace.com` (`01a2aa40-00fc-7540-b49a-161e2e018d52` — flipped from `delivery_delayed` to `bounced` Dec 25 `12:50Z`, pushed to Cloud Postgres Dec 25)
+- **Current Automation & Hold State (Updated Dec 26 from HRI chat — live verified):**
+  - `data/OUTREACH_HOLD.lock` = **ABSENT** (removed Dec 26 in HRI session after commits `9ef3890` StopForumSpam + `4edafde` mid-wave bounce fix).
+  - `\HotelRateIntel_Campaign_Wave` = **`Ready`** (next run: **`12/27/2026 8:30:00 AM`**).
+  - `\HotelRateIntel_Overnight_Calls_1130PM` & `\HotelRateIntel_Overnight_Retry_300AM` = **`Disabled`** (owner directive: *"No more calls. Cont email."*).
+  - Daily read-only monitoring also runs via `\Portfolio_4Brand_Monitor` (`8:00 AM ET`, hosted in `ai-dynamics-v2-gitrepo/scripts/portfolio-monitor.py`).
+- **Cross-Brand Lanes:** Hotels/resorts/inns belong exclusively to **HotelRateIntel** (`3` legacy hotel rows were removed from **AI Dynamics** sequence state Dec 25 so AIDP never double-emails them).
+- **Pending for HotelRateIntel:**
+  1. Monitor **`12/27 8:30 AM`** wave closely — rolling-100 bounce rate is right at `3.0%` (`97/100`), so watch for `0` new bounces.
+  2. Manually verify `reggie@xlr8ems.com` (Dec 25 1-field trial for *Avalon Hotel South Beach* — `xlr8ems.com` is an unrelated SoCal electronics manufacturer; do not call blindly).
+  3. Stripe keys + GA4/Meta Pixel IDs in Vercel + optional dedicated outreach domain (`tryhotelrateintel.com`).
