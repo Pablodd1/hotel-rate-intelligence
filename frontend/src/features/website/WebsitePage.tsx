@@ -1706,6 +1706,26 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
           >
             Instagram (@hotelrateintel) <ExternalLink className="w-3 h-3" />
           </a>
+          <div className="w-full pt-2 mt-1 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] text-blue-100/75">
+            <span className="font-semibold text-blue-100/90">Ecosystem:</span>
+            <a href="https://www.aidynamic.pro/?utm_source=hotelrateintel&utm_medium=footer" target="_blank" rel="noopener noreferrer" className="hover:text-white underline-offset-2 hover:underline">AI Dynamics</a>
+            <span>·</span>
+            <a href="https://medicalbillingmb.com/?utm_source=hotelrateintel&utm_medium=footer" target="_blank" rel="noopener noreferrer" className="hover:text-white underline-offset-2 hover:underline">Medical Billing Miami Beach</a>
+            <span>·</span>
+            <a href="https://305business.llc/?utm_source=hotelrateintel&utm_medium=footer" target="_blank" rel="noopener noreferrer" className="hover:text-white underline-offset-2 hover:underline">305 Business</a>
+            <span>·</span>
+            <a href="https://www.cedexx.net/?utm_source=hotelrateintel&utm_medium=footer" target="_blank" rel="noopener noreferrer" className="hover:text-white underline-offset-2 hover:underline">CEDEXX</a>
+            <span>·</span>
+            <a href="https://buildingapp.us/?utm_source=hotelrateintel&utm_medium=footer" target="_blank" rel="noopener noreferrer" className="hover:text-white underline-offset-2 hover:underline">Building Innovation AI</a>
+            <span>·</span>
+            <a href="https://www.innovativemedicalwellness.com/?utm_source=hotelrateintel&utm_medium=footer" target="_blank" rel="noopener noreferrer" className="hover:text-white underline-offset-2 hover:underline">Innovative Medical Wellness</a>
+            <span>·</span>
+            <a href="https://jasmiamimethod.fit/?utm_source=hotelrateintel&utm_medium=footer" target="_blank" rel="noopener noreferrer" className="hover:text-white underline-offset-2 hover:underline">JAS Miami Method</a>
+            <span>·</span>
+            <a href="https://pocketscribe.online/?utm_source=hotelrateintel&utm_medium=footer" target="_blank" rel="noopener noreferrer" className="hover:text-white underline-offset-2 hover:underline">PocketScribe</a>
+            <span>·</span>
+            <a href="https://aimedicalscriber.com/?utm_source=hotelrateintel&utm_medium=footer" target="_blank" rel="noopener noreferrer" className="hover:text-white underline-offset-2 hover:underline">AI Medical Scriber</a>
+          </div>
         </footer>
       </div>
 
