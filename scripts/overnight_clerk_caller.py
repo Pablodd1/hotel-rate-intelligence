@@ -69,10 +69,9 @@ _SOFTWARE_PATTERNS = [
 
 
 def _is_overnight_window() -> bool:
+    """Enforce Florida legal commercial calling hours (08:00-20:00 local time, Fla. Stat. § 501.616)."""
     now_hr = datetime.datetime.now().hour
-    now_min = datetime.datetime.now().minute
-    hm = now_hr * 60 + now_min
-    return hm >= (23 * 60) or hm <= (4 * 60 + 30)
+    return 8 <= now_hr < 20
 
 
 def _telnyx_get(path: str, tkey: str) -> dict:

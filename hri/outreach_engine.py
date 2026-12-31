@@ -994,7 +994,7 @@ def build_market_research_and_posts(conn) -> dict:
                 f"Your guests check Booking, Agoda & Vio before landing on your direct engine.\n"
                 f"Get tomorrow's 6 AM Miami Comp-Set & OTA Undercut Brief FREE for 7 mornings — then $99/mo flat.\n"
                 f"DM 'RATE' and I'll drop off or email your 1-page audit today.\n\n"
-                f"#MiamiBeachHotels #HospitalityMiami #BoutiqueHotel #RevenueManagement #SmallHotelOwner #MiMoMiami #NorthMiami"
+                f"#MiamiBeachHotels #HospitalityMiami #BoutiqueHotel #RevenueManagement"
             ),
         },
         {
