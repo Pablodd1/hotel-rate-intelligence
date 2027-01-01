@@ -185,7 +185,8 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
           phone: isEmail ? '' : val,
           website_url: trialWebsite,
           preferred_channel: isEmail ? 'email' : 'whatsapp',
-          notes: `1-Field 7-Day Free 6 AM Sheet Trial from / (${auditResult?.decision_assistant?.verdict || 'OTA Parity Check'})`,
+          explicit_opt_in: true,
+          notes: `Explicit Opt-In 7-Day Free 6 AM Sheet Trial from / (${auditResult?.decision_assistant?.verdict || 'OTA Parity Check'})`,
           hotel_id: hId,
         }),
       })
@@ -279,6 +280,9 @@ export const WebsitePage: React.FC<WebsitePageProps> = ({ initialSection }) => {
         >
           {trialSending ? 'Activating...' : 'Send Me Tomorrow’s 6 AM Sheet Free →'}
         </button>
+      </div>
+      <div className={darkSurface ? 'text-[10px] text-slate-300/90 leading-snug' : 'text-[10.5px] text-slate-500 w-full leading-snug'}>
+        Explicit opt-in: By submitting, you consent to receive your requested 6 AM parity snapshot from HotelRateIntel (401 69th St, Miami Beach, FL 33141) via email or WhatsApp. Reply STOP or unsubscribe anytime.
       </div>
       {trialConfirmed && (
         <div className={darkSurface ? 'text-[11px] font-bold text-emerald-200' : 'text-xs font-bold text-emerald-700 w-full md:w-auto'}>
